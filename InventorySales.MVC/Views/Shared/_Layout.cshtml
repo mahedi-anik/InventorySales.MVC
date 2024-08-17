@@ -1,0 +1,42 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InventorySales.MVC</title>
+
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <a class="navbar-brand" href="#">Dot net 6 authentication</a>
+            </div>
+            <ul class="nav navbar-nav">
+                <li><a href="#">Home</a></li>
+                <li><a href="/Dashboard/Display">Dashboard</a></li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark" asp-controller="Users" asp-action="Index">Users</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark" asp-controller="Roles" asp-action="Index">Roles</a>
+                </li>
+                @if (User.IsInRole("admin"))
+                {
+                    <li><a href="/Admin/Display">Admin Page</a></li>
+                }
+                @if (!string.IsNullOrEmpty(User.Identity.Name))
+                {
+                    <li><a href="/UserAuthentication/ChangePassword">ChangePassword</a></li>
+                    <li><a href="/UserAuthentication/Logout">Logout</a></li>
+                }
+            </ul>
+        </div>
+    </nav>
+
+    
+    <div class="container">
+         @RenderBody()
+    </div>
+</body>
+</html>
