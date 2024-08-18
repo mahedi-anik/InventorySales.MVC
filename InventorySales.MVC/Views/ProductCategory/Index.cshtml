@@ -1,0 +1,67 @@
+﻿@model IEnumerable<InventorySales.MVC.Models.MasterData.ProductCategory>
+
+@{
+    ViewData["Title"] = "Product Categories";
+}
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h1>Product Categories</h1>
+                        <p>
+                            <a asp-action="CreateOrEdit" class="btn btn-primary">Create New Category</a>
+                        </p>
+                    </div>
+                    <div class="card-body">
+                        <table id="categoriesTable" class="table table-bordered table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Category Name</th>
+                                    <th>Description</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var category in Model)
+                                {
+                                    <tr>
+                                        <td>@category.CategoryName</td>
+                                        <td>@category.Description</td>
+                                        <td>@category.IsActive</td>
+                                        <td>
+                                            <!-- Actions like Edit, Delete -->
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('#categoriesTable').DataTable({
+                ajax: '@Url.Action("GetCategories")',
+                columns: [
+                    { data: 'categoryName' },
+                    {
+                        data: null,
+                        render: function (data, type, row) {
+                            return `<a href="/ProductCategory/CreateOrEdit?id=${row.id}" class="btn btn-warning btn-sm">Edit</a>
+                                            <a href="/ProductCategory/Delete?id=${row.id}" class="btn btn-danger btn-sm">Delete</a>`;
+                        }
+                    }
+                ]
+            });
+        });
+    </script>
+}

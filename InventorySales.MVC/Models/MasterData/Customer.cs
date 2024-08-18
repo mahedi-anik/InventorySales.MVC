@@ -5,11 +5,11 @@ namespace InventorySales.MVC.Models.MasterData
 {
     public class Customer : AuditTrailBase
     {
-        public int? CustomerCategoryId { get; set; }
+        public string? CustomerCategoryId { get; set; }
         [ForeignKey(nameof(CustomerCategoryId))]
         public virtual CustomerCategory? CustomerCategory { get; set; }
         public string? CustomerName { get; set; }
-        public int? CustomerZoneAreaId { get; set; }
+        public string? CustomerZoneAreaId { get; set; }
         [ForeignKey(nameof(CustomerZoneAreaId))]
         public virtual CustomerZoneArea? CustomerZoneArea { get; set; }
         public string? Mobile { get; set; }

@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+﻿using InventorySales.MVC.Models.MasterData;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace InventorySales.MVC.Models.Domain
@@ -9,7 +10,25 @@ namespace InventorySales.MVC.Models.Domain
         {
 
         }
-       
+
+        public DbSet<Company> Companies { get; set; }
+        public DbSet<Customer> Customers { get; set; }
+        public DbSet<CustomerCategory> CustomerCategories { get; set; }
+        public DbSet<CustomerZoneArea> CustomerZoneAreas { get; set; }
+        public DbSet<Product> Products { get; set; }
+        public DbSet<ProductBrand> ProductBrands { get; set; }
+        public DbSet<ProductCategory> ProductCategories { get; set; }
+        public DbSet<UnitOfMeasurement> UnitOfMeasurements { get; set; }
+        public DbSet<Salesman> Salesmen { get; set; }
+        public DbSet<Supplier> Suppliers { get; set; }
+
+
+        protected override void OnModelCreating(ModelBuilder builder)
+        {
+            base.OnModelCreating(builder);
+
+            // Custom configurations can go here
+        }
 
 
     }

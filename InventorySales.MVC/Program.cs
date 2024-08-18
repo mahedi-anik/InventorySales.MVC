@@ -1,14 +1,24 @@
+using InventorySales.MVC.Middlewares;
 using InventorySales.MVC.Models.Domain;
 using InventorySales.MVC.Repositories.Abstract;
 using InventorySales.MVC.Repositories.Implementation;
-using InventorySales.MVC.Seeds; 
+using InventorySales.MVC.Seeds;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-
+using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+// Configure Serilog
+Log.Logger = new LoggerConfiguration()
+    .Enrich.FromLogContext()
+    .WriteTo.File("Logs/log-.txt", rollingInterval: RollingInterval.Day,
+                  outputTemplate: "{Timestamp:yyyy-MM-dd HH:mm:ss.fff zzz} [{Level}] {Message}{NewLine}{Exception}")
+    .CreateLogger();
+
+builder.Host.UseSerilog();
+
+// Add services to the container
 builder.Services.AddControllersWithViews();
 builder.Services.AddDbContext<DatabaseContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("conn")));
@@ -23,14 +33,18 @@ builder.Services.ConfigureApplicationCookie(options =>
 
 // Add services to the container
 builder.Services.AddScoped<IUserAuthenticationService, UserAuthenticationService>();
+builder.Services.AddScoped<IProductCategoryRepository, ProductCategoryRepository>();
 
 var app = builder.Build();
+
+// Use custom exception middleware
+app.UseMiddleware<ExceptionMiddleware>();
 
 // Seed data
 using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
-    var userManager = services.GetRequiredService<UserManager<ApplicationUser>>(); // Change here
+    var userManager = services.GetRequiredService<UserManager<ApplicationUser>>();
     var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
 
     await DefaultRoles.SeedAsync(userManager, roleManager);
@@ -38,8 +52,7 @@ using (var scope = app.Services.CreateScope())
     await DefaultUsers.SeedBasicUserAsync(userManager, roleManager);
 }
 
-
-// Configure the HTTP request pipeline.
+// Configure the HTTP request pipeline
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
@@ -48,7 +61,6 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
-
 app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
