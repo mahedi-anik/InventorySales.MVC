@@ -7,7 +7,9 @@ namespace InventorySales.MVC.Repositories.Abstract
     public interface IBaseRepository<T>
     {
         IQueryable<T> GetAll();
+        Task<List<T>> GetAllAsync();
         IQueryable<T> GetAll(Expression<Func<T, bool>> expression);
+        Task<List<T>> GetAllAsync(Expression<Func<T, bool>> expression);
         T? FindById(int id);
         bool Create(T entity);
         bool Update(T entity);

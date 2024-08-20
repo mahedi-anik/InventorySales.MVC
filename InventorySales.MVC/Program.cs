@@ -1,7 +1,9 @@
 using InventorySales.MVC.Middlewares;
 using InventorySales.MVC.Models.Domain;
 using InventorySales.MVC.Repositories.Abstract;
+using InventorySales.MVC.Repositories.IMaasterDataRepository;
 using InventorySales.MVC.Repositories.Implementation;
+using InventorySales.MVC.Repositories.MasterDataRepository;
 using InventorySales.MVC.Seeds;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;

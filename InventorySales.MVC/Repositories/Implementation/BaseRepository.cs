@@ -68,7 +68,15 @@ namespace InventorySales.MVC.Repositories.Implementation
 
         }
 
-       
+        public async Task<List<T>> GetAllAsync()
+        {
+            return await ctx.Set<T>().ToListAsync();
+        }
+
+        public async Task<List<T>> GetAllAsync(Expression<Func<T, bool>> expression)
+        {
+            return await ctx.Set<T>().Where(expression).ToListAsync();
+        }
     }
 
 }

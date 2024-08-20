@@ -2,25 +2,19 @@
 
 namespace InventorySales.MVC.Models.Base
 {
-    public class AuditTrailBase : EntityBase
+    public class AuditTrailBase 
     {
         public AuditTrailBase()
         {
             CreatedDate = DateTime.Now;
             IsActive = true;
         }
-
-        [Required]
-        public string CreatedBy { get; set; }
-
-        [Required]
+        [Key]
+        public int Id { get; set; }
+        public string? CreatedBy { get; set; }
         public DateTime CreatedDate { get; set; }
-
         public string? ModifiedBy { get; set; }
-
         public DateTime? ModifiedDate { get; set; }
-
-        [Required]
         public bool IsActive { get; set; }
     }
 }
