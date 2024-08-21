@@ -66,8 +66,8 @@ namespace InventorySales.MVC.Controllers
                         model.CreatedDate = currentDateTime;
 
                         _repository.Create(model);
-                        TempData["AlertMessage"] = "UnitOfMeasurement {Name} created successfully";
-                        _logger.LogInformation("UnitOfMeasurement {Name} created successfully by {CreatedBy}", model.Id, createdBy);
+                        TempData["AlertMessage"] = "UnitOfMeasurement created successfully";
+                        _logger.LogInformation("UnitOfMeasurement created successfully by {CreatedBy}", model.Id, createdBy);
                     }
                     else
                     {
@@ -76,8 +76,8 @@ namespace InventorySales.MVC.Controllers
                         model.ModifiedDate = currentDateTime;
 
                         _repository.Update(model);
-                        TempData["AlertMessage"] = "UnitOfMeasurement {Name} updated successfully";
-                        _logger.LogInformation("UnitOfMeasurement {Name} updated successfully by {ModifiedBy}", model.Id, createdBy);
+                        TempData["AlertMessage"] = "UnitOfMeasurement updated successfully";
+                        _logger.LogInformation("UnitOfMeasurement updated successfully by {ModifiedBy}", model.Id, createdBy);
                     }
 
                     return RedirectToAction(nameof(Index));
@@ -97,7 +97,7 @@ namespace InventorySales.MVC.Controllers
             var unitOfMeasurements = _repository.FindById(id);
             if (unitOfMeasurements == null)
             {
-                _logger.LogError("UnitOfMeasurements with ID {Id} not found", id);
+                _logger.LogError("UnitOfMeasurements with ID not found", id);
                 return NotFound();
             }
             return View(unitOfMeasurements);
@@ -115,7 +115,7 @@ namespace InventorySales.MVC.Controllers
                 {
                     _repository.Delete(unitOfMeasurements);
                     TempData["AlertMessage"] = "UnitOfMeasurement deleted successfully";
-                    _logger.LogInformation("UnitOfMeasurements with ID {Id} deleted successfully", id);
+                    _logger.LogInformation("UnitOfMeasurements with ID deleted successfully", id);
                 }
                 catch (Exception ex)
                 {

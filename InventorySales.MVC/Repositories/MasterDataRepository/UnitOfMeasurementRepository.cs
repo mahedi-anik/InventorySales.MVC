@@ -6,21 +6,20 @@ using Microsoft.EntityFrameworkCore;
 
 namespace InventorySales.MVC.Repositories.MasterDataRepository
 {
-    namespace InventorySales.MVC.Repositories.MasterDataRepository
-    {
-        public class UnitOfMeasurementRepository : BaseRepository<UnitOfMeasurement>, IUnitOfMeasurementRepository
-        {
-            private readonly DatabaseContext _context;
-            public UnitOfMeasurementRepository(DatabaseContext ctx, DatabaseContext context) : base(ctx)
-            {
-                _context = context;
-            }
 
-            public async Task<bool> MeasurementNameExistsAsync(string measurementName)
-            {
-                return await _context.UnitOfMeasurements
-                    .AnyAsync(uom => uom.MeasurementName == measurementName);
-            }
+    public class UnitOfMeasurementRepository : BaseRepository<UnitOfMeasurement>, IUnitOfMeasurementRepository
+    {
+        private readonly DatabaseContext _context;
+        public UnitOfMeasurementRepository(DatabaseContext ctx, DatabaseContext context) : base(ctx)
+        {
+            _context = context;
+        }
+
+        public async Task<bool> MeasurementNameExistsAsync(string measurementName)
+        {
+            return await _context.UnitOfMeasurements
+                .AnyAsync(uom => uom.MeasurementName == measurementName);
         }
     }
+
 }

@@ -45,7 +45,7 @@ namespace InventorySales.MVC.Controllers
             var category = _repository.FindById(id.Value);
             if (category == null)
             {
-                _logger.LogError("ProductCategory with ID {Id} not found", id);
+                _logger.LogError("ProductCategory with ID not found", id);
                 return NotFound();
             }
             return View(category);
@@ -70,7 +70,8 @@ namespace InventorySales.MVC.Controllers
                         model.CreatedDate = currentDateTime;
 
                         _repository.Create(model);
-                        _logger.LogInformation("ProductCategory {Name} created successfully by {CreatedBy}", model.CategoryName, createdBy);
+                        TempData["AlertMessage"] = "Product Category created successfully";
+                        _logger.LogInformation("ProductCategory created successfully by {CreatedBy}", model.CategoryName, createdBy);
                     }
                     else
                     {
@@ -79,6 +80,7 @@ namespace InventorySales.MVC.Controllers
                         model.ModifiedDate = currentDateTime;
 
                         _repository.Update(model);
+                        TempData["AlertMessage"] = "Product Category created successfully";
                         _logger.LogInformation("ProductCategory {Name} updated successfully by {ModifiedBy}", model.CategoryName, createdBy);
                     }
 

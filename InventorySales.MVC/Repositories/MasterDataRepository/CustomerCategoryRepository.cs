@@ -9,7 +9,7 @@ namespace InventorySales.MVC.Repositories.MasterDataRepository
     public class CustomerCategoryRepository : BaseRepository<CustomerCategory>, ICustomerCategoryRepository
     {
         private readonly DatabaseContext _context;
-        public CustomerCategoryRepository(DatabaseContext ctx, DatabaseContext context) : base(ctx) 
+        public CustomerCategoryRepository(DatabaseContext ctx, DatabaseContext context) : base(ctx)
         {
             _context = context;
         }

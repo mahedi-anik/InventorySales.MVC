@@ -4,7 +4,6 @@ using InventorySales.MVC.Repositories.Abstract;
 using InventorySales.MVC.Repositories.IMasterDataRepository;
 using InventorySales.MVC.Repositories.Implementation;
 using InventorySales.MVC.Repositories.MasterDataRepository;
-using InventorySales.MVC.Repositories.MasterDataRepository.InventorySales.MVC.Repositories.MasterDataRepository;
 using InventorySales.MVC.Seeds;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -20,6 +19,13 @@ Log.Logger = new LoggerConfiguration()
     .CreateLogger();
 
 builder.Host.UseSerilog();
+
+// Set up configuration sources
+builder.Configuration
+    .SetBasePath(builder.Environment.ContentRootPath)
+    .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
+    .AddJsonFile($"appsettings.{builder.Environment.EnvironmentName}.json", optional: true, reloadOnChange: true)
+    .AddEnvironmentVariables();
 
 // Add services to the container
 builder.Services.AddControllersWithViews();
@@ -39,6 +45,7 @@ builder.Services.AddScoped<IUserAuthenticationService, UserAuthenticationService
 builder.Services.AddScoped<IUnitOfMeasurementRepository, UnitOfMeasurementRepository>();
 builder.Services.AddScoped<IProductCategoryRepository, ProductCategoryRepository>();
 builder.Services.AddScoped<IProductBrandRepository, ProductBrandRepository>();
+builder.Services.AddScoped<IProductRepository, ProductRepository>();
 
 var app = builder.Build();
 

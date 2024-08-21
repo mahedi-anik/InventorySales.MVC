@@ -66,6 +66,7 @@ namespace InventorySales.MVC.Controllers
                         model.CreatedDate = currentDateTime;
 
                         _repository.Create(model);
+                        TempData["AlertMessage"] = "ProductBrands created successfully";
                         _logger.LogInformation("ProductBrands {Name} created successfully by {CreatedBy}", model.Id, createdBy);
                     }
                     else
@@ -75,6 +76,7 @@ namespace InventorySales.MVC.Controllers
                         model.ModifiedDate = currentDateTime;
 
                         _repository.Update(model);
+                        TempData["AlertMessage"] = "ProductBrands created successfully";
                         _logger.LogInformation("ProductBrands {Name} updated successfully by {ModifiedBy}", model.Id, createdBy);
                     }
 
