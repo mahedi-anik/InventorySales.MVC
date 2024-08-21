@@ -1,0 +1,76 @@
+﻿@model InventorySales.MVC.Models.MasterData.ProductBrand
+
+@{
+    ViewData["Title"] = Model.Id == 0 ? "Create Product Brand" : "Edit Product Brand";
+}
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-xs-12 col-md-12">
+                <div class="card card-primary">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            @ViewData["Title"]
+                        </h3>
+                    </div>
+                    <form asp-action="CreateOrUpdate">
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label asp-for="BarandName" class="control-label">Brand Name</label>
+                                <input asp-for="BarandName" class="form-control" required id="BrandNameInput" />
+                                <span asp-validation-for="BarandName" class="text-danger" id="BrandNameError"></span>
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="Description" class="control-label"></label>
+                                <textarea asp-for="Description" class="form-control"></textarea>
+                                <span asp-validation-for="Description" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="IsActive" class="control-label"></label>
+                                <input asp-for="IsActive" type="checkbox" />
+                                <span asp-validation-for="IsActive" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <input type="submit" value="Save" class="btn btn-primary" />
+                                <a href="@Url.Action("Index")" class="btn btn-secondary">Cancel</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('#BrandNameInput').on('input', function () {
+                var brandName = $(this).val();
+                var $errorElement = $('#BrandNameError');
+
+                $.ajax({
+                    url: '@Url.Action("CheckProductBtandName", "ProductBrands")',
+                    type: 'POST',
+                    data: { brandName: brandName },
+                    success: function (response) {
+                        if (!response) {
+                            $errorElement.text('Brand Name already exists. Please try another one.');
+                        } else {
+                            $errorElement.text('');
+                        }
+                    }
+                });
+            });
+
+            $('#formCreateOrUpdate').on('submit', function (event) {
+                var $errorElement = $('#BrandNameError');
+                if ($errorElement.text().length > 0) {
+                    event.preventDefault();
+                }
+            });
+        });
+    </script>
+}
+

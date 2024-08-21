@@ -1,5 +1,5 @@
 ﻿using InventorySales.MVC.Models.MasterData;
-using InventorySales.MVC.Repositories.IMaasterDataRepository;
+using InventorySales.MVC.Repositories.IMasterDataRepository;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 using System;
@@ -10,8 +10,13 @@ namespace InventorySales.MVC.Controllers
 {
     public class ProductCategoriesController : Controller
     {
+        #region Fields
         private readonly IProductCategoryRepository _repository;
         private readonly ILogger<ProductCategoriesController> _logger;
+
+        #endregion
+
+        #region Ctor
 
         public ProductCategoriesController(IProductCategoryRepository repository, ILogger<ProductCategoriesController> logger)
         {
@@ -19,6 +24,9 @@ namespace InventorySales.MVC.Controllers
             _logger = logger;
         }
 
+        #endregion
+
+        #region Methods
         // GET: ProductCategories
         public IActionResult Index()
         {
@@ -133,5 +141,22 @@ namespace InventorySales.MVC.Controllers
                 return StatusCode(500, "Internal server error");
             }
         }
+
+        [HttpPost]
+        public async Task<JsonResult> CheckProductCategoryName(string categoryName)
+        {
+            if (string.IsNullOrEmpty(categoryName))
+            {
+                return Json(false);
+            }
+
+            var exists = await _repository.ProductCategoryExistsAsync(categoryName);
+            return Json(!exists);
+        }
+
+
+        #endregion
+
+
     }
 }

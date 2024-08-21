@@ -1,0 +1,75 @@
+﻿@model InventorySales.MVC.Models.MasterData.UnitOfMeasurement
+
+@{
+    ViewData["Title"] = Model.Id == 0 ? "Create Unit Of Measurement" : "Edit Unit Of Measurement";
+}
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-xs-12 col-md-12">
+                <div class="card card-primary">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            @ViewData["Title"]
+                        </h3>
+                    </div>
+                    <form asp-action="CreateOrUpdate" id="formCreateOrUpdate">
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label asp-for="MeasurementName" class="control-label">Measurement Name</label>
+                                <input asp-for="MeasurementName" class="form-control" required id="MeasurementNameInput" />
+                                <span asp-validation-for="MeasurementName" class="text-danger" id="MeasurementNameError"></span>
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="Description" class="control-label"></label>
+                                <textarea asp-for="Description" class="form-control"></textarea>
+                                <span asp-validation-for="Description" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="IsActive" class="control-label"></label>
+                                <input asp-for="IsActive" type="checkbox" />
+                                <span asp-validation-for="IsActive" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <input type="submit" value="Save" class="btn btn-primary" />
+                                <a href="@Url.Action("Index")" class="btn btn-secondary">Cancel</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('#MeasurementNameInput').on('input', function () {
+                var measurementName = $(this).val();
+                var $errorElement = $('#MeasurementNameError');
+
+                $.ajax({
+                    url: '@Url.Action("CheckMeasurementName", "UnitOfMeasurements")',
+                    type: 'POST',
+                    data: { measurementName: measurementName },
+                    success: function (response) {
+                        if (!response) {
+                            $errorElement.text('Measurement Name already exists. Please try another one.');
+                        } else {
+                            $errorElement.text('');
+                        }
+                    }
+                });
+            });
+
+            $('#formCreateOrUpdate').on('submit', function (event) {
+                var $errorElement = $('#MeasurementNameError');
+                if ($errorElement.text().length > 0) {
+                    event.preventDefault();
+                }
+            });
+        });
+    </script>
+}

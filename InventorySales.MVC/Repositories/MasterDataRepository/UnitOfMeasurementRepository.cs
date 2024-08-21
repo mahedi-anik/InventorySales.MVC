@@ -1,12 +1,26 @@
 ﻿using InventorySales.MVC.Models.Domain;
 using InventorySales.MVC.Models.MasterData;
-using InventorySales.MVC.Repositories.IMaasterDataRepository;
+using InventorySales.MVC.Repositories.IMasterDataRepository;
 using InventorySales.MVC.Repositories.Implementation;
+using Microsoft.EntityFrameworkCore;
 
 namespace InventorySales.MVC.Repositories.MasterDataRepository
 {
-    public class UnitOfMeasurementRepository : BaseRepository<UnitOfMeasurement>, IUnitOfMeasurementRepository
+    namespace InventorySales.MVC.Repositories.MasterDataRepository
     {
-        public UnitOfMeasurementRepository(DatabaseContext ctx) : base(ctx) { }
+        public class UnitOfMeasurementRepository : BaseRepository<UnitOfMeasurement>, IUnitOfMeasurementRepository
+        {
+            private readonly DatabaseContext _context;
+            public UnitOfMeasurementRepository(DatabaseContext ctx, DatabaseContext context) : base(ctx)
+            {
+                _context = context;
+            }
+
+            public async Task<bool> MeasurementNameExistsAsync(string measurementName)
+            {
+                return await _context.UnitOfMeasurements
+                    .AnyAsync(uom => uom.MeasurementName == measurementName);
+            }
+        }
     }
 }

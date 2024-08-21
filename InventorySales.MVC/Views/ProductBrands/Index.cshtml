@@ -1,0 +1,68 @@
+﻿@model IEnumerable<InventorySales.MVC.Models.MasterData.ProductBrand>
+
+@{
+    ViewData["Title"] = "Product Brands";
+}
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-xs-12 col-md-12">
+                <div class="card card-primary">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            Product Brands &nbsp;
+                            <a asp-action="CreateOrUpdate" class="btn btn-primary"><i class="fa fa-plus-circle" aria-hidden="true"></i></a>
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table id="productBrandsTable" class="table table-bordered table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Brand Name</th>
+                                        <th>Description</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var productBrands in Model)
+                                    {
+                                        <tr>
+                                            <td>@productBrands.BarandName</td>
+                                            <td>@productBrands.Description</td>
+                                            <td>@(productBrands.IsActive ? "Active" : "Inactive")</td>
+                                            <td>
+                                                <a href="@Url.Action("CreateOrUpdate", new { id = productBrands.Id })">
+                                                    <i class="fas fa-pencil-alt" aria-hidden="true"></i>
+                                                </a> |
+                                                <form asp-action="Delete" asp-route-id="@productBrands.Id" method="post" style="display:inline;">
+                                                    <button type="submit" class="btn btn-danger btn-sm">
+                                                        <i class="fas fa-trash" aria-hidden="true"></i>
+                                                    </button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        $(function () {
+            $('#productBrandsTable').DataTable({
+                "paging": true,
+                "searching": true,
+                "ordering": true
+            });
+        });
+    </script>
+}

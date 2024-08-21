@@ -1,12 +1,23 @@
 ﻿using InventorySales.MVC.Models.Domain;
 using InventorySales.MVC.Models.MasterData;
-using InventorySales.MVC.Repositories.IMaasterDataRepository;
+using InventorySales.MVC.Repositories.IMasterDataRepository;
 using InventorySales.MVC.Repositories.Implementation;
+using Microsoft.EntityFrameworkCore;
 
 namespace InventorySales.MVC.Repositories.MasterDataRepository
 {
     public class CustomerCategoryRepository : BaseRepository<CustomerCategory>, ICustomerCategoryRepository
     {
-        public CustomerCategoryRepository(DatabaseContext ctx) : base(ctx) { }
+        private readonly DatabaseContext _context;
+        public CustomerCategoryRepository(DatabaseContext ctx, DatabaseContext context) : base(ctx) 
+        {
+            _context = context;
+        }
+
+        public async Task<bool> CustomerCategoryExistsAsync(string productBrand)
+        {
+            return await _context.CustomerCategories
+                    .AnyAsync(uom => uom.CategoryName == productBrand);
+        }
     }
 }
