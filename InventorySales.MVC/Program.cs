@@ -1,5 +1,6 @@
 using InventorySales.MVC.Middlewares;
 using InventorySales.MVC.Models.Domain;
+using InventorySales.MVC.Models.MasterData;
 using InventorySales.MVC.Repositories.Abstract;
 using InventorySales.MVC.Repositories.IMasterDataRepository;
 using InventorySales.MVC.Repositories.Implementation;
@@ -46,6 +47,7 @@ builder.Services.AddScoped<IUnitOfMeasurementRepository, UnitOfMeasurementReposi
 builder.Services.AddScoped<IProductCategoryRepository, ProductCategoryRepository>();
 builder.Services.AddScoped<IProductBrandRepository, ProductBrandRepository>();
 builder.Services.AddScoped<IProductRepository, ProductRepository>();
+
 
 var app = builder.Build();
 

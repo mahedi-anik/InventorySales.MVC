@@ -6,14 +6,27 @@ using Microsoft.EntityFrameworkCore;
 
 namespace InventorySales.MVC.Repositories.MasterDataRepository
 {
-    public class ProductRepository:BaseRepository<Product>,IProductRepository
+    public class ProductRepository : BaseRepository<Product>, IProductRepository
     {
         private readonly DatabaseContext _context;
         public ProductRepository(DatabaseContext ctx, DatabaseContext context) : base(ctx)
         {
             _context = context;
         }
+        public async Task<List<ProductCategory>> GetCategoriesAsync()
+        {
+            return await _context.Set<ProductCategory>().Where(c => c.IsActive).OrderBy(c => c.CategoryName).ToListAsync();
+        }
 
+        public async Task<List<ProductBrand>> GetBrandsAsync()
+        {
+            return await _context.Set<ProductBrand>().Where(b => b.IsActive).OrderBy(b => b.BarandName).ToListAsync();
+        }
+
+        public async Task<List<UnitOfMeasurement>> GetUnitsAsync()
+        {
+            return await _context.Set<UnitOfMeasurement>().Where(u => u.IsActive).OrderBy(u => u.MeasurementName).ToListAsync();
+        }
         public async Task<bool> ProductExistsAsync(string productName)
         {
             return await _context.Products

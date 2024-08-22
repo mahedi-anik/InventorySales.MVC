@@ -1,61 +1,57 @@
-﻿@model InventorySales.MVC.Models.MasterData.Product
+﻿@model InventorySales.MVC.Models.DTO.ProductViewModel
+
 @{
-    ViewBag.Title = Model.Id == 0 ? "Create Product" : "Update Product";
+    ViewData["Title"] = Model.Product?.Id == 0 ? "Create Product" : "Edit Product";
 }
 
-<h2>@ViewBag.Title</h2>
+<h2>@ViewData["Title"]</h2>
 
 <form asp-action="CreateOrUpdate" method="post">
-    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Product.Id" />
 
     <div class="form-group">
-        <label asp-for="ProductName"></label>
-        <input asp-for="ProductName" class="form-control" />
-        <span asp-validation-for="ProductName" class="text-danger"></span>
+        <label asp-for="Product.ProductName" class="control-label"></label>
+        <input asp-for="Product.ProductName" class="form-control" />
+        <span asp-validation-for="Product.ProductName" class="text-danger"></span>
     </div>
 
     <div class="form-group">
-        <label asp-for="ProductCategoryId">Category</label>
-        <select asp-for="ProductCategoryId" class="form-control">
-            <option value="">-- Select Category --</option>
-            @foreach (var item in ViewBag.CategoryList)
-            {
-                <option value="@item.Value">@item.Text</option>
-            }
+        <label asp-for="Product.ProductCategoryId" class="control-label"></label>
+        <select asp-for="Product.ProductCategoryId" asp-items="@(new SelectList(Model.Categories, "Id", "CategoryName"))" class="form-control">
+            <option value="">Select Category</option>
         </select>
+        <span asp-validation-for="Product.ProductCategoryId" class="text-danger"></span>
     </div>
 
     <div class="form-group">
-        <label asp-for="ProductBrandId">Brand</label>
-        <select asp-for="ProductBrandId" class="form-control">
-            <option value="">-- Select Brand --</option>
-            @foreach (var item in ViewBag.BrandList)
-            {
-                <option value="@item.Value">@item.Text</option>
-            }
+        <label asp-for="Product.ProductBrandId" class="control-label"></label>
+        <select asp-for="Product.ProductBrandId" asp-items="@(new SelectList(Model.Brands, "Id", "BarandName"))" class="form-control">
+            <option value="">Select Brand</option>
         </select>
+        <span asp-validation-for="Product.ProductBrandId" class="text-danger"></span>
     </div>
 
     <div class="form-group">
-        <label asp-for="UnitMeasurementId">Unit of Measurement</label>
-        <select asp-for="UnitMeasurementId" class="form-control">
-            <option value="">-- Select Unit --</option>
-            @foreach (var item in ViewBag.UnitList)
-            {
-                <option value="@item.Value">@item.Text</option>
-            }
+        <label asp-for="Product.UnitMeasurementId" class="control-label"></label>
+        <select asp-for="Product.UnitMeasurementId" asp-items="@(new SelectList(Model.Units, "Id", "MeasurementName"))" class="form-control">
+            <option value="">Select Unit</option>
         </select>
+        <span asp-validation-for="Product.UnitMeasurementId" class="text-danger"></span>
     </div>
 
     <div class="form-group">
-        <label asp-for="BuyingPrice"></label>
-        <input asp-for="BuyingPrice" class="form-control" />
+        <label asp-for="Product.BuyingPrice" class="control-label"></label>
+        <input asp-for="Product.BuyingPrice" class="form-control" />
+        <span asp-validation-for="Product.BuyingPrice" class="text-danger"></span>
     </div>
 
     <div class="form-group">
-        <label asp-for="SellingPrice"></label>
-        <input asp-for="SellingPrice" class="form-control" />
+        <label asp-for="Product.SellingPrice" class="control-label"></label>
+        <input asp-for="Product.SellingPrice" class="form-control" />
+        <span asp-validation-for="Product.SellingPrice" class="text-danger"></span>
     </div>
 
-    <button type="submit" class="btn btn-primary">Save</button>
+    <div class="form-group">
+        <input type="submit" value="Save" class="btn btn-primary" />
+    </div>
 </form>

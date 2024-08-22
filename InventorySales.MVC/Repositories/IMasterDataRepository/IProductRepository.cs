@@ -5,7 +5,11 @@ namespace InventorySales.MVC.Repositories.IMasterDataRepository
 {
     public interface IProductRepository : IBaseRepository<Product>
     {
+        Task<List<ProductCategory>> GetCategoriesAsync();
+        Task<List<ProductBrand>> GetBrandsAsync();
+        Task<List<UnitOfMeasurement>> GetUnitsAsync();
         Task<bool> ProductExistsAsync(string productName);
+
 
     }
 }
