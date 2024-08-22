@@ -18,7 +18,8 @@ namespace InventorySales.MVC.Controllers
 
         public async Task<IActionResult> Index()
         {
-            var products = await _productRepository.GetAllAsync();
+            //var products = await _productRepository.GetAllAsync();
+            var products = await _productRepository.GetAllWithRelatedDataAsync();
             return View(products);
         }
 
@@ -82,25 +83,6 @@ namespace InventorySales.MVC.Controllers
             }
         }
 
-        [HttpPost]
-        public IActionResult Delete(int id)
-        {
-            try
-            {
-                var product = _productRepository.FindById(id);
-                if (product == null)
-                {
-                    return NotFound();
-                }
-
-                _productRepository.Delete(product);
-                return RedirectToAction(nameof(Index));
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error occurred while deleting the product");
-                return RedirectToAction(nameof(Index));
-            }
-        }
+        
     }
 }

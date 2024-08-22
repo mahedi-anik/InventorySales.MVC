@@ -27,6 +27,16 @@ namespace InventorySales.MVC.Repositories.MasterDataRepository
         {
             return await _context.Set<UnitOfMeasurement>().Where(u => u.IsActive).OrderBy(u => u.MeasurementName).ToListAsync();
         }
+        public async Task<List<Product>> GetAllWithRelatedDataAsync()
+        {
+            return await _context.Products
+                .Include(p => p.ProductCategory)
+                .Include(p => p.ProductBrand)
+                .Include(p => p.UnitOfMeasurement)
+                .Where(p => p.IsActive)
+                .OrderBy(p => p.ProductName)
+                .ToListAsync();
+        }
         public async Task<bool> ProductExistsAsync(string productName)
         {
             return await _context.Products

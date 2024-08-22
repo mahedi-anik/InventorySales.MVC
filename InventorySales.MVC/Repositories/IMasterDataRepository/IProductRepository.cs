@@ -8,6 +8,7 @@ namespace InventorySales.MVC.Repositories.IMasterDataRepository
         Task<List<ProductCategory>> GetCategoriesAsync();
         Task<List<ProductBrand>> GetBrandsAsync();
         Task<List<UnitOfMeasurement>> GetUnitsAsync();
+        Task<List<Product>> GetAllWithRelatedDataAsync();
         Task<bool> ProductExistsAsync(string productName);
 
 
