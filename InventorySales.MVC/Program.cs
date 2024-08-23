@@ -47,7 +47,8 @@ builder.Services.AddScoped<IUnitOfMeasurementRepository, UnitOfMeasurementReposi
 builder.Services.AddScoped<IProductCategoryRepository, ProductCategoryRepository>();
 builder.Services.AddScoped<IProductBrandRepository, ProductBrandRepository>();
 builder.Services.AddScoped<IProductRepository, ProductRepository>();
-
+builder.Services.AddScoped<ICustomerCategoryRepository, CustomerCategoryRepository>();
+builder.Services.AddScoped<ICustomerZoneAreaRepository, CustomerZoneAreaRepository>();
 
 var app = builder.Build();
 

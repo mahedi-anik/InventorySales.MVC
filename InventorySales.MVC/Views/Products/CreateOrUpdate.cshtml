@@ -15,43 +15,45 @@
                         </h3>
                     </div>
 
-                    <form asp-action="CreateOrUpdate" method="post">
+                    <form asp-action="CreateOrUpdate" method="post" enctype="multipart/form-data">
                         <div class="card-body">
                             <div class="row">
                                 <input type="hidden" asp-for="Product.Id" />
-                                <div class="col-md-6">
+                                <div class="col-12 col-sm-6">
                                     <div class="form-group">
                                         <label asp-for="Product.ProductName" class="control-label">Product Name</label>
                                         <input asp-for="Product.ProductName" class="form-control" />
                                         <span asp-validation-for="Product.ProductName" class="text-danger"></span>
                                     </div>
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        <label asp-for="Product.ShortName" class="control-label">Short Name</label>
+                                        <input asp-for="Product.ShortName" class="form-control" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-12 col-sm-4">
                                     <div class="form-group">
                                         <label asp-for="Product.ProductCategoryId" class="control-label">Product Category</label>
-                                        <select asp-for="Product.ProductCategoryId" asp-items="@(new SelectList(Model.Categories, "Id", "CategoryName"))" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;">
-                                            <option value="">Select Category</option>
+                                        <select asp-for="Product.ProductCategoryId" asp-items="@(new SelectList(Model.Categories, "Id", "CategoryName"))" class="form-control select2bs4" style="width: 100%;">
                                         </select>
                                         <span asp-validation-for="Product.ProductCategoryId" class="text-danger"></span>
                                     </div>
                                 </div>
-                            </div>
-
-                            <div class="row">
-                                <div class="col-md-6">
+                                <div class="col-12 col-sm-4">
                                     <div class="form-group">
                                         <label asp-for="Product.ProductBrandId" class="control-label">Product Brand</label>
-                                        <select asp-for="Product.ProductBrandId" asp-items="@(new SelectList(Model.Brands, "Id", "BarandName"))" class="form-control">
-                                            <option value="">Select Brand</option>
+                                        <select asp-for="Product.ProductBrandId" asp-items="@(new SelectList(Model.Brands, "Id", "BarandName"))" class="form-control select2bs4" style="width: 100%;">
                                         </select>
                                         <span asp-validation-for="Product.ProductBrandId" class="text-danger"></span>
                                     </div>
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-12 col-sm-4">
                                     <div class="form-group">
                                         <label asp-for="Product.UnitMeasurementId" class="control-label">Unit of Measurement</label>
-                                        <select asp-for="Product.UnitMeasurementId" asp-items="@(new SelectList(Model.Units, "Id", "MeasurementName"))" class="form-control">
-                                            <option value="">Select Unit</option>
+                                        <select asp-for="Product.UnitMeasurementId" asp-items="@(new SelectList(Model.Units, "Id", "MeasurementName"))" class="form-control select2bs4" style="width: 100%;">
                                         </select>
                                         <span asp-validation-for="Product.UnitMeasurementId" class="text-danger"></span>
                                     </div>
@@ -59,14 +61,20 @@
                             </div>
 
                             <div class="row">
-                                <div class="col-md-6">
+                                <div class="col-12 col-sm-4">
+                                    <div class="form-group">
+                                        <label asp-for="Product.Code" class="control-label">Code</label>
+                                        <input asp-for="Product.Code" class="form-control" />
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-4">
                                     <div class="form-group">
                                         <label asp-for="Product.BuyingPrice" class="control-label">Buying Price</label>
                                         <input asp-for="Product.BuyingPrice" class="form-control" />
                                         <span asp-validation-for="Product.BuyingPrice" class="text-danger"></span>
                                     </div>
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-12 col-sm-4">
                                     <div class="form-group">
                                         <label asp-for="Product.SellingPrice" class="control-label">Selling Price</label>
                                         <input asp-for="Product.SellingPrice" class="form-control" />
@@ -74,7 +82,26 @@
                                     </div>
                                 </div>
                             </div>
-
+                            <div class="row">
+                                <div class="col-12 col-sm-12">
+                                    <div class="form-group">
+                                        <label asp-for="Product.Description" class="control-label">Description</label>
+                                        <input asp-for="Product.Description" class="form-control" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        <label asp-for="Product.ImageURL" class="control-label">Product Image</label>
+                                        <input type="file" asp-for="Product.ImageURL" class="form-control" id="imageFile" name="imageFile" />
+                                        <span asp-validation-for="Product.ImageURL" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <img id="imagePreview" src="@Model.Product?.ImageURL" alt="Image Preview" style="max-width: 200px; height: auto;" />
+                                </div>
+                            </div>
                             <div class="form-group">
                                 <input type="submit" value="Save" class="btn btn-primary" />
                             </div>
@@ -85,3 +112,13 @@
         </div>
     </div>
 </section>
+@section Scripts {
+    <script>
+        document.getElementById('imageFile').onchange = function (evt) {
+            const [file] = this.files;
+            if (file) {
+                document.getElementById('imagePreview').src = URL.createObjectURL(file);
+            }
+        };
+    </script>
+}

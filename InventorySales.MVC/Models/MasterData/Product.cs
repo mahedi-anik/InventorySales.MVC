@@ -22,5 +22,6 @@ namespace InventorySales.MVC.Models.MasterData
         public decimal SellingPrice { get; set; }
         public string? Description { get; set; }
 
+
     }
 }

@@ -29,6 +29,7 @@
                             <table id="productsTable" class="table table-bordered table-striped">
                                 <thead>
                                     <tr>
+                                        <th>Image</th>
                                         <th>Product Name</th>
                                         <th>Category</th>
                                         <th>Brand</th>
@@ -43,6 +44,12 @@
                                     @foreach (var item in Model)
                                     {
                                         <tr>
+                                            <td class="img-circle img-bordered-sm">
+                                                @if (!string.IsNullOrEmpty(item.ImageURL))
+                                                {
+                                                    <img src="@item.ImageURL" alt="Product Image" style="max-width: 100px;" />
+                                                }
+                                            </td>
                                             <td>@item.ProductName</td>
                                             <td>@item.ProductCategory?.CategoryName</td>
                                             <td>@item.ProductBrand?.BarandName</td>

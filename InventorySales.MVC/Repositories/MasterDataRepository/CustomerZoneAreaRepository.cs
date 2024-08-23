@@ -17,7 +17,7 @@ namespace InventorySales.MVC.Repositories.MasterDataRepository
         public async Task<bool> CustomerZoneAreaExistsAsync(string customerZoneArea)
         {
             return await _context.CustomerZoneAreas
-                    .AnyAsync(uom => uom.AreaName == customerZoneArea);
+                    .AnyAsync(cza => cza.AreaName == customerZoneArea);
         }
     }
 }

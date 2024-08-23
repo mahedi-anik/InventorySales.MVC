@@ -137,6 +137,41 @@
                         </li>
                     </ul>
                 </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="nav-icon fas fa-copy"></i>
+                        <p>
+                            Customer Setup
+                            <i class="fas fa-angle-left right"></i>
+                        </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a asp-controller="CustomerCategories" asp-action="Index" class="nav-link @Url.MakeActiveClass("CustomerCategories","Index")">
+                                <i class="far fa-circle nav-icon"></i>
+                                <p>Customer Categories</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-controller="CustomerZoneArea" asp-action="Index" class="nav-link @Url.MakeActiveClass("CustomerZoneArea","Index")">
+                                <i class="far fa-circle nav-icon"></i>
+                                <p>Customer Zone Area</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-controller="ProductBrands" asp-action="Index" class="nav-link @Url.MakeActiveClass("ProductBrands","Index")">
+                                <i class="far fa-circle nav-icon"></i>
+                                <p>Product Brands</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-controller="Products" asp-action="Index" class="nav-link @Url.MakeActiveClass("Products","Index")">
+                                <i class="far fa-circle nav-icon"></i>
+                                <p>Products</p>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
             </ul>
         </nav>
         <!-- /.sidebar-menu -->
