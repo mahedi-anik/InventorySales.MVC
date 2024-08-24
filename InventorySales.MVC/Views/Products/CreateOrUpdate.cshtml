@@ -19,17 +19,23 @@
                         <div class="card-body">
                             <div class="row">
                                 <input type="hidden" asp-for="Product.Id" />
-                                <div class="col-12 col-sm-6">
+                                <div class="col-12 col-sm-4">
                                     <div class="form-group">
                                         <label asp-for="Product.ProductName" class="control-label">Product Name</label>
                                         <input asp-for="Product.ProductName" class="form-control" />
                                         <span asp-validation-for="Product.ProductName" class="text-danger"></span>
                                     </div>
                                 </div>
-                                <div class="col-12 col-sm-6">
+                                <div class="col-12 col-sm-4">
                                     <div class="form-group">
                                         <label asp-for="Product.ShortName" class="control-label">Short Name</label>
                                         <input asp-for="Product.ShortName" class="form-control" />
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-4">
+                                    <div class="form-group">
+                                        <label asp-for="Product.Code" class="control-label">Code</label>
+                                        <input asp-for="Product.Code" class="form-control" />
                                     </div>
                                 </div>
                             </div>
@@ -61,12 +67,7 @@
                             </div>
 
                             <div class="row">
-                                <div class="col-12 col-sm-4">
-                                    <div class="form-group">
-                                        <label asp-for="Product.Code" class="control-label">Code</label>
-                                        <input asp-for="Product.Code" class="form-control" />
-                                    </div>
-                                </div>
+                                
                                 <div class="col-12 col-sm-4">
                                     <div class="form-group">
                                         <label asp-for="Product.BuyingPrice" class="control-label">Buying Price</label>
@@ -81,12 +82,18 @@
                                         <span asp-validation-for="Product.SellingPrice" class="text-danger"></span>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-12 col-sm-12">
+                                <div class="col-12 col-sm-4">
                                     <div class="form-group">
                                         <label asp-for="Product.Description" class="control-label">Description</label>
                                         <input asp-for="Product.Description" class="form-control" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-12 col-sm-4">
+                                    <div class="form-group  custom-control custom-switch custom-switch-off-danger custom-switch-on-success">
+                                        <input type="checkbox" asp-for="Product.IsActive" class="custom-control-input" id="customSwitch1">
+                                        <label class="custom-control-label" asp-for="Product.IsActive" for="customSwitch1">Active/Inactive</label>
                                     </div>
                                 </div>
                             </div>
@@ -104,6 +111,7 @@
                             </div>
                             <div class="form-group">
                                 <input type="submit" value="Save" class="btn btn-primary" />
+                                <a href="@Url.Action("Index")" class="btn btn-secondary">Cancel</a>
                             </div>
                         </div>
                     </form>

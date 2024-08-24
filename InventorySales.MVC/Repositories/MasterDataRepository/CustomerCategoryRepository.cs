@@ -14,10 +14,10 @@ namespace InventorySales.MVC.Repositories.MasterDataRepository
             _context = context;
         }
 
-        public async Task<bool> CustomerCategoryExistsAsync(string productBrand)
+        public async Task<bool> CustomerCategoryExistsAsync(string customerCategory)
         {
             return await _context.CustomerCategories
-                    .AnyAsync(uom => uom.CategoryName == productBrand);
+                    .AnyAsync(cc => cc.CategoryName == customerCategory);
         }
     }
 }

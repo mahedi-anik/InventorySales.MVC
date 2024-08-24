@@ -49,6 +49,7 @@ builder.Services.AddScoped<IProductBrandRepository, ProductBrandRepository>();
 builder.Services.AddScoped<IProductRepository, ProductRepository>();
 builder.Services.AddScoped<ICustomerCategoryRepository, CustomerCategoryRepository>();
 builder.Services.AddScoped<ICustomerZoneAreaRepository, CustomerZoneAreaRepository>();
+builder.Services.AddScoped<ICustomerRepository, CustomerRepository>();
 
 var app = builder.Build();
 

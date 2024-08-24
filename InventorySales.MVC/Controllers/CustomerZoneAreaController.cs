@@ -27,8 +27,8 @@ namespace InventorySales.MVC.Controllers
         // GET: CustomerZoneArea
         public IActionResult Index()
         {
-            var categories = _repository.GetAll().ToList();
-            return View(categories);
+            var customerZoneAreas = _repository.GetAll().ToList();
+            return View(customerZoneAreas);
         }
 
         // GET: CustomerZoneArea/CreateOrUpdate/5
@@ -142,16 +142,17 @@ namespace InventorySales.MVC.Controllers
         }
 
         [HttpPost]
-        public async Task<JsonResult> CheckCustomerZoneArea(string zoneArea)
+        public async Task<JsonResult> CheckCustomerZoneArea(string areaName)
         {
-            if (string.IsNullOrEmpty(zoneArea))
+            if (string.IsNullOrEmpty(areaName))
             {
                 return Json(false);
             }
 
-            var exists = await _repository.CustomerZoneAreaExistsAsync(zoneArea);
+            var exists = await _repository.CustomerZoneAreaExistsAsync(areaName);
             return Json(!exists);
         }
+
 
 
 
