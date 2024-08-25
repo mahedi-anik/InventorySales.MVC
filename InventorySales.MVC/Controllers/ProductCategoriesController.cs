@@ -1,10 +1,6 @@
 ﻿using InventorySales.MVC.Models.MasterData;
 using InventorySales.MVC.Repositories.IMasterDataRepository;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Logging;
-using System;
-using System.Linq;
-using System.Threading.Tasks;
 
 namespace InventorySales.MVC.Controllers
 {
@@ -80,7 +76,7 @@ namespace InventorySales.MVC.Controllers
                         model.ModifiedDate = currentDateTime;
 
                         _repository.Update(model);
-                        TempData["AlertMessage"] = "Product Category created successfully";
+                        TempData["AlertMessage"] = "Product Category updated successfully";
                         _logger.LogInformation("ProductCategory {Name} updated successfully by {ModifiedBy}", model.CategoryName, createdBy);
                     }
 

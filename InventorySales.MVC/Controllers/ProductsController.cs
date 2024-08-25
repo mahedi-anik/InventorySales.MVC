@@ -7,9 +7,13 @@ namespace InventorySales.MVC.Controllers
 {
     public class ProductsController : Controller
     {
+        #region Fields
         private readonly IProductRepository _productRepository;
         private readonly ILogger<ProductsController> _logger;
         private readonly IWebHostEnvironment _webHostEnvironment;
+        #endregion
+
+        #region Ctor
 
         public ProductsController(IProductRepository productRepository, ILogger<ProductsController> logger, IWebHostEnvironment webHostEnvironment)
         {
@@ -17,6 +21,10 @@ namespace InventorySales.MVC.Controllers
             _logger = logger;
             _webHostEnvironment = webHostEnvironment;
         }
+
+        #endregion
+
+        #region Methods
         public async Task<IActionResult> Index()
         {
             //var products = await _productRepository.GetAllAsync();
@@ -53,7 +61,7 @@ namespace InventorySales.MVC.Controllers
 
         // POST: CreateOrUpdate
         [HttpPost]
-        public async Task<IActionResult> CreateOrUpdate(ProductViewModel model, IFormFile imageFile)
+        public async Task<IActionResult> CreateOrUpdate(ProductViewModel model, IFormFile? imageFile)
         {
             if (!ModelState.IsValid)
             {
@@ -105,13 +113,26 @@ namespace InventorySales.MVC.Controllers
 
             try
             {
+                var createdBy = User.Identity.Name;
+                var currentDateTime = DateTime.UtcNow;
+
                 if (model.Product.Id == 0)
                 {
+                    model.Product.CreatedBy = createdBy;
+                    model.Product.CreatedDate = currentDateTime;
                     _productRepository.Create(model.Product);
+                    TempData["AlertMessage"] = "Product created successfully";
+                    _logger.LogInformation("Productcreated successfully by {CreatedBy}", model.Product.ProductName, createdBy);
+
                 }
                 else
                 {
+                    model.Product.ModifiedBy = createdBy;
+                    model.Product.ModifiedDate = currentDateTime;
                     _productRepository.Update(model.Product);
+                    TempData["AlertMessage"] = "Product updated successfully";
+                    _logger.LogInformation("Product {Name} updated successfully by {ModifiedBy}", model.Product.ProductName, createdBy);
+
                 }
 
                 return RedirectToAction(nameof(Index));
@@ -127,6 +148,11 @@ namespace InventorySales.MVC.Controllers
             }
         }
 
+
+
+
+
+        #endregion
 
     }
 

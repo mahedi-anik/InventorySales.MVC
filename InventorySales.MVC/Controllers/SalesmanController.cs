@@ -6,17 +6,23 @@ namespace InventorySales.MVC.Controllers
 {
     public class SalesmanController : Controller
     {
+        #region Fields
         private readonly ISalesmanRepository _repository;
         private readonly ILogger<SalesmanController> _logger;
         private readonly IWebHostEnvironment _webHostEnvironment;
+        #endregion
 
-
+        #region Ctor
         public SalesmanController(ISalesmanRepository repository, ILogger<SalesmanController> logger, IWebHostEnvironment webHostEnvironment)
         {
             _repository = repository;
             _logger = logger;
             _webHostEnvironment = webHostEnvironment;
         }
+
+        #endregion
+
+        #region Methods
 
         // GET: Salesman
         public async Task<IActionResult> Index()
@@ -44,23 +50,24 @@ namespace InventorySales.MVC.Controllers
 
         // POST: CreateOrUpdate
         [HttpPost]
-        public async Task<IActionResult> CreateOrUpdate(Salesman model, IFormFile imageFile)
+        public async Task<IActionResult> CreateOrUpdate(Salesman model, IFormFile? imageFile)
         {
             if (!ModelState.IsValid)
             {
                 return View(model);
             }
 
-            // Validate file size (must be under 500KB)
-            if (imageFile != null && imageFile.Length > 512000)
-            {
-                ModelState.AddModelError("ImageFile", "File size must be under 500KB.");
-                return View(model);
-            }
-
-            // Check if an image already exists and needs to be deleted
+            // Check if an image was uploaded
             if (imageFile != null && imageFile.Length > 0)
             {
+                // Validate file size (must be under 500KB)
+                if (imageFile.Length > 512000)
+                {
+                    ModelState.AddModelError("ImageFile", "File size must be under 500KB.");
+                    return View(model);
+                }
+
+                // Check if an image already exists and needs to be deleted
                 if (!string.IsNullOrEmpty(model.ImageURL))
                 {
                     string oldImagePath = Path.Combine(_webHostEnvironment.WebRootPath, model.ImageURL.TrimStart('/'));
@@ -90,6 +97,15 @@ namespace InventorySales.MVC.Controllers
 
                 model.ImageURL = "/images/salesman/" + uniqueFileName; // Save the relative path to the database
             }
+            // If no image is uploaded, retain the existing ImageURL
+            else if (model.Id != 0)
+            {
+                var existingSalesman = _repository.FindById(model.Id);
+                if (existingSalesman != null)
+                {
+                    model.ImageURL = existingSalesman.ImageURL;
+                }
+            }
 
             try
             {
@@ -102,7 +118,7 @@ namespace InventorySales.MVC.Controllers
                     model.CreatedDate = currentDateTime;
                     _repository.Create(model);
                     TempData["AlertMessage"] = "Salesman created successfully";
-                    _logger.LogInformation("Salesman successfully by {CreatedBy}", model.SalesmanName, createdBy);
+                    _logger.LogInformation("Salesman successfully created by {CreatedBy}", model.SalesmanName, createdBy);
                 }
                 else
                 {
@@ -111,17 +127,37 @@ namespace InventorySales.MVC.Controllers
                     _repository.Update(model);
                     TempData["AlertMessage"] = "Salesman updated successfully";
                     _logger.LogInformation("Salesman updated successfully by {ModifiedBy}", model.SalesmanName, createdBy);
-
                 }
 
                 return RedirectToAction(nameof(Index));
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error occurred while saving the product");
-                ModelState.AddModelError("", "An error occurred while saving the product.");
+                _logger.LogError(ex, "Error occurred while saving the salesman");
+                ModelState.AddModelError("", "An error occurred while saving the salesman.");
                 return View(model);
             }
         }
+
+
+        [HttpPost]
+        public async Task<JsonResult> CheckSalesmanMobileNo(string mobileNo)
+        {
+            if (string.IsNullOrEmpty(mobileNo))
+            {
+                return Json(false);
+            }
+
+            var exists = await _repository.SalesmanMobileNoExistsAsync(mobileNo);
+            return Json(!exists);
+        }
+
+
+
+
+
+        #endregion
+
+
     }
 }

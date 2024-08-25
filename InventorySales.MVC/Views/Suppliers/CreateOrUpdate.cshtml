@@ -1,0 +1,123 @@
+﻿@model InventorySales.MVC.Models.MasterData.Supplier
+
+@{
+    ViewData["Title"] = Model.Id == 0 ? "Create Supplier" : "Edit Supplier";
+}
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-xs-12 col-md-12">
+                <div class="card card-primary">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            @ViewData["Title"]
+                        </h3>
+                    </div>
+
+                    <form asp-action="CreateOrUpdate" method="post" id="formCreateOrUpdate">
+                        <div class="card-body">
+                            <div class="row">
+                                <input type="hidden" asp-for="Id" />
+                                <div class="col-12 col-sm-4">
+                                    <div class="form-group">
+                                        <label asp-for="SupplierName" class="control-label">Supplier Name</label>
+                                        <input asp-for="SupplierName" class="form-control" required />
+                                        <span asp-validation-for="SupplierName" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-4">
+                                    <div class="form-group">
+                                        <label asp-for="Mobile" class="control-label">Mobile No.</label>
+                                        <input asp-for="Mobile" class="form-control" required id="MobileNoInput" maxlength="11" pattern="\d{11}" title="Mobile number must be exactly 11 digits." />
+                                        <span asp-validation-for="Mobile" class="text-danger" id="MobileNoError"></span>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-4">
+                                    <div class="form-group">
+                                        <label asp-for="Email" class="control-label">Email</label>
+                                        <input type="email" asp-for="Email" class="form-control" />
+                                        <span asp-validation-for="Email" class="text-danger"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        <label asp-for="ContactPersonName" class="control-label">Contact Person Name</label>
+                                        <input asp-for="ContactPersonName" class="form-control" />
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        <label asp-for="ContactPersonMobile" class="control-label">Contact Person Mobile</label>
+                                        <input asp-for="ContactPersonMobile" class="form-control" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-12 col-sm-12">
+                                    <div class="form-group">
+                                        <label asp-for="Address" class="control-label">Address</label>
+                                        <input asp-for="Address" class="form-control" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-12 col-sm-4">
+                                    <div class="form-group  custom-control custom-switch custom-switch-off-danger custom-switch-on-success">
+                                        <input type="checkbox" asp-for="IsActive" class="custom-control-input" id="customSwitch1">
+                                        <label class="custom-control-label" asp-for="IsActive" for="customSwitch1">Active/Inactive</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <input type="submit" value="Save" class="btn btn-primary" />
+                                <a href="@Url.Action("Index")" class="btn btn-secondary">Cancel</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // Mobile number validation
+            $('#MobileNoInput').on('input', function () {
+                var mobileNo = $(this).val();
+                var $errorElement = $('#MobileNoError');
+                var mobileNoRegex = /^\d{11}$/; // Regex for mobile number
+
+                if (!mobileNoRegex.test(mobileNo)) {
+                    $errorElement.text('Mobile no. must be exactly 11 digits.');
+                    return;
+                }
+
+                $.ajax({
+                    url: '@Url.Action("CheckCustomerMobileNo", "Customers")',
+                    type: 'POST',
+                    data: { mobileNo: mobileNo },
+                    success: function (response) {
+                        if (!response) {
+                            $errorElement.text('Mobile no. already exists. Please try another one.');
+                        } else {
+                            $errorElement.text('');
+                        }
+                    }
+                });
+            });
+
+            // Form submit validation
+            $('#formCreateOrUpdate').on('submit', function (event) {
+                var $errorElement = $('#MobileNoError');
+                if ($errorElement.text().length > 0) {
+                    event.preventDefault();
+                }
+            });
+        });
+    </script>
+}

@@ -69,13 +69,24 @@ namespace InventorySales.MVC.Controllers
 
             try
             {
+                var createdBy = User.Identity.Name;
+                var currentDateTime = DateTime.UtcNow;
+
                 if (model.customer.Id == 0)
                 {
+                    model.customer.CreatedBy = createdBy;
+                    model.customer.CreatedDate = currentDateTime;
                     _repository.Create(model.customer);
+                    TempData["AlertMessage"] = "Customer created successfully";
+                    _logger.LogInformation("Customer created successfully by {CreatedBy}", model.customer.CustomerName, createdBy);
                 }
                 else
                 {
+                    model.customer.ModifiedBy = createdBy;
+                    model.customer.ModifiedDate = currentDateTime;
                     _repository.Update(model.customer);
+                    TempData["AlertMessage"] = "Customer Updated successfully";
+                    _logger.LogInformation("Customer updated successfully by {CreatedBy}", model.customer.CustomerName, createdBy);
                 }
 
                 return RedirectToAction(nameof(Index));

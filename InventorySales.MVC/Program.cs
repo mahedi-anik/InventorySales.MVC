@@ -43,6 +43,7 @@ builder.Services.ConfigureApplicationCookie(options =>
 
 // Add services to the container
 builder.Services.AddScoped<IUserAuthenticationService, UserAuthenticationService>();
+builder.Services.AddScoped<ICompanyRepository, CompanyRepository>();
 builder.Services.AddScoped<IUnitOfMeasurementRepository, UnitOfMeasurementRepository>();
 builder.Services.AddScoped<IProductCategoryRepository, ProductCategoryRepository>();
 builder.Services.AddScoped<IProductBrandRepository, ProductBrandRepository>();
@@ -50,6 +51,8 @@ builder.Services.AddScoped<IProductRepository, ProductRepository>();
 builder.Services.AddScoped<ICustomerCategoryRepository, CustomerCategoryRepository>();
 builder.Services.AddScoped<ICustomerZoneAreaRepository, CustomerZoneAreaRepository>();
 builder.Services.AddScoped<ICustomerRepository, CustomerRepository>();
+builder.Services.AddScoped<ISalesmanRepository, SalesmanRepository>();
+builder.Services.AddScoped<ISupplierRepository, SupplierRepository>();
 
 var app = builder.Build();
 
