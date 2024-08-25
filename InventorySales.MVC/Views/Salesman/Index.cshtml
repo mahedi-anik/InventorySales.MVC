@@ -29,12 +29,12 @@
                             <table id="salesmanTable" class="table table-bordered table-striped">
                                 <thead>
                                     <tr>
-                                        <th>Image</th>
+                                        <th>&nbsp;</th>
                                         <th>Salesman Name</th>
                                         <th>Mobile</th>
                                         <th>Contact Person</th>
                                         <th>Contact Person Mobile</th>
-                                        <th>Address/th>
+                                        <th>Address</th>
                                         <th>Status</th>
                                         <th></th>
                                     </tr>
@@ -43,11 +43,11 @@
                                     @foreach (var item in Model)
                                     {
                                         <tr>
-                                            <td class="img-circle img-bordered-sm">
-                                                @if (!string.IsNullOrEmpty(item.ImageURL))
-                                                {
-                                                    <img src="@item.ImageURL" alt="Salesman Image" style="max-width: 100px;" />
-                                                }
+                                            <td class="user-block">
+                                                <img class="img-circle img-bordered-sm"
+                                                     src="@(string.IsNullOrEmpty(item.ImageURL) ? Url.Content("~/dist/img/default.png") : item.ImageURL)"
+                                                     alt="Salesman Image"
+                                                     style="max-width: 100px;" />
                                             </td>
                                             <td>@item.SalesmanName</td>
                                             <td>@item.Mobile</td>
