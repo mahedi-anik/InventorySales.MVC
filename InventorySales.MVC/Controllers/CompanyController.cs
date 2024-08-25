@@ -27,8 +27,14 @@ namespace InventorySales.MVC.Controllers
         // GET: Company
         public async Task<IActionResult> Index()
         {
-            var companies = await _repository.GetAllAsync();
-            return View(companies);
+            var company = (await _repository.GetAllAsync()).FirstOrDefault();
+
+            if (company == null)
+            {
+                return RedirectToAction(nameof(CreateOrUpdate));
+            }
+
+            return View(company);
         }
 
         // GET: CreateOrUpdate

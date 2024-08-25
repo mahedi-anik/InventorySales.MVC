@@ -1,4 +1,48 @@
-﻿@page
-@model InventorySales.MVC.Views.Company.IndexModel
-@{
-}
+﻿@model InventorySales.MVC.Models.MasterData.Company
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header p-2">
+                        <ul class="nav nav-pills">
+                            <li class="nav-item">
+                                <a class="nav-link active" href="#companyDetails" data-toggle="tab">About Company</a>
+                            </li>
+                        </ul>
+                    </div><!-- /.card-header -->
+                    <div class="card-body">
+                        <div class="tab-content">
+                            <div class="active tab-pane" id="companyDetails">
+                                <div class="post">
+                                    <div class="user-block">
+                                        <img class="img-circle img-bordered-sm" src="@(Model.LogoURL ?? "../../dist/img/default-company-logo.png")" alt="company logo">
+                                        <span class="username">
+                                            <a href="#">@Model.CompanyName</a>
+                                            <a href="@Url.Action("CreateOrUpdate", new { id = Model.Id })" class="float-right btn-tool">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                        </span>
+                                        <span class="description">Updated @Model.ModifiedDate</span>
+                                    </div>
+                                    <p>
+                                        <strong>Mobile One:</strong> @Model.MobileOne<br />
+                                        <strong>Mobile Two:</strong> @Model.MobileTwo<br />
+                                        <strong>Telephone:</strong> @Model.Telephone<br />
+                                        <strong>Email:</strong> @Model.Email<br />
+                                        <strong>Address:</strong> @Model.Address<br />
+                                    </p>
+                                </div>
+                            </div>
+                            <!-- /.tab-content -->
+                        </div><!-- /.card-body -->
+                    </div>
+                    <!-- /.card -->
+                </div>
+                <!-- /.col -->
+            </div>
+            <!-- /.row -->
+        </div>
+    </div><!-- /.container-fluid -->
+</section>
