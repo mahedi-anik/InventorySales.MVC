@@ -6,5 +6,6 @@ namespace InventorySales.MVC.Models.MasterData
     {
         public string CategoryName { get; set; }
         public string? Description { get; set; }
+        public virtual ICollection<Customer>? Customers { get; set; }
     }
 }

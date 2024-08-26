@@ -396,6 +396,183 @@ namespace InventorySales.MVC.Migrations
                     b.ToTable("ProductCategories");
                 });
 
+            modelBuilder.Entity("InventorySales.MVC.Models.MasterData.PurchaseOrder", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("ModifiedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("ModifiedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("OrderDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("SupplierId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("TotalAmount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SupplierId");
+
+                    b.ToTable("PurchaseOrder");
+                });
+
+            modelBuilder.Entity("InventorySales.MVC.Models.MasterData.PurchaseOrderDetail", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("ModifiedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("ModifiedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("PurchaseOrderId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("TotalPrice")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("UnitPrice")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId");
+
+                    b.HasIndex("PurchaseOrderId");
+
+                    b.ToTable("PurchaseOrderDetail");
+                });
+
+            modelBuilder.Entity("InventorySales.MVC.Models.MasterData.SalesOrder", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("CustomerId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("ModifiedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("ModifiedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("OrderDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("SalesmanId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("TotalAmount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CustomerId");
+
+                    b.HasIndex("SalesmanId");
+
+                    b.ToTable("SalesOrder");
+                });
+
+            modelBuilder.Entity("InventorySales.MVC.Models.MasterData.SalesOrderDetail", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("ModifiedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("ModifiedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SalesOrderId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("TotalPrice")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("UnitPrice")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId");
+
+                    b.HasIndex("SalesOrderId");
+
+                    b.ToTable("SalesOrderDetail");
+                });
+
             modelBuilder.Entity("InventorySales.MVC.Models.MasterData.Salesman", b =>
                 {
                     b.Property<int>("Id")
@@ -658,7 +835,7 @@ namespace InventorySales.MVC.Migrations
             modelBuilder.Entity("InventorySales.MVC.Models.MasterData.Customer", b =>
                 {
                     b.HasOne("InventorySales.MVC.Models.MasterData.CustomerCategory", "CustomerCategory")
-                        .WithMany()
+                        .WithMany("Customers")
                         .HasForeignKey("CustomerCategoryId");
 
                     b.HasOne("InventorySales.MVC.Models.MasterData.CustomerZoneArea", "CustomerZoneArea")
@@ -673,15 +850,15 @@ namespace InventorySales.MVC.Migrations
             modelBuilder.Entity("InventorySales.MVC.Models.MasterData.Product", b =>
                 {
                     b.HasOne("InventorySales.MVC.Models.MasterData.ProductBrand", "ProductBrand")
-                        .WithMany()
+                        .WithMany("Products")
                         .HasForeignKey("ProductBrandId");
 
                     b.HasOne("InventorySales.MVC.Models.MasterData.ProductCategory", "ProductCategory")
-                        .WithMany()
+                        .WithMany("Products")
                         .HasForeignKey("ProductCategoryId");
 
                     b.HasOne("InventorySales.MVC.Models.MasterData.UnitOfMeasurement", "UnitOfMeasurement")
-                        .WithMany()
+                        .WithMany("Products")
                         .HasForeignKey("UnitMeasurementId");
 
                     b.Navigation("ProductBrand");
@@ -689,6 +866,74 @@ namespace InventorySales.MVC.Migrations
                     b.Navigation("ProductCategory");
 
                     b.Navigation("UnitOfMeasurement");
+                });
+
+            modelBuilder.Entity("InventorySales.MVC.Models.MasterData.PurchaseOrder", b =>
+                {
+                    b.HasOne("InventorySales.MVC.Models.MasterData.Supplier", "Supplier")
+                        .WithMany("PurchaseOrders")
+                        .HasForeignKey("SupplierId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Supplier");
+                });
+
+            modelBuilder.Entity("InventorySales.MVC.Models.MasterData.PurchaseOrderDetail", b =>
+                {
+                    b.HasOne("InventorySales.MVC.Models.MasterData.Product", "Product")
+                        .WithMany("PurchaseOrderDetails")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("InventorySales.MVC.Models.MasterData.PurchaseOrder", "PurchaseOrder")
+                        .WithMany("PurchaseOrderDetails")
+                        .HasForeignKey("PurchaseOrderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Product");
+
+                    b.Navigation("PurchaseOrder");
+                });
+
+            modelBuilder.Entity("InventorySales.MVC.Models.MasterData.SalesOrder", b =>
+                {
+                    b.HasOne("InventorySales.MVC.Models.MasterData.Customer", "Customer")
+                        .WithMany("SalesOrders")
+                        .HasForeignKey("CustomerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("InventorySales.MVC.Models.MasterData.Salesman", "Salesman")
+                        .WithMany("SalesOrders")
+                        .HasForeignKey("SalesmanId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Customer");
+
+                    b.Navigation("Salesman");
+                });
+
+            modelBuilder.Entity("InventorySales.MVC.Models.MasterData.SalesOrderDetail", b =>
+                {
+                    b.HasOne("InventorySales.MVC.Models.MasterData.Product", "Product")
+                        .WithMany("SalesOrderDetails")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("InventorySales.MVC.Models.MasterData.SalesOrder", "SalesOrder")
+                        .WithMany("SalesOrderDetails")
+                        .HasForeignKey("SalesOrderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Product");
+
+                    b.Navigation("SalesOrder");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -740,6 +985,58 @@ namespace InventorySales.MVC.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("InventorySales.MVC.Models.MasterData.Customer", b =>
+                {
+                    b.Navigation("SalesOrders");
+                });
+
+            modelBuilder.Entity("InventorySales.MVC.Models.MasterData.CustomerCategory", b =>
+                {
+                    b.Navigation("Customers");
+                });
+
+            modelBuilder.Entity("InventorySales.MVC.Models.MasterData.Product", b =>
+                {
+                    b.Navigation("PurchaseOrderDetails");
+
+                    b.Navigation("SalesOrderDetails");
+                });
+
+            modelBuilder.Entity("InventorySales.MVC.Models.MasterData.ProductBrand", b =>
+                {
+                    b.Navigation("Products");
+                });
+
+            modelBuilder.Entity("InventorySales.MVC.Models.MasterData.ProductCategory", b =>
+                {
+                    b.Navigation("Products");
+                });
+
+            modelBuilder.Entity("InventorySales.MVC.Models.MasterData.PurchaseOrder", b =>
+                {
+                    b.Navigation("PurchaseOrderDetails");
+                });
+
+            modelBuilder.Entity("InventorySales.MVC.Models.MasterData.SalesOrder", b =>
+                {
+                    b.Navigation("SalesOrderDetails");
+                });
+
+            modelBuilder.Entity("InventorySales.MVC.Models.MasterData.Salesman", b =>
+                {
+                    b.Navigation("SalesOrders");
+                });
+
+            modelBuilder.Entity("InventorySales.MVC.Models.MasterData.Supplier", b =>
+                {
+                    b.Navigation("PurchaseOrders");
+                });
+
+            modelBuilder.Entity("InventorySales.MVC.Models.MasterData.UnitOfMeasurement", b =>
+                {
+                    b.Navigation("Products");
                 });
 #pragma warning restore 612, 618
         }

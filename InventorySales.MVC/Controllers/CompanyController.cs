@@ -42,16 +42,19 @@ namespace InventorySales.MVC.Controllers
         {
             if (id == null)
             {
+                // Return an initialized Company model
                 return View(new Company());
             }
 
-            var salesman = _repository.FindById(id.Value);
-            if (salesman == null)
+            var company = _repository.FindById(id.Value);
+            if (company == null)
             {
-                _logger.LogError("Company with ID not found", id);
-                return NotFound();
+                // Log the error and return a new Company model instead of null
+                _logger.LogError("Company with ID {Id} not found", id);
+                return View(new Company());
             }
-            return View(salesman);
+
+            return View(company);
         }
 
         // POST: CreateOrUpdate

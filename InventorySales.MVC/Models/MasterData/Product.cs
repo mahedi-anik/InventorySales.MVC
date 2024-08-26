@@ -21,7 +21,7 @@ namespace InventorySales.MVC.Models.MasterData
         public decimal BuyingPrice { get; set; }
         public decimal SellingPrice { get; set; }
         public string? Description { get; set; }
-
-
+        public virtual ICollection<PurchaseOrderDetail>? PurchaseOrderDetails { get; set; }
+        public virtual ICollection<SalesOrderDetail>? SalesOrderDetails { get; set; }
     }
 }

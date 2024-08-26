@@ -17,7 +17,7 @@
                             <div class="active tab-pane" id="companyDetails">
                                 <div class="post">
                                     <div class="user-block">
-                                        <img class="img-circle img-bordered-sm" src="@(Model.LogoURL ?? "../../dist/img/default-company-logo.png")" alt="company logo">
+                                        <img class="profile-user-img img-fluid img-circle" src="@(Model.LogoURL ?? "../../dist/img/default-company-logo.png")" alt="company logo">
                                         <span class="username">
                                             <a href="#">@Model.CompanyName</a>
                                             <a href="@Url.Action("CreateOrUpdate", new { id = Model.Id })" class="float-right btn-tool">

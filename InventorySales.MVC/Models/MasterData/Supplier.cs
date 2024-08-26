@@ -10,5 +10,6 @@ namespace InventorySales.MVC.Models.MasterData
         public string? ContactPersonName { get; set; }
         public string? ContactPersonMobile { get; set; }
         public string? Address { get; set; }
+        public virtual ICollection<PurchaseOrder>? PurchaseOrders { get; set; }
     }
 }
