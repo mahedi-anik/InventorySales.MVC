@@ -19,9 +19,23 @@ namespace InventorySales.MVC.Controllers
         public async Task<ActionResult> Index(string roleId)
         {
             var model = new PermissionViewModel();
-            var allPermissions = Permissions.GeneratePermissionsForModule("Products")
-                                          .Select(p => new RoleClaimsViewModel { Value = p })
-                                          .ToList();
+
+            // Generate permissions for different modules
+            var allPermissions = new List<RoleClaimsViewModel>();
+
+            // Add permissions for the "CompanyInfo" module
+            allPermissions.AddRange(Permissions.GeneratePermissionsForModule("CompanyInfo")
+                                                .Select(p => new RoleClaimsViewModel { Value = p }));
+
+            // Add permissions for the "Products" module
+            allPermissions.AddRange(Permissions.GeneratePermissionsForModule("Product")
+                                                .Select(p => new RoleClaimsViewModel { Value = p }));
+           
+
+            // Add permissions for the "Supplier" module
+            allPermissions.AddRange(Permissions.GeneratePermissionsForModule("Supplier")
+                                                .Select(p => new RoleClaimsViewModel { Value = p }));
+
             var role = await _roleManager.FindByIdAsync(roleId);
             if (role == null)
             {
@@ -40,6 +54,7 @@ namespace InventorySales.MVC.Controllers
             model.RoleClaims = allPermissions;
             return View(model);
         }
+
 
         [HttpPost]
         public async Task<IActionResult> Update(PermissionViewModel model)

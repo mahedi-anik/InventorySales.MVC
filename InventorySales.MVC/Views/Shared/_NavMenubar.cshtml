@@ -212,6 +212,39 @@
                         </li>
                     </ul>
                 </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="nav-icon fas fa-user-cog"></i>
+                        <p>
+                            User Management
+                            <i class="fas fa-angle-left right"></i>
+                        </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a asp-controller="Users" asp-action="Index" class="nav-link @Url.MakeActiveClass("Users","Index")">
+                                <i class="far fa-circle nav-icon"></i>
+                                <p>Users</p>
+                            </a>
+                        </li>
+                    </ul>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a asp-controller="UserRoles" asp-action="Index" class="nav-link @Url.MakeActiveClass("UserRoles","Index")">
+                                <i class="far fa-circle nav-icon"></i>
+                                <p>User Roles</p>
+                            </a>
+                        </li>
+                    </ul>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a asp-controller="Roles" asp-action="Index" class="nav-link @Url.MakeActiveClass("Roles","Index")">
+                                <i class="far fa-circle nav-icon"></i>
+                                <p>Roles</p>
+                            </a>
+                        </li>
+                    </ul>                   
+                </li>
             </ul>
         </nav>
         <!-- /.sidebar-menu -->

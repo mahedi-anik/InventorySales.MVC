@@ -13,11 +13,11 @@
             };
         }
 
-        public static class Products
+        public static class CompanyInfo
         {
-            public const string View = "Permissions.Products.View";
-            public const string Create = "Permissions.Products.Create";
-            public const string Edit = "Permissions.Products.Edit";
+            public const string View = "Permissions.CompanyInfo.View";
+            public const string Create = "Permissions.CompanyInfo.Create";
+            public const string Edit = "Permissions.CompanyInfo.Edit";
             public const string Delete = "Permissions.Products.Delete";
         }
     }
