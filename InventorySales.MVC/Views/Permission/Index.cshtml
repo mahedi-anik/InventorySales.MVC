@@ -1,53 +1,95 @@
 ﻿@model InventorySales.MVC.Models.PermissionViewModel
-<h1>Permissions</h1>
-<br />
-<div class="card">
-    <div id="viewAll" class="card-body table-responsive">
-        <form asp-controller="permission" method="post" asp-action="Update" class="d-inline">
-            <input asp-for="@Model.RoleId" type="hidden" />
-            <table class="table table-striped" id="permissionTable">
-                <thead>
-                    <tr>
-                        <th>
-                            Type
-                        </th>
-                        <th>
-                            Permission
-                        </th>
-                        <th>
-                            Status
-                        </th>
-                    </tr>
-                </thead>
-                <tbody>
 
-                    @for (int i = 0; i < Model.RoleClaims.Count(); i++)
-                    {
-                        <tr>
-                            <td>
-                                <input asp-for="@Model.RoleClaims[i].Type" type="hidden" />
-                                @Model.RoleClaims[i].Type
-                            </td>
-                            <td>
-                                <input asp-for="@Model.RoleClaims[i].Value" type="hidden" />
-                                @Model.RoleClaims[i].Value
-                            </td>
-                            <td>
-                                <div class="form-check m-1">
-                                    <input asp-for="@Model.RoleClaims[i].Selected" class="form-check-input" />
-                                </div>
-                            </td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
+@{
+    ViewData["Title"] = "Manage Permissions";
+}
 
-            <div class="col-sm-12" style="padding: 20px 20px 0px 0px">
-                <button type="submit" id="save" class="btn btn-success">
-                    <i class="fa fa-check"></i>
-                    Save
-                </button>
+<section class="content">
+    <div class="container">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h3 class="card-title">Manage Permissions</h3>
             </div>
-        </form>
+            <div class="card-body">
+                <form asp-controller="Permission" asp-action="Update" method="post">
+                    <input asp-for="@Model.RoleId" type="hidden" />
+
+                    <div class="mb-3">
+                        <label for="moduleSelect" class="form-label">Filter by Module:</label>
+                        <select class="form-select" id="moduleSelect">
+                            <option value="">All Modules</option>
+                            @foreach (var module in new[] { "CompanyInfo", "Customer", "Product", "CustomerCategory", "CustomerZoneArea", "ProductBrand", "ProductCategory", "PurchaseOrder", "PurchaseOrderDetail", "ReturnOrder", "ReturnOrderDetail", "Salesman", "SalesOrder", "SalesOrderDetail", "Stock", "Supplier", "UnitOfMeasurement", "Warehouse" })
+                            {
+                                <option value="@module">@module</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <button type="button" class="btn btn-success" id="selectAllBtn">Select All</button>
+                        <button type="button" class="btn btn-danger ms-2" id="unselectAllBtn">Unselect All</button>
+                    </div>
+
+                    <table class="table table-hover table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Module</th>
+                                <th>Permission</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var claim in Model.RoleClaims)
+                            {
+                                <tr class="permission-row" data-module="@claim.Value.Split('.')[1]">
+                                    <td>@claim.Value.Split('.')[1]</td>
+                                    <td>@claim.Value.Split('.')[2]</td>
+                                    <td>
+                                        <div class="form-check">
+                                            <input asp-for="@claim.Selected" class="form-check-input" type="checkbox" />
+                                            <label class="form-check-label"></label>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+
+                    <div class="text-end mt-4">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fa fa-save"></i> Save Changes
+                        </button>
+                        <a href="@Url.Action("Index", "Roles")" class="btn btn-secondary ms-2">
+                            <i class="fa fa-times"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
     </div>
-</div>
+</section>
+
+@section Scripts {
+    <script>
+        document.getElementById('moduleSelect').addEventListener('change', function () {
+            var selectedModule = this.value.toLowerCase();
+            document.querySelectorAll('.permission-row').forEach(function (row) {
+                var module = row.getAttribute('data-module').toLowerCase();
+                row.style.display = selectedModule === '' || module === selectedModule ? '' : 'none';
+            });
+        });
+
+        document.getElementById('selectAllBtn').addEventListener('click', function () {
+            document.querySelectorAll('.permission-row .form-check-input').forEach(function (checkbox) {
+                checkbox.checked = true;
+            });
+        });
+
+        document.getElementById('unselectAllBtn').addEventListener('click', function () {
+            document.querySelectorAll('.permission-row .form-check-input').forEach(function (checkbox) {
+                checkbox.checked = false;
+            });
+        });
+    </script>
+}
+
