@@ -53,6 +53,7 @@ builder.Services.AddScoped<ICustomerZoneAreaRepository, CustomerZoneAreaReposito
 builder.Services.AddScoped<ICustomerRepository, CustomerRepository>();
 builder.Services.AddScoped<ISalesmanRepository, SalesmanRepository>();
 builder.Services.AddScoped<ISupplierRepository, SupplierRepository>();
+builder.Services.AddScoped<IWarehouseRepository, WarehouseRepository>();
 
 var app = builder.Build();
 

@@ -21,6 +21,14 @@ namespace InventorySales.MVC.Models.Domain
         public DbSet<UnitOfMeasurement> UnitOfMeasurements { get; set; }
         public DbSet<Salesman> Salesmen { get; set; }
         public DbSet<Supplier> Suppliers { get; set; }
+        public DbSet<Warehouse> Warehouses { get; set; }
+        public DbSet<PurchaseOrder> PurchaseOrders { get; set; }
+        public DbSet<PurchaseOrderDetail> PurchaseOrderDetails { get; set; }
+        public DbSet<SalesOrder> SalesOrders { get; set; }
+        public DbSet<SalesOrderDetail> SalesOrderDetails { get; set; }
+        public DbSet<ReturnOrder> ReturnOrders { get; set; }
+        public DbSet<ReturnOrderDetail> ReturnOrderDetails { get; set; }
+        public DbSet<Stock> Stocks { get; set; }
 
 
         protected override void OnModelCreating(ModelBuilder builder)
