@@ -22,8 +22,8 @@
                                 <div class="col-12 col-sm-12">
                                     <div class="form-group">
                                         <label asp-for="WarehouseName" class="control-label">Warehouse Name</label>
-                                        <input asp-for="WarehouseName" class="form-control" required />
-                                        <span asp-validation-for="WarehouseName" class="text-danger"></span>
+                                        <input asp-for="WarehouseName" class="form-control" required id="warehouseNameInput" />
+                                        <span asp-validation-for="WarehouseName" class="text-danger" id="warehouseNameError"></span>
                                     </div>
                                 </div>
                             </div>
@@ -31,8 +31,8 @@
                                 <div class="col-12 col-sm-4">
                                     <div class="form-group">
                                         <label asp-for="Location" class="control-label">Location</label>
-                                        <input asp-for="Location" class="form-control"  />
-                                        <span asp-validation-for="Location" class="text-danger" ></span>
+                                        <input asp-for="Location" class="form-control" />
+                                        <span asp-validation-for="Location" class="text-danger"></span>
                                     </div>
                                 </div>
                                 <div class="col-12 col-sm-4">
@@ -44,11 +44,11 @@
                                 </div>
                                 <div class="col-12 col-sm-4">
                                     <div class="form-group">
-                                        <label asp-for="ContactNumber" class="control-label">Mobile No. Two</label>
+                                        <label asp-for="ContactNumber" class="control-label">Contact Number</label>
                                         <input asp-for="ContactNumber" class="form-control" id="MobileNoInput" maxlength="11" pattern="\d{11}" title="Mobile number must be exactly 11 digits." />
                                         <span asp-validation-for="ContactNumber" class="text-danger" id="MobileNoError"></span>
                                     </div>
-                                </div>                              
+                                </div>
                             </div>
                             <div class="row">
                                 <div class="col-12 col-sm-12">
@@ -76,10 +76,11 @@
 @section Scripts {
     <script>
         $(document).ready(function () {
+            var isWarehouseNameValid = true;
+
             // Function to allow only numeric input
             function allowOnlyNumbers(event) {
                 const keyCode = event.which ? event.which : event.keyCode;
-                // Allow only numbers (0-9), backspace (8), delete (46), and arrow keys (37-40)
                 if (keyCode < 48 || keyCode > 57) {
                     if (keyCode !== 8 && keyCode !== 46 && (keyCode < 37 || keyCode > 40)) {
                         event.preventDefault();
@@ -89,7 +90,6 @@
 
             // Apply numeric-only restriction on mobile number inputs
             $('#MobileNoInput').on('keydown', allowOnlyNumbers);
-            $('#EMobileNoInput').on('keydown', allowOnlyNumbers);
 
             // Mobile number validation
             $('#MobileNoInput').on('input', function () {
@@ -99,44 +99,49 @@
 
                 if (!mobileNoRegex.test(mobileNo)) {
                     $errorElement.text('Mobile no. must be exactly 11 digits.');
-                    return;
-                }
-
-                $.ajax({
-                    url: '@Url.Action("CheckSalesmanMobileNo", "Salesman")',
-                    type: 'POST',
-                    data: { mobileNo: mobileNo },
-                    success: function (response) {
-                        if (!response) {
-                            $errorElement.text('Mobile no. already exists. Please try another one.');
-                        } else {
-                            $errorElement.text('');
-                        }
-                    }
-                });
-            });
-
-            // Emergency Contact Person Mobile number validation
-            $('#EMobileNoInput').on('input', function () {
-                var emobileNo = $(this).val();
-                var $errorElement = $('#EMobileNoError');
-                var mobileNoRegex = /^\d{11}$/;
-
-                if (!mobileNoRegex.test(emobileNo)) {
-                    $errorElement.text('Mobile no. must be exactly 11 digits.');
                 } else {
                     $errorElement.text('');
                 }
             });
 
+            // Warehouse name validation
+            $('#warehouseNameInput').on('input', function () {
+                var warehouseName = $(this).val();
+                var $errorElement = $('#warehouseNameError');
+                var $submitButton = $('input[type="submit"]');
+
+                $.ajax({
+                    url: '@Url.Action("CheckWarehouseName", "Warehouse")',
+                    type: 'POST',
+                    data: { warehouseName: warehouseName },
+                    success: function (response) {
+                        if (!response) {
+                            $errorElement.text('Warehouse name already exists. Please try another one.');
+                            isWarehouseNameValid = false;
+                            $submitButton.prop('disabled', true);
+                        } else {
+                            $errorElement.text('');
+                            isWarehouseNameValid = true;
+                            $submitButton.prop('disabled', false);
+                        }
+                    },
+                    error: function () {
+                        $errorElement.text('An error occurred while validating the warehouse name.');
+                        isWarehouseNameValid = false;
+                        $submitButton.prop('disabled', true);
+                    }
+                });
+            });
+
             // Form submit validation
             $('#formCreateOrUpdate').on('submit', function (event) {
-                var $errorElement = $('#MobileNoError');
-                if ($errorElement.text().length > 0) {
+                var mobileNoError = $('#MobileNoError').text();
+                var warehouseNameError = $('#warehouseNameError').text();
+
+                if (!isWarehouseNameValid || mobileNoError.length > 0 || warehouseNameError.length > 0) {
                     event.preventDefault();
                 }
             });
         });
     </script>
-
 }
