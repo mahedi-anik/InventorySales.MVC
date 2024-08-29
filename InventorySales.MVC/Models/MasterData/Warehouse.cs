@@ -8,7 +8,7 @@ namespace InventorySales.MVC.Models.MasterData
         public string? Location { get; set; }
         public string? ManagerName { get; set; }
         public string? ContactNumber { get; set; }
-        public virtual ICollection<Stock>? Stocks { get; set; }
+        public virtual ICollection<PurchaseOrder>? PurchaseOrders { get; set; }
     }
 
 }

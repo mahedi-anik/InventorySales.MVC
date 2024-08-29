@@ -1,0 +1,133 @@
+﻿@model InventorySales.MVC.ViewModels.PurchaseOrderViewModel
+
+@{
+    ViewData["Title"] = Model.PurchaseOrder.Id == 0 ? "Create Purchase Order" : "Edit Purchase Order";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<form asp-action="CreateOrUpdate">
+    <div class="form-group">
+        <label asp-for="PurchaseOrder.ChallanNo" class="control-label"></label>
+        <input asp-for="PurchaseOrder.ChallanNo" class="form-control" readonly />
+        <span asp-validation-for="PurchaseOrder.ChallanNo" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="PurchaseOrder.SupplierId" class="control-label"></label>
+        <select asp-for="PurchaseOrder.SupplierId" class="form-control" asp-items="ViewBag.SupplierSelectList"></select>
+        <span asp-validation-for="PurchaseOrder.SupplierId" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="PurchaseOrder.OrderDate" class="control-label"></label>
+        <input asp-for="PurchaseOrder.OrderDate" class="form-control" type="date" />
+        <span asp-validation-for="PurchaseOrder.OrderDate" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="PurchaseOrder.TotalAmount" class="control-label"></label>
+        <input asp-for="PurchaseOrder.TotalAmount" class="form-control" type="number" step="0.01" />
+        <span asp-validation-for="PurchaseOrder.TotalAmount" class="text-danger"></span>
+    </div>
+
+    <h3>Purchase Order Details</h3>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Unit Price</th>
+                <th>Total Price</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="purchaseOrderDetails">
+            @for (var i = 0; i < Model.PurchaseOrderDetails.Count; i++)
+            {
+                <tr>
+                    <td>
+                        <select asp-for="PurchaseOrderDetails[@i].ProductId" class="form-control" asp-items="ViewBag.ProductSelectList"></select>
+                        <span asp-validation-for="PurchaseOrderDetails[@i].ProductId" class="text-danger"></span>
+                    </td>
+                    <td>
+                        <input asp-for="PurchaseOrderDetails[@i].Quantity" class="form-control" type="number" />
+                        <span asp-validation-for="PurchaseOrderDetails[@i].Quantity" class="text-danger"></span>
+                    </td>
+                    <td>
+                        <input asp-for="PurchaseOrderDetails[@i].UnitPrice" class="form-control" type="number" step="0.01" />
+                        <span asp-validation-for="PurchaseOrderDetails[@i].UnitPrice" class="text-danger"></span>
+                    </td>
+                    <td>
+                        <input asp-for="PurchaseOrderDetails[@i].TotalPrice" class="form-control" type="number" step="0.01" readonly />
+                        <span asp-validation-for="PurchaseOrderDetails[@i].TotalPrice" class="text-danger"></span>
+                    </td>
+                    <td>
+                        <button type="button" class="btn btn-danger remove-row">Remove</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <button type="button" class="btn btn-secondary" id="addDetailRow">Add Detail</button>
+
+    <div class="form-group">
+        <button type="submit" class="btn btn-primary">Save</button>
+    </div>
+</form>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            let detailIndex = @Model.PurchaseOrderDetails.Count;
+
+            // Add detail row
+            document.getElementById('addDetailRow').addEventListener('click', function () {
+                const rowHtml = `
+                    <tr>
+                        <td>
+                            <select name="PurchaseOrderDetails[${detailIndex}].ProductId" class="form-control">
+        @foreach (var product in ViewBag.ProductSelectList)
+        {
+                                        <option value="@product.Value">@product.Text</option>
+        }
+                            </select>
+                            <span class="text-danger"></span>
+                        </td>
+                        <td>
+                            <input name="PurchaseOrderDetails[${detailIndex}].Quantity" class="form-control" type="number" />
+                            <span class="text-danger"></span>
+                        </td>
+                        <td>
+                            <input name="PurchaseOrderDetails[${detailIndex}].UnitPrice" class="form-control" type="number" step="0.01" />
+                            <span class="text-danger"></span>
+                        </td>
+                        <td>
+                            <input name="PurchaseOrderDetails[${detailIndex}].TotalPrice" class="form-control" type="number" step="0.01" readonly />
+                            <span class="text-danger"></span>
+                        </td>
+                        <td>
+                            <button type="button" class="btn btn-danger remove-row">Remove</button>
+                        </td>
+                    </tr>
+                `;
+                document.getElementById('purchaseOrderDetails').insertAdjacentHTML('beforeend', rowHtml);
+                detailIndex++;
+            });
+
+            // Remove detail row
+            document.getElementById('purchaseOrderDetails').addEventListener('click', function (e) {
+                if (e.target && e.target.classList.contains('remove-row')) {
+                    e.target.closest('tr').remove();
+                }
+            });
+
+            // Calculate total price
+            document.getElementById('purchaseOrderDetails').addEventListener('input', function (e) {
+                if (e.target && (e.target.name.endsWith('Quantity') || e.target.name.endsWith('UnitPrice'))) {
+                    const row = e.target.closest('tr');
+                    const quantity = parseFloat(row.querySelector('[name$=".Quantity"]').value) || 0;
+                    const unitPrice = parseFloat(row.querySelector('[name$=".UnitPrice"]').value) || 0;
+                    row.querySelector('[name$=".TotalPrice"]').value = (quantity * unitPrice).toFixed(2);
+                }
+            });
+        });
+    </script>
+}

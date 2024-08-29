@@ -1,5 +1,6 @@
 ﻿using InventorySales.MVC.Models.Domain;
 using InventorySales.MVC.Repositories.Abstract;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
 
@@ -76,6 +77,18 @@ namespace InventorySales.MVC.Repositories.Implementation
         public async Task<List<T>> GetAllAsync(Expression<Func<T, bool>> expression)
         {
             return await ctx.Set<T>().Where(expression).ToListAsync();
+        }
+        public async Task<string> ExecuteScalarStoredProcedureAsync(string storedProcedureName, params SqlParameter[] parameters)
+        {
+            using (var command = ctx.Database.GetDbConnection().CreateCommand())
+            {
+                command.CommandText = storedProcedureName;
+                command.CommandType = System.Data.CommandType.StoredProcedure;
+                command.Parameters.AddRange(parameters);
+                ctx.Database.OpenConnection();
+                var result = await command.ExecuteScalarAsync();
+                return result?.ToString();
+            }
         }
     }
 
