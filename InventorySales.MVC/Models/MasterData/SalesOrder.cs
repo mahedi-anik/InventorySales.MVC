@@ -5,6 +5,7 @@ namespace InventorySales.MVC.Models.MasterData
 {
     public class SalesOrder : AuditTrailBase
     {
+        public string InvoiceNo { get; set; }
         public int CustomerId { get; set; }
         [ForeignKey(nameof(CustomerId))]
         public virtual Customer Customer { get; set; }

@@ -6,5 +6,8 @@ namespace InventorySales.MVC.Repositories.IMasterDataRepository
     public interface IPurchaseOrderRepository : IBaseRepository<PurchaseOrder>
     {
         Task<string> GetNextChallanNoAsync();
+        Task<List<Product>> GetProductsAsync();
+        Task<List<Supplier>> GetSuppliersAsync();
+        Task<List<Warehouse>> GetWarehousesAsync();
     }
 }

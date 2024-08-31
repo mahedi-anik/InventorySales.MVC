@@ -12,6 +12,8 @@ namespace InventorySales.MVC.Models.MasterData
         public int WarehouseId { get; set; }
         [ForeignKey(nameof(WarehouseId))]
         public virtual Warehouse Warehouse { get; set; }
+        public string? PurchaseType { get; set; }
+        public string? LCNo { get; set; }
         public DateTime OrderDate { get; set; }
         public decimal TotalAmount { get; set; }
         public virtual ICollection<PurchaseOrderDetail>? PurchaseOrderDetails { get; set; }

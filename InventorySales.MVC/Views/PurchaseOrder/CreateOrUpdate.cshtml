@@ -1,133 +1,242 @@
-﻿@model InventorySales.MVC.ViewModels.PurchaseOrderViewModel
+﻿@model InventorySales.MVC.Models.DTO.PurchaseOrderViewModel
 
 @{
     ViewData["Title"] = Model.PurchaseOrder.Id == 0 ? "Create Purchase Order" : "Edit Purchase Order";
 }
 
-<h1>@ViewData["Title"]</h1>
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-xs-12 col-md-12">
+                <div class="card card-primary">
+                    <div class="card-header">
+                        <h3 class="card-title">@ViewData["Title"]</h3>
+                    </div>
+                    <form asp-action="CreateOrUpdate">
+                        <div class="card-body">
+                            <div class="row">
+                                @if (Model.PurchaseOrder.Id != 0)
+                                {
+                                    <div class="form-group">
+                                        <label asp-for="PurchaseOrder.ChallanNo" class="control-label"></label>
+                                        <input asp-for="PurchaseOrder.ChallanNo" class="form-control" readonly />
+                                    </div>
+                                }
+                                <div class="col-12 col-sm-3">
+                                    <div class="form-group">
+                                        <label asp-for="PurchaseOrder.OrderDate" class="control-label">Date</label>
+                                        <input id="orderDate" asp-for="PurchaseOrder.OrderDate" class="form-control" type="date" />
+                                        <span asp-validation-for="PurchaseOrder.OrderDate" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-3">
+                                    <div class="form-group">
+                                        <label asp-for="PurchaseOrder.SupplierId" class="control-label">Supplier</label>
+                                        <select asp-for="PurchaseOrder.SupplierId" class="form-control select2bs4" style="width: 100%;" asp-items="ViewBag.SupplierSelectList"></select>
+                                        <span asp-validation-for="PurchaseOrder.SupplierId" class="text-danger"></span>
+                                    </div>
+                                </div>
 
-<form asp-action="CreateOrUpdate">
-    <div class="form-group">
-        <label asp-for="PurchaseOrder.ChallanNo" class="control-label"></label>
-        <input asp-for="PurchaseOrder.ChallanNo" class="form-control" readonly />
-        <span asp-validation-for="PurchaseOrder.ChallanNo" class="text-danger"></span>
+                                <div class="col-12 col-sm-3">
+                                    <div class="form-group">
+                                        <label asp-for="PurchaseOrder.WarehouseId" class="control-label">Warehouse</label>
+                                        <select asp-for="PurchaseOrder.WarehouseId" class="form-control select2bs4" style="width: 100%;" asp-items="ViewBag.WarehouseSelectList"></select>
+                                        <span asp-validation-for="PurchaseOrder.WarehouseId" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-3">
+                                    <div class="form-group">
+                                        <label asp-for="PurchaseOrder.PurchaseType" class="control-label">Purchase Type</label>
+                                        <select asp-for="PurchaseOrder.PurchaseType" class="form-control select2bs4" style="width: 100%;" id="purchaseTypeSelect">
+                                            <option value="">Select Type</option>
+                                            <option value="Local Purchase">Local Purchase</option>
+                                            <option value="LC">LC</option>
+                                        </select>
+                                        <span asp-validation-for="PurchaseOrder.PurchaseType" class="text-danger"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row" id="lcNoRow" style="display: @(Model.PurchaseOrder.PurchaseType == "LC" ? "block" : "none")">
+                                <div class="form-group">
+                                    <label asp-for="PurchaseOrder.LCNo" class="control-label">LC No</label>
+                                    <input asp-for="PurchaseOrder.LCNo" class="form-control" />
+                                    <span asp-validation-for="PurchaseOrder.LCNo" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="row mb-2">
+                                <div class="col-12 d-flex justify-content-between align-items-center">
+                                    <h3 class="d-inline">
+                                        Purchase Items &nbsp;
+                                        <button type="button" class="btn btn-primary" id="add-detail-row">
+                                            <i class="fa fa-plus-circle" aria-hidden="true"></i>
+                                        </button>
+                                    </h3>
+                                    <span id="totalAmountDisplay" class="float-right font-weight-bold">
+                                        Total Amount: <b>৳</b><span id="totalAmountValue">0.00</span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Product</th>
+                                            <th>Quantity</th>
+                                            <th>Unit Price</th>
+                                            <th>Total Price</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="purchaseOrderDetails">
+                                        @for (var i = 0; i < Model.PurchaseOrderDetails.Count; i++)
+                                        {
+                                            <tr>
+                                                <td>
+                                                    <select name="PurchaseOrderDetails[@i].ProductId" class="form-control">
+                                                        @foreach (var product in ViewBag.ProductSelectList)
+                                                        {
+                                                            <option value="@product.Value">@product.Text</option>
+                                                        }
+                                                    </select>
+                                                    <span asp-validation-for="PurchaseOrderDetails[@i].ProductId" class="text-danger"></span>
+                                                </td>
+                                                <td>
+                                                    <input name="PurchaseOrderDetails[@i].Quantity" class="form-control" type="number" />
+                                                    <span asp-validation-for="PurchaseOrderDetails[@i].Quantity" class="text-danger"></span>
+                                                </td>
+                                                <td>
+                                                    <input name="PurchaseOrderDetails[@i].UnitPrice" class="form-control" type="number" step="0.01" />
+                                                    <span asp-validation-for="PurchaseOrderDetails[@i].UnitPrice" class="text-danger"></span>
+                                                </td>
+                                                <td>
+                                                    <input name="PurchaseOrderDetails[@i].TotalPrice" class="form-control" type="number" step="0.01" readonly />
+                                                    <span asp-validation-for="PurchaseOrderDetails[@i].TotalPrice" class="text-danger"></span>
+                                                </td>
+                                                <td>
+                                                    <button type="button" class="btn btn-danger remove-row">
+                                                        <i class="fas fa-trash" aria-hidden="true"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                                <button type="submit" class="btn btn-primary">Save</button>&nbsp;
+                                <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
     </div>
-    <div class="form-group">
-        <label asp-for="PurchaseOrder.SupplierId" class="control-label"></label>
-        <select asp-for="PurchaseOrder.SupplierId" class="form-control" asp-items="ViewBag.SupplierSelectList"></select>
-        <span asp-validation-for="PurchaseOrder.SupplierId" class="text-danger"></span>
-    </div>
-    <div class="form-group">
-        <label asp-for="PurchaseOrder.OrderDate" class="control-label"></label>
-        <input asp-for="PurchaseOrder.OrderDate" class="form-control" type="date" />
-        <span asp-validation-for="PurchaseOrder.OrderDate" class="text-danger"></span>
-    </div>
-    <div class="form-group">
-        <label asp-for="PurchaseOrder.TotalAmount" class="control-label"></label>
-        <input asp-for="PurchaseOrder.TotalAmount" class="form-control" type="number" step="0.01" />
-        <span asp-validation-for="PurchaseOrder.TotalAmount" class="text-danger"></span>
-    </div>
-
-    <h3>Purchase Order Details</h3>
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Product</th>
-                <th>Quantity</th>
-                <th>Unit Price</th>
-                <th>Total Price</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody id="purchaseOrderDetails">
-            @for (var i = 0; i < Model.PurchaseOrderDetails.Count; i++)
-            {
-                <tr>
-                    <td>
-                        <select asp-for="PurchaseOrderDetails[@i].ProductId" class="form-control" asp-items="ViewBag.ProductSelectList"></select>
-                        <span asp-validation-for="PurchaseOrderDetails[@i].ProductId" class="text-danger"></span>
-                    </td>
-                    <td>
-                        <input asp-for="PurchaseOrderDetails[@i].Quantity" class="form-control" type="number" />
-                        <span asp-validation-for="PurchaseOrderDetails[@i].Quantity" class="text-danger"></span>
-                    </td>
-                    <td>
-                        <input asp-for="PurchaseOrderDetails[@i].UnitPrice" class="form-control" type="number" step="0.01" />
-                        <span asp-validation-for="PurchaseOrderDetails[@i].UnitPrice" class="text-danger"></span>
-                    </td>
-                    <td>
-                        <input asp-for="PurchaseOrderDetails[@i].TotalPrice" class="form-control" type="number" step="0.01" readonly />
-                        <span asp-validation-for="PurchaseOrderDetails[@i].TotalPrice" class="text-danger"></span>
-                    </td>
-                    <td>
-                        <button type="button" class="btn btn-danger remove-row">Remove</button>
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
-    <button type="button" class="btn btn-secondary" id="addDetailRow">Add Detail</button>
-
-    <div class="form-group">
-        <button type="submit" class="btn btn-primary">Save</button>
-    </div>
-</form>
+</section>
 
 @section Scripts {
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            let detailIndex = @Model.PurchaseOrderDetails.Count;
+            const addDetailRowButton = document.getElementById('add-detail-row');
+            const purchaseOrderDetailsTable = document.getElementById('purchaseOrderDetails');
+            const totalAmountValue = document.getElementById('totalAmountValue');
+            const totalAmountInput = document.querySelector('input[name="PurchaseOrder.TotalAmount"]');
+            const orderDateInput = document.getElementById('orderDate');
+            const lcNoRow = document.getElementById('lcNoRow');
+            const purchaseTypeSelect = document.getElementById('purchaseTypeSelect');
+            const lcNoInput = document.querySelector('input[name="PurchaseOrder.LCNo"]');
 
-            // Add detail row
-            document.getElementById('addDetailRow').addEventListener('click', function () {
-                const rowHtml = `
-                    <tr>
+            // Set the default date to today's date
+            if (orderDateInput) {
+                const today = new Date().toISOString().split('T')[0];
+                orderDateInput.value = today;
+            }
+
+            // Toggle LCNo field visibility based on PurchaseType selection
+            function updateLCNoVisibility() {
+                if (purchaseTypeSelect && lcNoRow && lcNoInput) {
+                    if (purchaseTypeSelect.value === 'LC') {
+                        lcNoRow.style.display = 'block';
+                        lcNoInput.required = true;
+                    } else {
+                        lcNoRow.style.display = 'none';
+                        lcNoInput.required = false;
+                    }
+                }
+            }
+
+            // Initialize LC No visibility
+            updateLCNoVisibility();
+
+            if (purchaseTypeSelect) {
+                purchaseTypeSelect.addEventListener('change', updateLCNoVisibility);
+            }
+
+            // Add detail row functionality
+            if (addDetailRowButton && purchaseOrderDetailsTable) {
+                addDetailRowButton.addEventListener('click', function () {
+                    const rowCount = purchaseOrderDetailsTable.querySelectorAll('tr').length;
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
                         <td>
-                            <select name="PurchaseOrderDetails[${detailIndex}].ProductId" class="form-control">
-        @foreach (var product in ViewBag.ProductSelectList)
-        {
-                                        <option value="@product.Value">@product.Text</option>
-        }
+                            <select name="PurchaseOrderDetails[${rowCount}].ProductId" class="form-control">
+                                @foreach (var product in ViewBag.ProductSelectList)
+                                {
+                                    <option value="@product.Value">@product.Text</option>
+                                }
                             </select>
                             <span class="text-danger"></span>
                         </td>
                         <td>
-                            <input name="PurchaseOrderDetails[${detailIndex}].Quantity" class="form-control" type="number" />
+                            <input name="PurchaseOrderDetails[${rowCount}].Quantity" class="form-control" type="number" />
                             <span class="text-danger"></span>
                         </td>
                         <td>
-                            <input name="PurchaseOrderDetails[${detailIndex}].UnitPrice" class="form-control" type="number" step="0.01" />
+                            <input name="PurchaseOrderDetails[${rowCount}].UnitPrice" class="form-control" type="number" step="0.01" />
                             <span class="text-danger"></span>
                         </td>
                         <td>
-                            <input name="PurchaseOrderDetails[${detailIndex}].TotalPrice" class="form-control" type="number" step="0.01" readonly />
+                            <input name="PurchaseOrderDetails[${rowCount}].TotalPrice" class="form-control" type="number" step="0.01" readonly />
                             <span class="text-danger"></span>
                         </td>
                         <td>
-                            <button type="button" class="btn btn-danger remove-row">Remove</button>
+                            <button type="button" class="btn btn-danger remove-row">
+                                <i class="fas fa-trash" aria-hidden="true"></i>
+                            </button>
                         </td>
-                    </tr>
-                `;
-                document.getElementById('purchaseOrderDetails').insertAdjacentHTML('beforeend', rowHtml);
-                detailIndex++;
-            });
+                    `;
+                    purchaseOrderDetailsTable.appendChild(row);
+                });
+            }
 
-            // Remove detail row
-            document.getElementById('purchaseOrderDetails').addEventListener('click', function (e) {
-                if (e.target && e.target.classList.contains('remove-row')) {
-                    e.target.closest('tr').remove();
-                }
-            });
+            // Remove detail row functionality
+            if (purchaseOrderDetailsTable) {
+                purchaseOrderDetailsTable.addEventListener('click', function (e) {
+                    if (e.target && e.target.classList.contains('remove-row')) {
+                        e.target.closest('tr').remove();
+                        updateTotalAmount();
+                    }
+                });
+            }
 
-            // Calculate total price
-            document.getElementById('purchaseOrderDetails').addEventListener('input', function (e) {
-                if (e.target && (e.target.name.endsWith('Quantity') || e.target.name.endsWith('UnitPrice'))) {
-                    const row = e.target.closest('tr');
-                    const quantity = parseFloat(row.querySelector('[name$=".Quantity"]').value) || 0;
-                    const unitPrice = parseFloat(row.querySelector('[name$=".UnitPrice"]').value) || 0;
-                    row.querySelector('[name$=".TotalPrice"]').value = (quantity * unitPrice).toFixed(2);
+            // Update total amount on input change
+            function updateTotalAmount() {
+                let totalAmount = 0;
+                const rows = purchaseOrderDetailsTable.querySelectorAll('tr');
+                rows.forEach(row => {
+                    const quantity = parseFloat(row.querySelector('input[name$=".Quantity"]').value) || 0;
+                    const unitPrice = parseFloat(row.querySelector('input[name$=".UnitPrice"]').value) || 0;
+                    const totalPriceInput = row.querySelector('input[name$=".TotalPrice"]');
+                    const totalPrice = quantity * unitPrice;
+                    totalPriceInput.value = totalPrice.toFixed(2);
+                    totalAmount += totalPrice;
+                });
+                totalAmountValue.textContent = totalAmount.toFixed(2);
+                if (totalAmountInput) {
+                    totalAmountInput.value = totalAmount.toFixed(2);
                 }
-            });
+            }
+
+            // Attach change event listeners
+            purchaseOrderDetailsTable.addEventListener('input', updateTotalAmount);
         });
     </script>
 }

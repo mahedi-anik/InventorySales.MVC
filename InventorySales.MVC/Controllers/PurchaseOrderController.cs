@@ -1,8 +1,10 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using InventorySales.MVC.Models.MasterData;
-using InventorySales.MVC.Repositories.Abstract;
 using InventorySales.MVC.Repositories.IMasterDataRepository;
 using InventorySales.MVC.Models.DTO;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.Extensions.Logging;
+using InventorySales.MVC.Repositories.Abstract;
 
 namespace InventorySales.MVC.Controllers
 {
@@ -25,14 +27,14 @@ namespace InventorySales.MVC.Controllers
         // GET: /PurchaseOrder/
         public async Task<IActionResult> Index()
         {
-            var purchaseOrders = _purchaseOrderRepository.GetAllAsync();
+            var purchaseOrders = await _purchaseOrderRepository.GetAllAsync();
             return View(purchaseOrders);
         }
 
         // GET: /PurchaseOrder/CreateOrUpdate/{id?}
         public async Task<IActionResult> CreateOrUpdate(int? id)
         {
-            PurchaseOrderViewModel viewModel = new PurchaseOrderViewModel
+            var viewModel = new PurchaseOrderViewModel
             {
                 PurchaseOrder = id.HasValue ? _purchaseOrderRepository.FindById(id.Value) : new PurchaseOrder(),
                 PurchaseOrderDetails = id.HasValue ? await _purchaseOrderDetailRepository.GetAllAsync(p => p.PurchaseOrderId == id.Value) : new List<PurchaseOrderDetail>()
@@ -42,6 +44,11 @@ namespace InventorySales.MVC.Controllers
             {
                 return NotFound();
             }
+
+            // Populate select lists
+            ViewBag.ProductSelectList = new SelectList(await _purchaseOrderRepository.GetProductsAsync(), "Id", "ProductName");
+            ViewBag.SupplierSelectList = new SelectList(await _purchaseOrderRepository.GetSuppliersAsync(), "Id", "SupplierName");
+            ViewBag.WarehouseSelectList = new SelectList(await _purchaseOrderRepository.GetWarehousesAsync(), "Id", "WarehouseName");
 
             return View(viewModel);
         }
@@ -62,8 +69,7 @@ namespace InventorySales.MVC.Controllers
                     if (viewModel.PurchaseOrder.Id == 0)
                     {
                         // New PurchaseOrder
-                        var newChallanNo = await _purchaseOrderRepository.GetNextChallanNoAsync();
-                        viewModel.PurchaseOrder.ChallanNo = newChallanNo;
+                        viewModel.PurchaseOrder.ChallanNo = await _purchaseOrderRepository.GetNextChallanNoAsync();
                         _purchaseOrderRepository.Create(viewModel.PurchaseOrder);
                     }
                     else
@@ -102,6 +108,11 @@ namespace InventorySales.MVC.Controllers
                     ModelState.AddModelError(string.Empty, "An error occurred while saving changes.");
                 }
             }
+
+            // Re-populate select lists if ModelState is invalid
+            ViewBag.ProductSelectList = new SelectList(await _purchaseOrderRepository.GetProductsAsync(), "Id", "ProductName");
+            ViewBag.SupplierSelectList = new SelectList(await _purchaseOrderRepository.GetSuppliersAsync(), "Id", "SupplierName");
+            ViewBag.WarehouseSelectList = new SelectList(await _purchaseOrderRepository.GetWarehousesAsync(), "Id", "WarehouseName");
 
             return View(viewModel);
         }

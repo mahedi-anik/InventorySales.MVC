@@ -7,7 +7,7 @@ BEGIN
     DECLARE @invoiceNo NVARCHAR(20);
 
     SELECT @nextNumber = RIGHT('00000' + CAST(ISNULL(MAX(CAST(SUBSTRING(InvoiceNo, LEN(@prefix) + 1, LEN(InvoiceNo)) AS INT)), 0) + 1 AS NVARCHAR(5)), 5)
-    FROM PurchaseOrders
+    FROM SalesOrders
     WHERE InvoiceNo LIKE @prefix + @datePart + '%';
 
     SET @invoiceNo = @prefix + @datePart + @nextNumber;

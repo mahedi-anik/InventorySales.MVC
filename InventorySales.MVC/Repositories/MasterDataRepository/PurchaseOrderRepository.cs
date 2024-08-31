@@ -5,7 +5,6 @@ using InventorySales.MVC.Repositories.Implementation;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 
-
 namespace InventorySales.MVC.Repositories.MasterDataRepository
 {
     public class PurchaseOrderRepository : BaseRepository<PurchaseOrder>, IPurchaseOrderRepository
@@ -19,6 +18,21 @@ namespace InventorySales.MVC.Repositories.MasterDataRepository
         public async Task<string> GetNextChallanNoAsync()
         {
             return await ExecuteScalarStoredProcedureAsync("GenerateChallanNo");
+        }
+
+        public async Task<List<Product>> GetProductsAsync()
+        {
+            return await _context.Set<Product>().Where(c => c.IsActive).OrderBy(c => c.ProductName).ToListAsync();
+        }
+
+        public async Task<List<Supplier>> GetSuppliersAsync()
+        {
+            return await _context.Set<Supplier>().Where(c => c.IsActive).OrderBy(c => c.SupplierName).ToListAsync();
+        }
+
+        public async Task<List<Warehouse>> GetWarehousesAsync()
+        {
+            return await _context.Set<Warehouse>().Where(c => c.IsActive).OrderBy(c => c.WarehouseName).ToListAsync();
         }
     }
 }
