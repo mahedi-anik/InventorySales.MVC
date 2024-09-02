@@ -6,5 +6,6 @@ namespace InventorySales.MVC.Models.DTO
     {
         public PurchaseOrder PurchaseOrder { get; set; }
         public List<PurchaseOrderDetail> PurchaseOrderDetails { get; set; }
+       
     }
 }
