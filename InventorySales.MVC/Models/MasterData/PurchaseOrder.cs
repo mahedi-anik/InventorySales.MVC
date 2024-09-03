@@ -5,13 +5,13 @@ namespace InventorySales.MVC.Models.MasterData
 {
     public class PurchaseOrder : AuditTrailBase
     {
-        public string ChallanNo { get; set; }
+        public string? ChallanNo { get; set; }
         public int SupplierId { get; set; }
         [ForeignKey(nameof(SupplierId))]
-        public virtual Supplier Supplier { get; set; }
+        public virtual Supplier? Supplier { get; set; }
         public int WarehouseId { get; set; }
         [ForeignKey(nameof(WarehouseId))]
-        public virtual Warehouse Warehouse { get; set; }
+        public virtual Warehouse? Warehouse { get; set; }
         public string? PurchaseType { get; set; }
         public string? LCNo { get; set; }
         public DateTime OrderDate { get; set; }

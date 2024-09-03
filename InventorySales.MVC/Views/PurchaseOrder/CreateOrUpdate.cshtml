@@ -17,9 +17,11 @@
                             <div class="row">
                                 @if (Model.PurchaseOrder.Id != 0)
                                 {
+                                    <div class="col-12 col-sm-3">
                                     <div class="form-group">
                                         <label asp-for="PurchaseOrder.ChallanNo" class="control-label"></label>
                                         <input asp-for="PurchaseOrder.ChallanNo" class="form-control" readonly />
+                                    </div>
                                     </div>
                                 }
                                 <div class="col-12 col-sm-3">
@@ -32,7 +34,8 @@
                                 <div class="col-12 col-sm-3">
                                     <div class="form-group">
                                         <label asp-for="PurchaseOrder.SupplierId" class="control-label">Supplier</label>
-                                        <select asp-for="PurchaseOrder.SupplierId" class="form-control select2bs4" style="width: 100%;" asp-items="ViewBag.SupplierSelectList"></select>
+                                        <select asp-for="PurchaseOrder.SupplierId" asp-items="@(new SelectList(Model.Suppliers, "Id", "SupplierName"))" class="form-control select2bs4" style="width: 100%;">
+                                        </select>
                                         <span asp-validation-for="PurchaseOrder.SupplierId" class="text-danger"></span>
                                     </div>
                                 </div>
@@ -40,7 +43,8 @@
                                 <div class="col-12 col-sm-3">
                                     <div class="form-group">
                                         <label asp-for="PurchaseOrder.WarehouseId" class="control-label">Warehouse</label>
-                                        <select asp-for="PurchaseOrder.WarehouseId" class="form-control select2bs4" style="width: 100%;" asp-items="ViewBag.WarehouseSelectList"></select>
+                                        <select asp-for="PurchaseOrder.WarehouseId" asp-items="@(new SelectList(Model.Warehouses, "Id", "WarehouseName"))" class="form-control select2bs4" style="width: 100%;">
+                                        </select>
                                         <span asp-validation-for="PurchaseOrder.WarehouseId" class="text-danger"></span>
                                     </div>
                                 </div>
@@ -55,8 +59,6 @@
                                         <span asp-validation-for="PurchaseOrder.PurchaseType" class="text-danger"></span>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="row">
                                 <div class="col-12 col-sm-3" id="lcNoSection">
                                     <div class="form-group">
                                         <label asp-for="PurchaseOrder.LCNo" class="control-label">LC No</label>
@@ -73,8 +75,10 @@
                                             <i class="fa fa-plus-circle" aria-hidden="true"></i>
                                         </button>
                                     </h3>
+                                    <input type="hidden" id="totalAmountHiddenField" name="PurchaseOrder.TotalAmount" />
                                     <span id="totalAmountDisplay" class="float-right font-weight-bold">
-                                        Total Amount: <b>৳</b><span id="totalAmountValue">0.00</span>
+                                        Total Amount: <b>৳</b>
+                                        <span id="totalAmountValue">0.00</span>
                                     </span>
                                 </div>
                             </div>
@@ -94,11 +98,7 @@
                                         {
                                             <tr>
                                                 <td>
-                                                    <select name="PurchaseOrderDetails[@i].ProductId" class="form-control">
-                                                        @foreach (var product in ViewBag.ProductSelectList)
-                                                        {
-                                                            <option value="@product.Value">@product.Text</option>
-                                                        }
+                                                    <select name="PurchaseOrderDetails[@i].ProductId" asp-for="PurchaseOrderDetails[@i].ProductId" asp-items="@(new SelectList(Model.Products, "Id", "ProductName"))" class="form-control select2bs4" style="width: 100%;">
                                                     </select>
                                                     <span asp-validation-for="PurchaseOrderDetails[@i].ProductId" class="text-danger"></span>
                                                 </td>
@@ -121,6 +121,7 @@
                                                 </td>
                                             </tr>
                                         }
+
                                     </tbody>
                                 </table>
                                 <button type="submit" class="btn btn-primary">Save</button>&nbsp;
@@ -158,35 +159,35 @@
             $("#add-detail-row").click(function () {
                 const rowCount = $("#purchaseOrderDetails tr").length;
                 const row = `
-                            <tr>
-                                <td>
-                                                    <select name="PurchaseOrderDetails[${rowCount}].ProductId" class="form-control select2bs4" style="width: 100%;">
-        @foreach (var product in ViewBag.ProductSelectList)
+                                <tr>
+                                            <td>
+                                <select name="PurchaseOrderDetails[${rowCount}].ProductId" class="form-control select2bs4" style="width: 100%;">
+        @foreach (var product in Model.Products)
         {
-                                                <option value="@product.Value">@product.Text</option>
+                                                <option value="@product.Id">@product.ProductName</option>
         }
-                                    </select>
-                                    <span class="text-danger"></span>
-                                </td>
-                                <td>
-                                    <input name="PurchaseOrderDetails[${rowCount}].Quantity" class="form-control" type="number" />
-                                    <span class="text-danger"></span>
-                                </td>
-                                <td>
-                                    <input name="PurchaseOrderDetails[${rowCount}].UnitPrice" class="form-control" type="number" step="0.01" />
-                                    <span class="text-danger"></span>
-                                </td>
-                                <td>
-                                    <input name="PurchaseOrderDetails[${rowCount}].TotalPrice" class="form-control" type="number" step="0.01" readonly />
-                                    <span class="text-danger"></span>
-                                </td>
-                                <td>
-                                    <button type="button" class="btn btn-danger remove-row">
-                                        <i class="fas fa-trash" aria-hidden="true"></i>
-                                    </button>
-                                </td>
-                            </tr>
-                        `;
+                                </select>
+                                <span class="text-danger"></span>
+                            </td>
+                                    <td>
+                                        <input name="PurchaseOrderDetails[${rowCount}].Quantity" class="form-control" type="number" />
+                                        <span class="text-danger"></span>
+                                    </td>
+                                    <td>
+                                        <input name="PurchaseOrderDetails[${rowCount}].UnitPrice" class="form-control" type="number" step="0.01" />
+                                        <span class="text-danger"></span>
+                                    </td>
+                                    <td>
+                                        <input name="PurchaseOrderDetails[${rowCount}].TotalPrice" class="form-control" type="number" step="0.01" readonly />
+                                        <span class="text-danger"></span>
+                                    </td>
+                                    <td>
+                                        <button type="button" class="btn btn-danger remove-row">
+                                            <i class="fas fa-trash" aria-hidden="true"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            `;
                 $("#purchaseOrderDetails").append(row);
 
                 // Add event listener to the new row's remove button
@@ -195,16 +196,6 @@
                     updateTotalAmount();
                 });
             });
-
-            // Update total amount function
-            function updateTotalAmount() {
-                let totalAmount = 0;
-                $("#purchaseOrderDetails tr").each(function () {
-                    const totalPrice = parseFloat($(this).find('input[name$=".TotalPrice"]').val()) || 0;
-                    totalAmount += totalPrice;
-                });
-                $("#totalAmountValue").text(totalAmount.toFixed(2));
-            }
 
             // Calculate total price when quantity or unit price changes
             $("#purchaseOrderDetails").on('input', 'input[name$=".Quantity"], input[name$=".UnitPrice"]', function () {
@@ -215,6 +206,17 @@
                 row.find('input[name$=".TotalPrice"]').val(totalPrice);
                 updateTotalAmount();
             });
+
+            function updateTotalAmount() {
+                let totalAmount = 0;
+                $("#purchaseOrderDetails tr").each(function () {
+                    const totalPrice = parseFloat($(this).find('input[name$=".TotalPrice"]').val()) || 0;
+                    totalAmount += totalPrice;
+                });
+                $("#totalAmountValue").text(totalAmount.toFixed(2));
+                $("#totalAmountHiddenField").val(totalAmount.toFixed(2)); 
+            }
         });
     </script>
+
 }

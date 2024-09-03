@@ -9,5 +9,6 @@ namespace InventorySales.MVC.Repositories.IMasterDataRepository
         Task<List<Product>> GetProductsAsync();
         Task<List<Supplier>> GetSuppliersAsync();
         Task<List<Warehouse>> GetWarehousesAsync();
+        Task<List<PurchaseOrder>> GetAllWithRelatedDataAsync();
     }
 }

@@ -56,6 +56,8 @@ builder.Services.AddScoped<ISupplierRepository, SupplierRepository>();
 builder.Services.AddScoped<IWarehouseRepository, WarehouseRepository>();
 builder.Services.AddScoped<IBaseRepository<PurchaseOrderDetail>, PurchaseOrderDetailRepository>();
 builder.Services.AddScoped<IPurchaseOrderRepository, PurchaseOrderRepository>();
+builder.Services.AddScoped<IDropdownRepository, DropdownRepository>();
+
 
 
 var app = builder.Build();

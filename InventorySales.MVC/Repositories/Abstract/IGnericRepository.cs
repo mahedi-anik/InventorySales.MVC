@@ -10,6 +10,7 @@ namespace InventorySales.MVC.Repositories.Abstract
         Task<List<T>> GetAllAsync();
         IQueryable<T> GetAll(Expression<Func<T, bool>> expression);
         Task<List<T>> GetAllAsync(Expression<Func<T, bool>> expression);
+        Task<T?> FindByIdAsync(int id);
         T? FindById(int id);
         bool Create(T entity);
         bool Update(T entity);

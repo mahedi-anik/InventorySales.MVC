@@ -4,6 +4,7 @@ using InventorySales.MVC.Repositories.IMasterDataRepository;
 using InventorySales.MVC.Models.DTO;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using InventorySales.MVC.Repositories.Abstract;
+using InventorySales.MVC.Repositories.MasterDataRepository;
 
 namespace InventorySales.MVC.Controllers
 {
@@ -12,45 +13,48 @@ namespace InventorySales.MVC.Controllers
         private readonly IPurchaseOrderRepository _purchaseOrderRepository;
         private readonly IBaseRepository<PurchaseOrderDetail> _purchaseOrderDetailRepository;
         private readonly ILogger<PurchaseOrderController> _logger;
+        private readonly IDropdownRepository _dropdownRepository;
 
         public PurchaseOrderController(
             IPurchaseOrderRepository purchaseOrderRepository,
             IBaseRepository<PurchaseOrderDetail> purchaseOrderDetailRepository,
-            ILogger<PurchaseOrderController> logger)
+            ILogger<PurchaseOrderController> logger,
+            IDropdownRepository dropdownRepository)
         {
             _purchaseOrderRepository = purchaseOrderRepository;
             _purchaseOrderDetailRepository = purchaseOrderDetailRepository;
             _logger = logger;
+            _dropdownRepository = dropdownRepository;
         }
 
         // GET: /PurchaseOrder/
         public async Task<IActionResult> Index()
         {
-            var purchaseOrders = await _purchaseOrderRepository.GetAllAsync();
+            var purchaseOrders = await _purchaseOrderRepository.GetAllWithRelatedDataAsync();
             return View(purchaseOrders);
         }
 
-        // GET: /PurchaseOrder/CreateOrUpdate/{id?}
+        // GET: PurchaseOrder/CreateOrUpdate/{id?}
         public async Task<IActionResult> CreateOrUpdate(int? id)
         {
-            var viewModel = new PurchaseOrderViewModel
+            var viewmodel = new PurchaseOrderViewModel
             {
+
+                Suppliers = await _dropdownRepository.GetSuppliersAsync(),
+                Warehouses = await _dropdownRepository.GetWarehousesAsync(),
+                Products = await _dropdownRepository.GetProductsAsync(),
                 PurchaseOrder = id.HasValue ? _purchaseOrderRepository.FindById(id.Value) : new PurchaseOrder(),
                 PurchaseOrderDetails = id.HasValue ? await _purchaseOrderDetailRepository.GetAllAsync(p => p.PurchaseOrderId == id.Value) : new List<PurchaseOrderDetail>()
+                
             };
 
-            if (viewModel.PurchaseOrder == null)
+            if (viewmodel.PurchaseOrder == null)
             {
                 return NotFound();
             }
-
-            // Populate select lists
-            ViewBag.ProductSelectList = new SelectList(await _purchaseOrderRepository.GetProductsAsync(), "Id", "ProductName");
-            ViewBag.SupplierSelectList = new SelectList(await _purchaseOrderRepository.GetSuppliersAsync(), "Id", "SupplierName");
-            ViewBag.WarehouseSelectList = new SelectList(await _purchaseOrderRepository.GetWarehousesAsync(), "Id", "WarehouseName");
-
-            return View(viewModel);
+            return View(viewmodel);
         }
+
 
         // POST: /PurchaseOrder/CreateOrUpdate
         [HttpPost]
@@ -59,11 +63,9 @@ namespace InventorySales.MVC.Controllers
         {
             if (!ModelState.IsValid)
             {
-                // Re-populate select lists if ModelState is invalid
-                ViewBag.ProductSelectList = new SelectList(await _purchaseOrderRepository.GetProductsAsync(), "Id", "ProductName");
-                ViewBag.SupplierSelectList = new SelectList(await _purchaseOrderRepository.GetSuppliersAsync(), "Id", "SupplierName");
-                ViewBag.WarehouseSelectList = new SelectList(await _purchaseOrderRepository.GetWarehousesAsync(), "Id", "WarehouseName");
-
+                viewModel.Suppliers=await _dropdownRepository.GetSuppliersAsync();
+                viewModel.Warehouses = await _dropdownRepository.GetWarehousesAsync();
+                viewModel.Products = await _dropdownRepository.GetProductsAsync();
                 return View(viewModel);
             }
 
@@ -116,10 +118,9 @@ namespace InventorySales.MVC.Controllers
             }
 
             // Re-populate select lists if ModelState is invalid
-            ViewBag.ProductSelectList = new SelectList(await _purchaseOrderRepository.GetProductsAsync(), "Id", "ProductName");
-            ViewBag.SupplierSelectList = new SelectList(await _purchaseOrderRepository.GetSuppliersAsync(), "Id", "SupplierName");
-            ViewBag.WarehouseSelectList = new SelectList(await _purchaseOrderRepository.GetWarehousesAsync(), "Id", "WarehouseName");
-
+            viewModel.Suppliers = await _dropdownRepository.GetSuppliersAsync();
+            viewModel.Warehouses = await _dropdownRepository.GetWarehousesAsync();
+            viewModel.Products = await _dropdownRepository.GetProductsAsync();
             return View(viewModel);
         }
 

@@ -6,7 +6,8 @@ BEGIN
     DECLARE @nextNumber NVARCHAR(5);
     DECLARE @challanNo NVARCHAR(20);
 
-    SELECT @nextNumber = RIGHT('00000' + CAST(ISNULL(MAX(CAST(SUBSTRING(ChallanNo, LEN(@prefix) + 1, LEN(ChallanNo)) AS INT)), 0) + 1 AS NVARCHAR(5)), 5)
+    -- Ensure the number part is treated as a string to prevent overflow
+    SELECT @nextNumber = RIGHT('00000' + CAST(ISNULL(MAX(CAST(SUBSTRING(ChallanNo, LEN(@prefix) + LEN(@datePart) + 1, LEN(ChallanNo)) AS BIGINT)), 0) + 1 AS NVARCHAR(5)), 5)
     FROM PurchaseOrders
     WHERE ChallanNo LIKE @prefix + @datePart + '%';
 
@@ -14,5 +15,3 @@ BEGIN
 
     SELECT @challanNo AS ChallanNo;
 END
-
-

@@ -9,10 +9,19 @@ namespace InventorySales.MVC.Repositories.MasterDataRepository
 {
     public class PurchaseOrderRepository : BaseRepository<PurchaseOrder>, IPurchaseOrderRepository
     {
-        private readonly DatabaseContext _context;
-        public PurchaseOrderRepository(DatabaseContext ctx, DatabaseContext context) : base(ctx)
+        private readonly DatabaseContext _context;       
+        public PurchaseOrderRepository(DatabaseContext context) : base(context)
         {
             _context = context;
+        }
+
+        public async Task<List<PurchaseOrder>> GetAllWithRelatedDataAsync()
+        {
+            return await _context.PurchaseOrders
+                .Include(p => p.Supplier)
+                .Include(p => p.Warehouse)
+                .OrderByDescending(p => p.OrderDate)
+                .ToListAsync();
         }
 
         public async Task<string> GetNextChallanNoAsync()

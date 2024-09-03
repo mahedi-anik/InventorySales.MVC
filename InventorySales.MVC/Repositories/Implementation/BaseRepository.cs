@@ -53,6 +53,10 @@ namespace InventorySales.MVC.Repositories.Implementation
                 return false;
             }
         }
+        public async Task<T?> FindByIdAsync(int id) 
+        {
+            return await ctx.Set<T>().FindAsync(id);
+        }
         public T? FindById(int id)
         {
            return ctx.Set<T>().Find(id);
