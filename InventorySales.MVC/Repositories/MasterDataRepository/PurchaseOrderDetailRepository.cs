@@ -2,13 +2,26 @@
 using InventorySales.MVC.Models.MasterData;
 using InventorySales.MVC.Repositories.IMasterDataRepository;
 using InventorySales.MVC.Repositories.Implementation;
+using Microsoft.EntityFrameworkCore;
 
 namespace InventorySales.MVC.Repositories.MasterDataRepository
 {
     public class PurchaseOrderDetailRepository : BaseRepository<PurchaseOrderDetail>, IPurchaseOrderDetailRepository
     {
-        public PurchaseOrderDetailRepository(DatabaseContext ctx) : base(ctx) { }
+        private readonly DatabaseContext _context;
+        public PurchaseOrderDetailRepository(DatabaseContext context) : base(context)
+        {
+            _context = context;
+        }
 
-        // Implement any specific methods for PurchaseOrderDetail here if needed
+        public async Task<List<PurchaseOrderDetail>> GetAllWithRelatedDataAsync()
+        {
+            return await _context.PurchaseOrderDetails
+                //.Include(p => p.PurchaseOrder)
+                .Include(p => p.Product)
+                .Where(p => p.IsActive)
+                .OrderBy(p => p.Product)
+                .ToListAsync();
+        }
     }
 }

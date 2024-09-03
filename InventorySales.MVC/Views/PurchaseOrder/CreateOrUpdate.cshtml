@@ -18,10 +18,10 @@
                                 @if (Model.PurchaseOrder.Id != 0)
                                 {
                                     <div class="col-12 col-sm-3">
-                                    <div class="form-group">
-                                        <label asp-for="PurchaseOrder.ChallanNo" class="control-label"></label>
-                                        <input asp-for="PurchaseOrder.ChallanNo" class="form-control" readonly />
-                                    </div>
+                                        <div class="form-group">
+                                            <label asp-for="PurchaseOrder.ChallanNo" class="control-label"></label>
+                                            <input asp-for="PurchaseOrder.ChallanNo" class="form-control" readonly />
+                                        </div>
                                     </div>
                                 }
                                 <div class="col-12 col-sm-3">
@@ -103,15 +103,15 @@
                                                     <span asp-validation-for="PurchaseOrderDetails[@i].ProductId" class="text-danger"></span>
                                                 </td>
                                                 <td>
-                                                    <input name="PurchaseOrderDetails[@i].Quantity" class="form-control" type="number" />
+                                                    <input name="PurchaseOrderDetails[@i].Quantity" class="form-control" type="number" value="@Model.PurchaseOrderDetails[i].Quantity" />
                                                     <span asp-validation-for="PurchaseOrderDetails[@i].Quantity" class="text-danger"></span>
                                                 </td>
                                                 <td>
-                                                    <input name="PurchaseOrderDetails[@i].UnitPrice" class="form-control" type="number" step="0.01" />
+                                                    <input name="PurchaseOrderDetails[@i].UnitPrice" class="form-control" type="number" step="0.01" value="@Model.PurchaseOrderDetails[i].UnitPrice" />
                                                     <span asp-validation-for="PurchaseOrderDetails[@i].UnitPrice" class="text-danger"></span>
                                                 </td>
                                                 <td>
-                                                    <input name="PurchaseOrderDetails[@i].TotalPrice" class="form-control" type="number" step="0.01" readonly />
+                                                    <input name="PurchaseOrderDetails[@i].TotalPrice" class="form-control" type="number" step="0.01" value="@Model.PurchaseOrderDetails[i].TotalPrice" readonly />
                                                     <span asp-validation-for="PurchaseOrderDetails[@i].TotalPrice" class="text-danger"></span>
                                                 </td>
                                                 <td>
@@ -159,35 +159,35 @@
             $("#add-detail-row").click(function () {
                 const rowCount = $("#purchaseOrderDetails tr").length;
                 const row = `
-                                <tr>
-                                            <td>
-                                <select name="PurchaseOrderDetails[${rowCount}].ProductId" class="form-control select2bs4" style="width: 100%;">
+                                        <tr>
+                                                    <td>
+                                        <select name="PurchaseOrderDetails[${rowCount}].ProductId" class="form-control select2bs4" style="width: 100%;">
         @foreach (var product in Model.Products)
         {
-                                                <option value="@product.Id">@product.ProductName</option>
+                                                            <option value="@product.Id">@product.ProductName</option>
         }
-                                </select>
-                                <span class="text-danger"></span>
-                            </td>
-                                    <td>
-                                        <input name="PurchaseOrderDetails[${rowCount}].Quantity" class="form-control" type="number" />
+                                        </select>
                                         <span class="text-danger"></span>
                                     </td>
-                                    <td>
-                                        <input name="PurchaseOrderDetails[${rowCount}].UnitPrice" class="form-control" type="number" step="0.01" />
-                                        <span class="text-danger"></span>
-                                    </td>
-                                    <td>
-                                        <input name="PurchaseOrderDetails[${rowCount}].TotalPrice" class="form-control" type="number" step="0.01" readonly />
-                                        <span class="text-danger"></span>
-                                    </td>
-                                    <td>
-                                        <button type="button" class="btn btn-danger remove-row">
-                                            <i class="fas fa-trash" aria-hidden="true"></i>
-                                        </button>
-                                    </td>
-                                </tr>
-                            `;
+                                            <td>
+                                                <input name="PurchaseOrderDetails[${rowCount}].Quantity" class="form-control" type="number" />
+                                                <span class="text-danger"></span>
+                                            </td>
+                                            <td>
+                                                <input name="PurchaseOrderDetails[${rowCount}].UnitPrice" class="form-control" type="number" step="0.01" />
+                                                <span class="text-danger"></span>
+                                            </td>
+                                            <td>
+                                                <input name="PurchaseOrderDetails[${rowCount}].TotalPrice" class="form-control" type="number" step="0.01" readonly />
+                                                <span class="text-danger"></span>
+                                            </td>
+                                            <td>
+                                                <button type="button" class="btn btn-danger remove-row">
+                                                    <i class="fas fa-trash" aria-hidden="true"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    `;
                 $("#purchaseOrderDetails").append(row);
 
                 // Add event listener to the new row's remove button
@@ -214,7 +214,7 @@
                     totalAmount += totalPrice;
                 });
                 $("#totalAmountValue").text(totalAmount.toFixed(2));
-                $("#totalAmountHiddenField").val(totalAmount.toFixed(2)); 
+                $("#totalAmountHiddenField").val(totalAmount.toFixed(2));
             }
         });
     </script>

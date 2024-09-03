@@ -20,6 +20,7 @@ namespace InventorySales.MVC.Repositories.MasterDataRepository
             return await _context.PurchaseOrders
                 .Include(p => p.Supplier)
                 .Include(p => p.Warehouse)
+                .Where(p=>p.IsActive)
                 .OrderByDescending(p => p.OrderDate)
                 .ToListAsync();
         }

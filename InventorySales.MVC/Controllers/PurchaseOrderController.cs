@@ -2,22 +2,22 @@
 using InventorySales.MVC.Models.MasterData;
 using InventorySales.MVC.Repositories.IMasterDataRepository;
 using InventorySales.MVC.Models.DTO;
-using Microsoft.AspNetCore.Mvc.Rendering;
 using InventorySales.MVC.Repositories.Abstract;
-using InventorySales.MVC.Repositories.MasterDataRepository;
 
 namespace InventorySales.MVC.Controllers
 {
     public class PurchaseOrderController : Controller
     {
         private readonly IPurchaseOrderRepository _purchaseOrderRepository;
-        private readonly IBaseRepository<PurchaseOrderDetail> _purchaseOrderDetailRepository;
+        //private readonly IBaseRepository<PurchaseOrderDetail> _purchaseOrderDetailRepository;
+        private readonly IPurchaseOrderDetailRepository _purchaseOrderDetailRepository;
         private readonly ILogger<PurchaseOrderController> _logger;
         private readonly IDropdownRepository _dropdownRepository;
 
         public PurchaseOrderController(
             IPurchaseOrderRepository purchaseOrderRepository,
-            IBaseRepository<PurchaseOrderDetail> purchaseOrderDetailRepository,
+            //IBaseRepository<PurchaseOrderDetail> purchaseOrderDetailRepository,
+            IPurchaseOrderDetailRepository purchaseOrderDetailRepository,
             ILogger<PurchaseOrderController> logger,
             IDropdownRepository dropdownRepository)
         {
@@ -39,21 +39,30 @@ namespace InventorySales.MVC.Controllers
         {
             var viewmodel = new PurchaseOrderViewModel
             {
-
                 Suppliers = await _dropdownRepository.GetSuppliersAsync(),
                 Warehouses = await _dropdownRepository.GetWarehousesAsync(),
-                Products = await _dropdownRepository.GetProductsAsync(),
-                PurchaseOrder = id.HasValue ? _purchaseOrderRepository.FindById(id.Value) : new PurchaseOrder(),
-                PurchaseOrderDetails = id.HasValue ? await _purchaseOrderDetailRepository.GetAllAsync(p => p.PurchaseOrderId == id.Value) : new List<PurchaseOrderDetail>()
-                
+                Products = await _dropdownRepository.GetProductsAsync()
             };
 
-            if (viewmodel.PurchaseOrder == null)
+            if (id.HasValue)
             {
-                return NotFound();
+                viewmodel.PurchaseOrder = _purchaseOrderRepository.FindById(id.Value);
+                if (viewmodel.PurchaseOrder == null)
+                {
+                    return NotFound();
+                }
+
+                viewmodel.PurchaseOrderDetails = await _purchaseOrderDetailRepository.GetAllAsync(p => p.PurchaseOrderId == id.Value);
             }
+            else
+            {
+                viewmodel.PurchaseOrder = new PurchaseOrder();
+                viewmodel.PurchaseOrderDetails = new List<PurchaseOrderDetail>();
+            }
+
             return View(viewmodel);
         }
+
 
 
         // POST: /PurchaseOrder/CreateOrUpdate
@@ -63,17 +72,16 @@ namespace InventorySales.MVC.Controllers
         {
             if (!ModelState.IsValid)
             {
-                viewModel.Suppliers=await _dropdownRepository.GetSuppliersAsync();
-                viewModel.Warehouses = await _dropdownRepository.GetWarehousesAsync();
-                viewModel.Products = await _dropdownRepository.GetProductsAsync();
+                await PopulateDropdowns(viewModel);
                 return View(viewModel);
             }
 
             try
             {
                 // Set audit properties
-                viewModel.PurchaseOrder.CreatedBy = User.Identity.Name;
-                viewModel.PurchaseOrder.CreatedDate = DateTime.Now;
+                var currentUserName = User.Identity.Name;
+                viewModel.PurchaseOrder.CreatedBy = viewModel.PurchaseOrder.CreatedBy = currentUserName;
+                viewModel.PurchaseOrder.CreatedDate = viewModel.PurchaseOrder.CreatedDate = DateTime.UtcNow;
 
                 if (viewModel.PurchaseOrder.Id == 0)
                 {
@@ -89,7 +97,7 @@ namespace InventorySales.MVC.Controllers
                     {
                         return NotFound();
                     }
-                    viewModel.PurchaseOrder.ModifiedBy = User.Identity.Name;
+                    viewModel.PurchaseOrder.ModifiedBy = currentUserName;
                     viewModel.PurchaseOrder.ModifiedDate = DateTime.Now;
                     _purchaseOrderRepository.Update(viewModel.PurchaseOrder);
                 }
@@ -117,12 +125,17 @@ namespace InventorySales.MVC.Controllers
                 ModelState.AddModelError(string.Empty, "An error occurred while saving changes.");
             }
 
-            // Re-populate select lists if ModelState is invalid
+            await PopulateDropdowns(viewModel);
+            return View(viewModel);
+        }
+
+        private async Task PopulateDropdowns(PurchaseOrderViewModel viewModel)
+        {
             viewModel.Suppliers = await _dropdownRepository.GetSuppliersAsync();
             viewModel.Warehouses = await _dropdownRepository.GetWarehousesAsync();
             viewModel.Products = await _dropdownRepository.GetProductsAsync();
-            return View(viewModel);
         }
+
 
 
         // POST: /PurchaseOrder/Delete/5
@@ -140,6 +153,8 @@ namespace InventorySales.MVC.Controllers
             {
                 // Mark as inactive instead of delete
                 purchaseOrder.IsActive = false;
+                purchaseOrder.ModifiedBy = User.Identity.Name;
+                purchaseOrder.ModifiedDate = DateTime.UtcNow;
                 _purchaseOrderRepository.Update(purchaseOrder);
 
                 // Optionally delete related PurchaseOrderDetails
@@ -147,6 +162,8 @@ namespace InventorySales.MVC.Controllers
                 foreach (var detail in details)
                 {
                     detail.IsActive = false;
+                    detail.ModifiedBy = User.Identity.Name;
+                    detail.ModifiedDate = DateTime.UtcNow;
                     _purchaseOrderDetailRepository.Update(detail);
                 }
 
