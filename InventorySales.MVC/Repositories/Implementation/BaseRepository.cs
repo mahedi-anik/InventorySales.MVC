@@ -94,6 +94,22 @@ namespace InventorySales.MVC.Repositories.Implementation
                 return result?.ToString();
             }
         }
+        public void DeleteRange(IEnumerable<T> entities)
+        {
+            try
+            {
+                ctx.Set<T>().RemoveRange(entities);
+                ctx.SaveChanges();
+            }
+            catch (Exception ex)
+            {
+                // Log or handle the exception as needed
+                throw; // Or handle the exception according to your needs
+            }
+        }
+
+
+
     }
 
 }

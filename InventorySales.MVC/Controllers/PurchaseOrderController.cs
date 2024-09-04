@@ -2,6 +2,9 @@
 using InventorySales.MVC.Models.MasterData;
 using InventorySales.MVC.Repositories.IMasterDataRepository;
 using InventorySales.MVC.Models.DTO;
+using System.Threading.Tasks;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace InventorySales.MVC.Controllers
 {
@@ -75,8 +78,40 @@ namespace InventorySales.MVC.Controllers
             var currentUserName = User.Identity.Name;
             try
             {
-                await SavePurchaseOrder(viewModel, currentUserName);
-                await SavePurchaseOrderDetails(viewModel, currentUserName);
+                if (viewModel.PurchaseOrder.Id == 0)
+                {
+                    // Creating a new PurchaseOrder
+                    viewModel.PurchaseOrder.ChallanNo = await _purchaseOrderRepository.GetNextChallanNoAsync();
+                    viewModel.PurchaseOrder.CreatedBy = currentUserName;
+                    viewModel.PurchaseOrder.CreatedDate = DateTime.UtcNow;
+                    _purchaseOrderRepository.Create(viewModel.PurchaseOrder);
+                }
+                else
+                {
+                    // Updating an existing PurchaseOrder
+                    var existingOrder = await _purchaseOrderRepository.FindByIdAsync(viewModel.PurchaseOrder.Id);
+                    if (existingOrder == null)
+                    {
+                        return NotFound();
+                    }
+
+                    viewModel.PurchaseOrder.ModifiedBy = currentUserName;
+                    viewModel.PurchaseOrder.ModifiedDate = DateTime.UtcNow;
+                    _purchaseOrderRepository.Update(viewModel.PurchaseOrder);
+
+                    // Delete existing PurchaseOrderDetails
+                    await DeleteExistingPurchaseOrderDetails(viewModel.PurchaseOrder.Id);
+                }
+
+                // Save new PurchaseOrderDetails
+                foreach (var detail in viewModel.PurchaseOrderDetails)
+                {
+                    detail.PurchaseOrderId = viewModel.PurchaseOrder.Id;
+                    detail.CreatedBy = currentUserName;
+                    detail.CreatedDate = DateTime.UtcNow;
+                    _purchaseOrderDetailRepository.Create(detail);
+                }
+
                 return RedirectToAction(nameof(Index));
             }
             catch (Exception ex)
@@ -89,77 +124,23 @@ namespace InventorySales.MVC.Controllers
             return View(viewModel);
         }
 
-        private async Task SavePurchaseOrder(PurchaseOrderViewModel viewModel, string currentUserName)
+        private async Task DeleteExistingPurchaseOrderDetails(int purchaseOrderId)
         {
-            if (viewModel.PurchaseOrder.Id == 0)
+            var existingDetails = await _purchaseOrderDetailRepository.GetAllAsync(p => p.PurchaseOrderId == purchaseOrderId);
+            if (existingDetails.Any())
             {
-                viewModel.PurchaseOrder.ChallanNo = await _purchaseOrderRepository.GetNextChallanNoAsync();
-                viewModel.PurchaseOrder.CreatedBy = currentUserName;
-                viewModel.PurchaseOrder.CreatedDate = DateTime.UtcNow;
-                _purchaseOrderRepository.Create(viewModel.PurchaseOrder);
-            }
-            else
-            {
-                var existingOrder = await _purchaseOrderRepository.FindByIdAsync(viewModel.PurchaseOrder.Id);
-                if (existingOrder == null)
+                try
                 {
-                    throw new Exception("PurchaseOrder not found.");
+                    _purchaseOrderDetailRepository.DeleteRange(existingDetails);
                 }
-                viewModel.PurchaseOrder.ModifiedBy = currentUserName;
-                viewModel.PurchaseOrder.ModifiedDate = DateTime.UtcNow;
-                _purchaseOrderRepository.Update(viewModel.PurchaseOrder);
-            }
-        }
-
-        private async Task SavePurchaseOrderDetails(PurchaseOrderViewModel viewModel, string currentUserName)
-        {
-            var existingDetails = await _purchaseOrderDetailRepository.GetAllAsync(p => p.PurchaseOrderId == viewModel.PurchaseOrder.Id);
-            var existingDetailsMap = existingDetails.ToDictionary(d => d.Id);
-
-            foreach (var detail in viewModel.PurchaseOrderDetails)
-            {
-                detail.PurchaseOrderId = viewModel.PurchaseOrder.Id;
-                detail.CreatedBy = currentUserName;
-                detail.CreatedDate = DateTime.UtcNow;
-
-                if (detail.PurchaseOrderId == 0)
+                catch (Exception ex)
                 {
-                    _purchaseOrderDetailRepository.Create(detail);
-                }
-                else
-                {
-                    if (existingDetailsMap.TryGetValue(detail.Id, out var existingDetail))
-                    {
-                        UpdateExistingDetail(existingDetail, detail, currentUserName);
-                        existingDetailsMap.Remove(detail.Id);
-                    }
-                    else
-                    {
-                        _purchaseOrderDetailRepository.Create(detail);
-                    }
+                    _logger.LogError(ex, "Error occurred while deleting PurchaseOrderDetails. PurchaseOrder ID: {Id}", purchaseOrderId);
+                    throw; // Optionally rethrow or handle as needed
                 }
             }
-
-            await DeleteOldDetails(existingDetailsMap.Values);
         }
 
-        private void UpdateExistingDetail(PurchaseOrderDetail existingDetail, PurchaseOrderDetail detail, string currentUserName)
-        {
-            existingDetail.Quantity = detail.Quantity;
-            existingDetail.UnitPrice = detail.UnitPrice;
-            existingDetail.TotalPrice = detail.TotalPrice;
-            existingDetail.ModifiedBy = currentUserName;
-            existingDetail.ModifiedDate = DateTime.UtcNow;
-            _purchaseOrderDetailRepository.Update(existingDetail);
-        }
-
-        private async Task DeleteOldDetails(IEnumerable<PurchaseOrderDetail> detailsToRemove)
-        {
-            foreach (var detail in detailsToRemove)
-            {
-                _purchaseOrderDetailRepository.Delete(detail);
-            }
-        }
 
         private async Task PopulateDropdowns(PurchaseOrderViewModel viewModel)
         {
@@ -208,3 +189,4 @@ namespace InventorySales.MVC.Controllers
         }
     }
 }
+

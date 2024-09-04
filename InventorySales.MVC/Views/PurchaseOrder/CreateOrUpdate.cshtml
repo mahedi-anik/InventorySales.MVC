@@ -280,6 +280,7 @@
                             <!-- Purchase Order Details Section -->
                             <div class="col-md-12">
                                 <h3>Purchase Order Details</h3>
+                                <button type="button" id="addDetailBtn" class="btn btn-secondary">Add</button>
                                 <div id="detailsContainer">
                                     @for (var i = 0; i < Model.PurchaseOrderDetails.Count; i++)
                                     {
@@ -323,7 +324,6 @@
                                                 </button>
                                             </div>
                                         </div>
-                                        <button type="button" id="addDetailBtn" class="btn btn-secondary">Add</button>
                                     }
                                 </div>
                                 

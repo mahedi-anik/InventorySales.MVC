@@ -15,5 +15,6 @@ namespace InventorySales.MVC.Repositories.Abstract
         bool Create(T entity);
         bool Update(T entity);
         bool Delete(T entity);
+        void DeleteRange(IEnumerable<T> entities);
     }
 }
