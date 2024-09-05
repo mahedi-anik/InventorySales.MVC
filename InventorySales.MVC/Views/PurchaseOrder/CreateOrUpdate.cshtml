@@ -1,224 +1,4 @@
-﻿@*@model InventorySales.MVC.Models.DTO.PurchaseOrderViewModel
-
-@{
-    ViewData["Title"] = Model.PurchaseOrder.Id == 0 ? "Create Purchase" : "Edit Purchase";
-}
-<section class="content">
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-xs-12 col-md-12">
-                <div class="card card-primary">
-                    <div class="card-header">
-                        <h3 class="card-title">@ViewData["Title"]</h3>
-                    </div>
-                    <form asp-action="CreateOrUpdate">
-                        <div class="card-body">
-                            <div class="row">
-                                <input type="hidden" asp-for="PurchaseOrder.Id" />
-                                @if (Model.PurchaseOrder.Id != 0)
-                                {
-                                    <div class="col-12 col-sm-3">
-                                        <div class="form-group">
-                                            <label asp-for="PurchaseOrder.ChallanNo" class="control-label"></label>
-                                            <input asp-for="PurchaseOrder.ChallanNo" class="form-control" readonly />
-                                        </div>
-                                    </div>
-                                }
-                                <div class="col-12 col-sm-3">
-                                    <div class="form-group">
-                                        <label asp-for="PurchaseOrder.OrderDate" class="control-label">Date</label>
-                                        <input id="orderDate" asp-for="PurchaseOrder.OrderDate" class="form-control" type="date" />
-                                        <span asp-validation-for="PurchaseOrder.OrderDate" class="text-danger"></span>
-                                    </div>
-                                </div>
-                                <div class="col-12 col-sm-3">
-                                    <div class="form-group">
-                                        <label asp-for="PurchaseOrder.SupplierId" class="control-label">Supplier</label>
-                                        <select asp-for="PurchaseOrder.SupplierId" asp-items="@(new SelectList(Model.Suppliers, "Id", "SupplierName"))" class="form-control select2bs4" style="width: 100%;">
-                                        </select>
-                                        <span asp-validation-for="PurchaseOrder.SupplierId" class="text-danger"></span>
-                                    </div>
-                                </div>
-
-                                <div class="col-12 col-sm-3">
-                                    <div class="form-group">
-                                        <label asp-for="PurchaseOrder.WarehouseId" class="control-label">Warehouse</label>
-                                        <select asp-for="PurchaseOrder.WarehouseId" asp-items="@(new SelectList(Model.Warehouses, "Id", "WarehouseName"))" class="form-control select2bs4" style="width: 100%;">
-                                        </select>
-                                        <span asp-validation-for="PurchaseOrder.WarehouseId" class="text-danger"></span>
-                                    </div>
-                                </div>
-                                <div class="col-12 col-sm-3">
-                                    <div class="form-group">
-                                        <label asp-for="PurchaseOrder.PurchaseType" class="control-label">Purchase Type</label>
-                                        <select id="purchaseType" asp-for="PurchaseOrder.PurchaseType" class="form-control select2bs4" style="width: 100%;">
-                                            <option value="">Select Type</option>
-                                            <option value="Local Purchase">Local Purchase</option>
-                                            <option value="LC">LC</option>
-                                        </select>
-                                        <span asp-validation-for="PurchaseOrder.PurchaseType" class="text-danger"></span>
-                                    </div>
-                                </div>
-                                <div class="col-12 col-sm-3" id="lcNoSection">
-                                    <div class="form-group">
-                                        <label asp-for="PurchaseOrder.LCNo" class="control-label">LC No</label>
-                                        <input asp-for="PurchaseOrder.LCNo" class="form-control" />
-                                        <span asp-validation-for="PurchaseOrder.LCNo" class="text-danger"></span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row mb-2">
-                                <div class="col-12 d-flex justify-content-between align-items-center">
-                                    <h3 class="d-inline">
-                                        Purchase Items &nbsp;
-                                        <button type="button" class="btn btn-primary" id="add-detail-row">
-                                            <i class="fa fa-plus-circle" aria-hidden="true"></i>
-                                        </button>
-                                    </h3>
-                                    <input type="hidden" id="totalAmountHiddenField" name="PurchaseOrder.TotalAmount" />
-                                    <span id="totalAmountDisplay" class="float-right font-weight-bold">
-                                        Total Amount: <b>৳</b>
-                                        <span id="totalAmountValue">0.00</span>
-                                    </span>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <table class="table">
-                                    <thead>
-                                        <tr>
-                                            <th>Product</th>
-                                            <th>Quantity</th>
-                                            <th>Unit Price</th>
-                                            <th>Total Price</th>
-                                            <th></th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="purchaseOrderDetails">
-                                        @for (var i = 0; i < Model.PurchaseOrderDetails.Count; i++)
-                                        {
-
-                                            <tr>
-                                                <input type="hidden" name="PurchaseOrderDetails[@i].Id" value="@Model.PurchaseOrderDetails[i].Id" />
-                                                <td>
-                                                    <select name="PurchaseOrderDetails[@i].ProductId" asp-for="PurchaseOrderDetails[@i].ProductId" asp-items="@(new SelectList(Model.Products, "Id", "ProductName"))" class="form-control select2bs4" style="width: 100%;">
-                                                    </select>
-                                                    <span asp-validation-for="PurchaseOrderDetails[@i].ProductId" class="text-danger"></span>
-                                                </td>
-                                                <td>
-                                                    <input name="PurchaseOrderDetails[@i].Quantity" class="form-control" type="number" value="@Model.PurchaseOrderDetails[i].Quantity" />
-                                                    <span asp-validation-for="PurchaseOrderDetails[@i].Quantity" class="text-danger"></span>
-                                                </td>
-                                                <td>
-                                                    <input name="PurchaseOrderDetails[@i].UnitPrice" class="form-control" type="number" step="0.01" value="@Model.PurchaseOrderDetails[i].UnitPrice" />
-                                                    <span asp-validation-for="PurchaseOrderDetails[@i].UnitPrice" class="text-danger"></span>
-                                                </td>
-                                                <td>
-                                                    <input name="PurchaseOrderDetails[@i].TotalPrice" class="form-control" type="number" step="0.01" value="@Model.PurchaseOrderDetails[i].TotalPrice" readonly />
-                                                    <span asp-validation-for="PurchaseOrderDetails[@i].TotalPrice" class="text-danger"></span>
-                                                </td>
-                                                <td>
-                                                    <button type="button" class="btn btn-danger remove-row">
-                                                        <i class="fas fa-trash" aria-hidden="true"></i>
-                                                    </button>
-                                                </td>
-                                            </tr>
-                                        }
-
-                                    </tbody>
-                                </table>
-                                <button type="submit" class="btn btn-primary">Save</button>&nbsp;
-                                <a asp-action="Index" class="btn btn-secondary">Cancel</a>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-@section Scripts {
-
-    <script>
-        $(document).ready(function () {
-            // Hide LC No section by default
-            $("#lcNoSection").hide();
-
-            // Show or hide LC No based on Purchase Type selection
-            $("#purchaseType").change(function () {
-                if ($(this).val() === "LC") {
-                    $("#lcNoSection").show();
-                } else {
-                    $("#lcNoSection").hide();
-                }
-            });
-
-            // Set the default date to today's date
-            const today = new Date().toISOString().split('T')[0];
-            $('#orderDate').val(today);
-
-            // Add detail row functionality
-            $("#add-detail-row").click(function () {
-                const rowCount = $("#purchaseOrderDetails tr").length;
-                const row = `
-                    <tr>
-                        <td>
-                            <select name="PurchaseOrderDetails[${rowCount}].ProductId" class="form-control select2bs4" style="width: 100%;">
-        @foreach (var product in Model.Products)
-        {
-                                        <option value="@product.Id">@product.ProductName</option>
-        }
-                            </select>
-                        </td>
-                        <td><input type="number" name="PurchaseOrderDetails[${rowCount}].Quantity" class="form-control" /></td>
-                        <td><input type="number" name="PurchaseOrderDetails[${rowCount}].UnitPrice" class="form-control" /></td>
-                        <td><input type="number" name="PurchaseOrderDetails[${rowCount}].TotalPrice" class="form-control" readonly /></td>
-                        <td><button type="button" class="btn btn-danger remove-detail-row">Remove</button></td>
-                    </tr>`;
-                $("#purchaseOrderDetails").append(row);
-            });
-
-            // Remove detail row
-            $(document).on('click', '.remove-detail-row', function () {
-                $(this).closest('tr').remove();
-            });
-
-            // Update total price when quantity or unit price changes
-            $(document).on('input', 'input[name$="Quantity"], input[name$="UnitPrice"]', function () {
-                const row = $(this).closest('tr');
-                const quantity = parseFloat(row.find('input[name$="Quantity"]').val()) || 0;
-                const unitPrice = parseFloat(row.find('input[name$="UnitPrice"]').val()) || 0;
-                const totalPrice = quantity * unitPrice;
-                row.find('input[name$="TotalPrice"]').val(totalPrice.toFixed(2));
-            });
-
-            // Calculate total price when quantity or unit price changes
-            $("#purchaseOrderDetails").on('input', 'input[name$=".Quantity"], input[name$=".UnitPrice"]', function () {
-                const row = $(this).closest('tr');
-                const quantity = parseFloat(row.find('input[name$=".Quantity"]').val()) || 0;
-                const unitPrice = parseFloat(row.find('input[name$=".UnitPrice"]').val()) || 0;
-                const totalPrice = (quantity * unitPrice).toFixed(2);
-                row.find('input[name$=".TotalPrice"]').val(totalPrice);
-                updateTotalAmount();
-            });
-
-            function updateTotalAmount() {
-                let totalAmount = 0;
-                $("#purchaseOrderDetails tr").each(function () {
-                    const totalPrice = parseFloat($(this).find('input[name$=".TotalPrice"]').val()) || 0;
-                    totalAmount += totalPrice;
-                });
-                $("#totalAmountValue").text(totalAmount.toFixed(2));
-                $("#totalAmountHiddenField").val(totalAmount.toFixed(2));
-            }
-        });
-    </script>
-
-}
-*@
-
-
-@model InventorySales.MVC.Models.DTO.PurchaseOrderViewModel
+﻿@model InventorySales.MVC.Models.DTO.PurchaseOrderViewModel
 
 @{
     ViewData["Title"] = ViewBag.Title ?? (Model.PurchaseOrder.Id == 0 ? "Create Purchase Order" : "Update Purchase Order");
@@ -235,104 +15,128 @@
                     <form asp-action="CreateOrUpdate" method="post">
                         <div class="card-body">
                             <div class="row">
-                                <div class="col-12 col-sm-3">
-                                    <input type="hidden" asp-for="PurchaseOrder.Id" />
-                                    @if (Model.PurchaseOrder.Id != 0)
-                                    {
+                                <input type="hidden" asp-for="PurchaseOrder.Id" />
+                                @if (Model.PurchaseOrder.Id != 0)
+                                {
+                                    <div class="col-12 col-sm-3">
                                         <div class="form-group">
-                                            <label asp-for="PurchaseOrder.ChallanNo" class="control-label"></label>
+                                            <label asp-for="PurchaseOrder.ChallanNo" class="control-label">Challan No</label>
                                             <input asp-for="PurchaseOrder.ChallanNo" class="form-control" readonly />
                                         </div>
-                                    }
-                                </div>
+                                    </div>
+                                }
                                 <div class="col-12 col-sm-3">
                                     <div class="form-group">
-                                        <label asp-for="PurchaseOrder.SupplierId" class="control-label"></label>
-                                        <select asp-for="PurchaseOrder.SupplierId" class="form-control" asp-items="@(new SelectList(Model.Suppliers, "Id", "SupplierName"))">
+                                        <label asp-for="PurchaseOrder.OrderDate" class="control-label">Date</label>
+                                        <input asp-for="PurchaseOrder.OrderDate" class="form-control" type="date" />
+                                        <span asp-validation-for="PurchaseOrder.OrderDate" class="text-danger"></span>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-sm-3">
+                                    <div class="form-group">
+                                        <label asp-for="PurchaseOrder.SupplierId" class="control-label">Supplier Name</label>
+                                        <select asp-for="PurchaseOrder.SupplierId" asp-items="@(new SelectList(Model.Suppliers, "Id", "SupplierName"))" class="form-control select2bs4" style="width: 100%;">
                                         </select>
                                         <span asp-validation-for="PurchaseOrder.SupplierId" class="text-danger"></span>
                                     </div>
                                 </div>
                                 <div class="col-12 col-sm-3">
                                     <div class="form-group">
-                                        <label asp-for="PurchaseOrder.WarehouseId" class="control-label"></label>
-                                        <select asp-for="PurchaseOrder.WarehouseId" class="form-control" asp-items="@(new SelectList(Model.Warehouses, "Id", "WarehouseName"))">
+                                        <label asp-for="PurchaseOrder.WarehouseId" class="control-label">Warehouse Name</label>
+                                        <select asp-for="PurchaseOrder.WarehouseId" asp-items="@(new SelectList(Model.Warehouses, "Id", "WarehouseName"))" class="form-control select2bs4" style="width: 100%;">
                                         </select>
                                         <span asp-validation-for="PurchaseOrder.WarehouseId" class="text-danger"></span>
                                     </div>
                                 </div>
                                 <div class="col-12 col-sm-3">
                                     <div class="form-group">
-                                        <label asp-for="PurchaseOrder.OrderDate" class="control-label"></label>
-                                        <input asp-for="PurchaseOrder.OrderDate" class="form-control" type="date" />
-                                        <span asp-validation-for="PurchaseOrder.OrderDate" class="text-danger"></span>
+                                        <label asp-for="PurchaseOrder.PurchaseType" class="control-label">Purchase Type</label>
+                                        <select id="purchaseType" asp-for="PurchaseOrder.PurchaseType" class="form-control select2bs4" style="width: 100%;">
+                                            <option value="Local Purchase">Local Purchase</option>
+                                            <option value="LC">LC</option>
+                                        </select>
+                                        <span asp-validation-for="PurchaseOrder.PurchaseType" class="text-danger"></span>
                                     </div>
                                 </div>
-                                <div class="col-12 col-sm-3">
+                                <div class="col-12 col-sm-3" id="lcNoSection">
                                     <div class="form-group">
-                                        <label asp-for="PurchaseOrder.TotalAmount" class="control-label"></label>
-                                        <input asp-for="PurchaseOrder.TotalAmount" class="form-control" type="number" step="0.01" />
-                                        <span asp-validation-for="PurchaseOrder.TotalAmount" class="text-danger"></span>
+                                        <label asp-for="PurchaseOrder.LCNo" class="control-label">LC No</label>
+                                        <input asp-for="PurchaseOrder.LCNo" class="form-control" />
+                                        <span asp-validation-for="PurchaseOrder.LCNo" class="text-danger"></span>
                                     </div>
                                 </div>
                             </div>
 
                             <!-- Purchase Order Details Section -->
-                            <div class="col-md-12">
-                                <h3>Purchase Order Details</h3>
-                                <button type="button" id="addDetailBtn" class="btn btn-secondary">Add</button>
-                                <div id="detailsContainer">
-                                    @for (var i = 0; i < Model.PurchaseOrderDetails.Count; i++)
-                                    {
-                                        <div class="row detail-row">
-                                            <div class="col-md-3">
-                                                <div class="form-group">
-                                                    <label asp-for="PurchaseOrderDetails[i].ProductId" class="control-label"></label>
-                                                    <select asp-for="PurchaseOrderDetails[i].ProductId" class="form-control" asp-items="@(new SelectList(Model.Products, "Id", "ProductName"))">
-                                                    </select>
-                                                    <span asp-validation-for="PurchaseOrderDetails[i].ProductId" class="text-danger"></span>
-                                                </div>
-                                            </div>
+                            <div class="row mb-2">
+                                <div class="col-12 d-flex justify-content-between align-items-center">
+                                    <h3 class="d-inline">
+                                        Purchase Items List &nbsp;
+                                        <button type="button" id="addDetailBtn" class="btn btn-primary">
+                                            <i class="fa fa-plus-circle" aria-hidden="true"></i>
+                                        </button>
+                                    </h3>
+                                    <span id="totalAmountDisplay" class="float-right font-weight-bold">
+                                        Total Amount: <b>৳</b>
+                                        <input asp-for="PurchaseOrder.TotalAmount" style="border:none;font-weight:700;width:auto;display:inline;" class="form-control" type="number" step="0.01" />
+                                    </span>
+                                </div>
+                            </div>
 
-                                            <div class="col-md-2">
-                                                <div class="form-group">
-                                                    <label asp-for="PurchaseOrderDetails[i].Quantity" class="control-label"></label>
-                                                    <input asp-for="PurchaseOrderDetails[i].Quantity" class="form-control" type="number" step="1" />
-                                                    <span asp-validation-for="PurchaseOrderDetails[i].Quantity" class="text-danger"></span>
-                                                </div>
+                            <div id="detailsContainer">
+                                @for (var i = 0; i < Model.PurchaseOrderDetails.Count; i++)
+                                {
+                                    <div class="row detail-row">
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label asp-for="PurchaseOrderDetails[i].ProductId" class="control-label"> Product Name</label>
+                                                <select asp-for="PurchaseOrderDetails[i].ProductId" asp-items="@(new SelectList(Model.Products, "Id", "ProductName"))" class="form-control select2bs4" style="width: 100%;">
+                                                </select>
+                                                <span asp-validation-for="PurchaseOrderDetails[i].ProductId" class="text-danger"></span>
                                             </div>
+                                        </div>
 
-                                            <div class="col-md-2">
-                                                <div class="form-group">
-                                                    <label asp-for="PurchaseOrderDetails[i].UnitPrice" class="control-label"></label>
-                                                    <input asp-for="PurchaseOrderDetails[i].UnitPrice" class="form-control" type="number" step="0.01" />
-                                                    <span asp-validation-for="PurchaseOrderDetails[i].UnitPrice" class="text-danger"></span>
-                                                </div>
+                                        <div class="col-md-2">
+                                            <div class="form-group">
+                                                <label asp-for="PurchaseOrderDetails[i].Quantity" class="control-label">Quantity</label>
+                                                <input asp-for="PurchaseOrderDetails[i].Quantity" class="form-control" type="number" step="1" required />
+                                                <span asp-validation-for="PurchaseOrderDetails[i].Quantity" class="text-danger"></span>
                                             </div>
+                                        </div>
 
-                                            <div class="col-md-3">
-                                                <div class="form-group">
-                                                    <label asp-for="PurchaseOrderDetails[i].TotalPrice" class="control-label"></label>
-                                                    <input asp-for="PurchaseOrderDetails[i].TotalPrice" class="form-control" type="number" step="0.01" readonly />
-                                                    <span asp-validation-for="PurchaseOrderDetails[i].TotalPrice" class="text-danger"></span>
-                                                </div>
+                                        <div class="col-md-2">
+                                            <div class="form-group">
+                                                <label asp-for="PurchaseOrderDetails[i].UnitPrice" class="control-label">Unit Price</label>
+                                                <input asp-for="PurchaseOrderDetails[i].UnitPrice" class="form-control" type="number" step="0.01" required />
+                                                <span asp-validation-for="PurchaseOrderDetails[i].UnitPrice" class="text-danger"></span>
                                             </div>
+                                        </div>
 
-                                            <div class="col-md-2">
+                                        <div class="col-md-2">
+                                            <div class="form-group">
+                                                <label asp-for="PurchaseOrderDetails[i].TotalPrice" class="control-label">Total Price</label>
+                                                <input asp-for="PurchaseOrderDetails[i].TotalPrice" class="form-control" type="number" step="0.01" readonly />
+                                                <span asp-validation-for="PurchaseOrderDetails[i].TotalPrice" class="text-danger"></span>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-2 d-flex align-items-end">
+                                            <div class="form-group">
                                                 <button type="button" class="btn btn-danger remove-detail-btn">
                                                     <i class="fas fa-trash" aria-hidden="true"></i>
                                                 </button>
                                             </div>
                                         </div>
-                                    }
-                                </div>
-                                
+                                    </div>
+                                }
                             </div>
-                        </div>
-
-                        <div class="form-group">
-                            <button type="submit" class="btn btn-primary">Save</button>
-                            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+                            <div class="row">
+                                <div class="form-group">
+                                    <button type="submit" class="btn btn-primary">Save</button>
+                                    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+                                </div>
+                            </div>
                         </div>
                     </form>
                 </div>
@@ -340,22 +144,38 @@
         </div>
     </div>
 </section>
+
 @section Scripts {
     <script>
         $(document).ready(function () {
-            // Add new detail
+
+            // Hide LC No section by default if PurchaseType is not 'LC'
+            if ($("#purchaseType").val() !== "LC") {
+                $("#lcNoSection").hide();
+            }
+
+            // Show or hide LC No based on Purchase Type selection
+            $("#purchaseType").change(function () {
+                if ($(this).val() === "LC") {
+                    $("#lcNoSection").show();
+                } else {
+                    $("#lcNoSection").hide();
+                }
+            });
+
+            // Add new detail row
             $('#addDetailBtn').on('click', function () {
                 var index = $('#detailsContainer .detail-row').length;
                 var newDetailHtml = `
                                             <div class="row detail-row">
                                                 <div class="col-md-3">
                                                     <div class="form-group">
-                                                        <label for="PurchaseOrderDetails_${index}__ProductId" class="control-label"></label>
-                                                        <select id="PurchaseOrderDetails_${index}__ProductId" name="PurchaseOrderDetails[${index}].ProductId" class="form-control">
+                                                        <label for="PurchaseOrderDetails_${index}__ProductId" class="control-label">Product Name</label>
+                                                                <select id="PurchaseOrderDetails_${index}__ProductId" name="PurchaseOrderDetails[${index}].ProductId" class="form-control select2bs4" style="width: 100%;" required>
                                                             <option value="">Select Product</option>
         @foreach (var product in Model.Products)
         {
-                                                                        <option value="@product.Id">@product.ProductName</option>
+                                                                <option value="@product.Id">@product.ProductName</option>
         }
                                                         </select>
                                                         <span class="text-danger"></span>
@@ -364,50 +184,69 @@
 
                                                 <div class="col-md-2">
                                                     <div class="form-group">
-                                                        <label for="PurchaseOrderDetails_${index}__Quantity" class="control-label"></label>
-                                                        <input id="PurchaseOrderDetails_${index}__Quantity" name="PurchaseOrderDetails[${index}].Quantity" type="number" step="1" class="form-control" />
+                                                        <label for="PurchaseOrderDetails_${index}__Quantity" class="control-label">Quantity</label>
+                                                                <input id="PurchaseOrderDetails_${index}__Quantity" name="PurchaseOrderDetails[${index}].Quantity" type="number" step="1" class="form-control" required />
                                                         <span class="text-danger"></span>
                                                     </div>
                                                 </div>
 
                                                 <div class="col-md-2">
                                                     <div class="form-group">
-                                                        <label for="PurchaseOrderDetails_${index}__UnitPrice" class="control-label"></label>
-                                                        <input id="PurchaseOrderDetails_${index}__UnitPrice" name="PurchaseOrderDetails[${index}].UnitPrice" type="number" step="0.01" class="form-control" />
+                                                        <label for="PurchaseOrderDetails_${index}__UnitPrice" class="control-label">Unit Price</label>
+                                                                <input id="PurchaseOrderDetails_${index}__UnitPrice" name="PurchaseOrderDetails[${index}].UnitPrice" type="number" step="0.01" class="form-control" required />
                                                         <span class="text-danger"></span>
                                                     </div>
                                                 </div>
 
-                                                <div class="col-md-3">
+                                                <div class="col-md-2">
                                                     <div class="form-group">
-                                                        <label for="PurchaseOrderDetails_${index}__TotalPrice" class="control-label"></label>
+                                                        <label for="PurchaseOrderDetails_${index}__TotalPrice" class="control-label">Total Price</label>
                                                         <input id="PurchaseOrderDetails_${index}__TotalPrice" name="PurchaseOrderDetails[${index}].TotalPrice" type="number" step="0.01" class="form-control" readonly />
                                                         <span class="text-danger"></span>
                                                     </div>
                                                 </div>
 
-                                                <div class="col-md-2">
-                                                    <button type="button" class="btn btn-danger remove-detail-btn">
+                                                <div class="col-md-2 d-flex align-items-end">
+                                                    <div class="form-group">
+                                                        <button type="button" class="btn btn-danger remove-detail-btn">
                                                             <i class="fas fa-trash" aria-hidden="true"></i>
-                                                    </button>
+                                                        </button>
+                                                    </div>
                                                 </div>
+                                        </div>
                                             </div>`;
                 $('#detailsContainer').append(newDetailHtml);
             });
 
-            // Remove detail
+            // Remove detail row
             $(document).on('click', '.remove-detail-btn', function () {
                 $(this).closest('.detail-row').remove();
+                updateTotalAmount();
             });
 
-            // Calculate Total Price
+            // Update total price for each row
             $(document).on('input', 'input[name$=".Quantity"], input[name$=".UnitPrice"]', function () {
                 var $row = $(this).closest('.row');
                 var quantity = parseFloat($row.find('input[name$=".Quantity"]').val()) || 0;
                 var unitPrice = parseFloat($row.find('input[name$=".UnitPrice"]').val()) || 0;
                 var totalPrice = quantity * unitPrice;
                 $row.find('input[name$=".TotalPrice"]').val(totalPrice.toFixed(2));
+                updateTotalAmount();
             });
+
+            // Update total amount based on all detail rows
+            function updateTotalAmount() {
+                var totalAmount = 0;
+                $('#detailsContainer .detail-row').each(function () {
+                    var totalPrice = parseFloat($(this).find('input[name$=".TotalPrice"]').val()) || 0;
+                    totalAmount += totalPrice;
+                });
+                $('input[name="PurchaseOrder.TotalAmount"]').val(totalAmount.toFixed(2));
+            }
         });
     </script>
 }
+
+
+
+
