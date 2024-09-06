@@ -4,7 +4,7 @@ VisualStudioVersion = 17.3.32922.545
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "InventorySales.MVC", "InventorySales.MVC\InventorySales.MVC.csproj", "{F2CE3CDC-91D8-4DEC-BA60-1A29F338833A}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RDLCReporting", "RDLCReporting\RDLCReporting.csproj", "{066D9544-6DB8-41DE-8AC2-EAFC4B927EDE}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InventorySales.Reports", "RDLCReporting\InventorySales.Reports.csproj", "{066D9544-6DB8-41DE-8AC2-EAFC4B927EDE}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

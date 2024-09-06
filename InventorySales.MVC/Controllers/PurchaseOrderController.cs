@@ -149,44 +149,7 @@ namespace InventorySales.MVC.Controllers
             viewModel.Products = await _dropdownRepository.GetProductsAsync();
         }
 
-        // POST: /PurchaseOrder/Delete/5
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Delete(int id)
-        {
-            var purchaseOrder = await _purchaseOrderRepository.FindByIdAsync(id);
-            if (purchaseOrder == null)
-            {
-                return NotFound();
-            }
-
-            try
-            {
-                // Mark as inactive instead of delete
-                purchaseOrder.IsActive = false;
-                purchaseOrder.ModifiedBy = User.Identity.Name;
-                purchaseOrder.ModifiedDate = DateTime.UtcNow;
-                _purchaseOrderRepository.Update(purchaseOrder);
-
-                // Optionally delete related PurchaseOrderDetails
-                var details = await _purchaseOrderDetailRepository.GetAllAsync(p => p.PurchaseOrderId == id);
-                foreach (var detail in details)
-                {
-                    detail.IsActive = false;
-                    detail.ModifiedBy = User.Identity.Name;
-                    detail.ModifiedDate = DateTime.UtcNow;
-                    _purchaseOrderDetailRepository.Update(detail);
-                }
-
-                return RedirectToAction(nameof(Index));
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error occurred while deleting PurchaseOrder. PurchaseOrder ID: {Id}", id);
-                ModelState.AddModelError(string.Empty, "An error occurred while deleting the record.");
-                return View(nameof(Index));
-            }
-        }
+        
     }
 }
 

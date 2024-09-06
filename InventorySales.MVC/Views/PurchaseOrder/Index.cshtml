@@ -49,12 +49,12 @@
                                             <td>@order.PurchaseType</td>
                                             <td>@order.TotalAmount</td>
                                             <td>
-                                                <a asp-action="CreateOrUpdate" asp-route-id="@order.Id" >
+                                                <a asp-action="CreateOrUpdate" asp-route-id="@order.Id">
                                                     <i class="fas fa-pencil-alt" aria-hidden="true"></i>
+                                                </a>&nbsp;                                                
+                                                <a href="@Url.Action("PurchaseReportByChallanNo", "Report", new { challanNo = order.ChallanNo })">
+                                                    <i class="fas fa-print"></i>
                                                 </a>
-                                                @*<form asp-action="Delete" asp-route-id="@order.Id" method="post" style="display:inline;">
-                                                    <button type="submit" class="btn btn-danger">Delete</button>
-                                                </form>*@
                                             </td>
                                         </tr>
                                     }
