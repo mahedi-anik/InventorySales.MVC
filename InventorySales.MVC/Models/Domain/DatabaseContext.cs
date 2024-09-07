@@ -22,6 +22,7 @@ namespace InventorySales.MVC.Models.Domain
         public DbSet<Salesman> Salesmen { get; set; }
         public DbSet<Supplier> Suppliers { get; set; }
         public DbSet<Warehouse> Warehouses { get; set; }
+        public DbSet<PaymentType> PaymentTypes { get; set; }
         public DbSet<PurchaseOrder> PurchaseOrders { get; set; }
         public DbSet<PurchaseOrderDetail> PurchaseOrderDetails { get; set; }
         public DbSet<SalesOrder> SalesOrders { get; set; }
