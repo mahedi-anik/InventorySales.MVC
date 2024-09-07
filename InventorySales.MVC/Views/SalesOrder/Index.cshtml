@@ -1,0 +1,81 @@
+﻿@model IEnumerable<InventorySales.MVC.Models.MasterData.SalesOrder>
+
+@{
+    ViewData["Title"] = "Sales Orders";
+}
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-xs-12 col-md-12">
+                <div class="card card-primary">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            Sales Orders &nbsp;
+                            <a asp-action="CreateOrUpdate" class="btn btn-primary"><i class="fa fa-plus-circle" aria-hidden="true"></i></a>
+                        </h3>
+                        @if (TempData["AlertMessage"] != null)
+                        {
+                            <div class="alert alert-success">
+                                @TempData["AlertMessage"]
+                                <button type="button" class="close" data-dismiss="alert">
+                                    <span>&times;</span>
+                                </button>
+                            </div>
+                        }
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table id="salesOrdersTable" class="table table-bordered table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Invoice No</th>
+                                        <th>Order Date</th>
+                                        <th>Customer</th>
+                                        <th>Saleman</th>
+                                        <th>Payment Type</th>
+                                        <th>Total Amount</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var order in Model)
+                                    {
+                                        <tr>
+                                            <td>@order.InvoiceNo</td>
+                                            <td>@order.OrderDate.ToShortDateString()</td>
+                                            <td>@order.Customer?.CustomerName</td>
+                                            <td>@order.Salesman?.SalesmanName</td>
+                                            <td>@order.PaymentType?.TypeName</td>
+                                            <td>@order.TotalAmount</td>
+                                            <td>
+                                                <a asp-action="CreateOrUpdate" asp-route-id="@order.Id">
+                                                    <i class="fas fa-pencil-alt" aria-hidden="true"></i>
+                                                </a>&nbsp;
+                                                <a href="@Url.Action("SalesReportByInvoiceNo", "Report", new { invoiceNo = order.InvoiceNo })">
+                                                    <i class="fas fa-print"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        $(function () {
+            $('#salesOrdersTable').DataTable({
+                "paging": true,
+                "searching": true,
+                "ordering": true
+            });
+        });
+    </script>
+}

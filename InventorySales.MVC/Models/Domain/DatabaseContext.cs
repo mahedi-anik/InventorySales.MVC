@@ -29,6 +29,7 @@ namespace InventorySales.MVC.Models.Domain
         public DbSet<SalesOrderDetail> SalesOrderDetails { get; set; }
         public DbSet<ReturnOrder> ReturnOrders { get; set; }
         public DbSet<ReturnOrderDetail> ReturnOrderDetails { get; set; }
+        public DbSet<BillTransaction> BillTransactions { get;set; }
 
 
         protected override void OnModelCreating(ModelBuilder builder)

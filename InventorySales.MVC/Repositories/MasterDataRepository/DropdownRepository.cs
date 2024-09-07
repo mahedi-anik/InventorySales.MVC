@@ -42,6 +42,12 @@ namespace InventorySales.MVC.Repositories.MasterDataRepository
                Where(c => c.IsActive).OrderBy(c => c.AreaName).ToListAsync();
         }
 
+        public async Task<List<PaymentType>> GetPaymentTypesAsync()
+        {
+            return await _context.Set<PaymentType>().
+               Where(c => c.IsActive).OrderBy(c => c.TypeName).ToListAsync();
+        }
+
         public async Task<List<Product>> GetProductsAsync()
         {
             return await _context.Set<Product>().
