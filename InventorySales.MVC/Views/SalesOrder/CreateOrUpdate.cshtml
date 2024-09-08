@@ -40,9 +40,7 @@
                                             <select asp-for="SalesOrder.CustomerId" asp-items="@(new SelectList(Model.Customers, "Id", "CustomerName"))" class="form-control select2bs4" style="width: 100%;">
                                             </select>
                                             <span asp-validation-for="SalesOrder.CustomerId" class="text-danger"></span>
-                                            <div class="input-group-append">
-                                                <button type="button" class="btn btn-primary" id="newCustomerBtn">New</button>
-                                            </div>
+                                           
                                         </div>
                                     </div>
                                 </div>
@@ -150,27 +148,14 @@
     </div>
 </section>
 
-<!-- Modal for Customer Creation -->
-<div class="modal fade" id="customerModal" tabindex="-1" role="dialog" aria-labelledby="customerModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="customerModalLabel">Create or Update Customer</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            <div class="modal-body">
-                @Html.Partial("Customer/CreateOrUpdate", Model.Customers)
-            </div>
-        </div>
-    </div>
-</div>
-
 @section Scripts {
     <script>
         $(document).ready(function () {
 
+            // Initialize Select2
+            $('.select2bs4').select2({
+                theme: 'bootstrap4'
+            });
 
             // Add new detail row
             $('#addDetailBtn').on('click', function () {
@@ -233,6 +218,10 @@
                                                         </div>
                                                             </div>`;
                 $('#detailsContainer').append(newDetailHtml);
+                // Reinitialize Select2 on newly added elements
+                $('.select2bs4').select2({
+                    theme: 'bootstrap4'
+                });
             });
 
             // Remove detail row
@@ -262,47 +251,6 @@
                 $('input[name="PurchaseOrder.TotalAmount"]').val(totalAmount.toFixed(2));
             }
 
-            $('#newCustomerBtn').on('click', function () {
-                $('#customerModal').modal('show');
-            });
-
-            $('#customerModal').on('hidden.bs.modal', function () {
-                // Optional: Refresh the Customer dropdown list if needed
-                // You can make an AJAX call to update the Customer dropdown here
-            });
-
-            // Handle form submission from the modal
-            $('#customerModal').on('submit', 'form', function (event) {
-                event.preventDefault();
-                var form = $(this);
-
-                $.ajax({
-                    url: form.attr('action'),
-                    type: 'POST',
-                    data: form.serialize(),
-                    success: function (data) {
-                        // Update the Customer dropdown
-                        var select = $('select[name="SalesOrder.CustomerId"]');
-                        select.empty();
-                        $.each(data.customers, function (index, customer) {
-                            select.append($('<option>', {
-                                value: customer.id,
-                                text: customer.customerName
-                            }));
-                        });
-
-                        // Select the newly created customer
-                        select.val(data.newCustomerId).change();
-
-                        // Close the modal
-                        $('#customerModal').modal('hide');
-                    },
-                    error: function (xhr, status, error) {
-                        // Handle errors
-                        alert('An error occurred while saving the customer.');
-                    }
-                });
-            });
         });
     </script>
 }
