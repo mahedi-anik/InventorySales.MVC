@@ -16,5 +16,6 @@ namespace InventorySales.MVC.Repositories.Abstract
         bool Update(T entity);
         bool Delete(T entity);
         void DeleteRange(IEnumerable<T> entities);
+        Task<List<Dictionary<string, object>>> ExecuteQueryViewAsync(string viewName);
     }
 }

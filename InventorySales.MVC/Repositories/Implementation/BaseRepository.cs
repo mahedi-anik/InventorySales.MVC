@@ -94,6 +94,38 @@ namespace InventorySales.MVC.Repositories.Implementation
                 return result?.ToString();
             }
         }
+
+        public async Task<List<Dictionary<string, object>>> ExecuteQueryViewAsync(string viewName)
+        {
+            var result = new List<Dictionary<string, object>>();
+
+            using (var command = ctx.Database.GetDbConnection().CreateCommand())
+            {
+                command.CommandText = $"SELECT * FROM {viewName}";
+                command.CommandType = System.Data.CommandType.Text;
+
+                if (ctx.Database.GetDbConnection().State != System.Data.ConnectionState.Open)
+                {
+                    await ctx.Database.GetDbConnection().OpenAsync();
+                }
+
+                using (var reader = await command.ExecuteReaderAsync())
+                {
+                    while (await reader.ReadAsync())
+                    {
+                        var row = new Dictionary<string, object>();
+                        for (int i = 0; i < reader.FieldCount; i++)
+                        {
+                            row[reader.GetName(i)] = reader.GetValue(i);
+                        }
+                        result.Add(row);
+                    }
+                }
+            }
+
+            return result;
+        }
+
         public void DeleteRange(IEnumerable<T> entities)
         {
             try

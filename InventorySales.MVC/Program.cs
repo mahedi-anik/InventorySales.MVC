@@ -1,5 +1,6 @@
 using InventorySales.MVC.Middlewares;
 using InventorySales.MVC.Models.Domain;
+using InventorySales.MVC.Models.DTO;
 using InventorySales.MVC.Models.MasterData;
 using InventorySales.MVC.Repositories.Abstract;
 using InventorySales.MVC.Repositories.IMasterDataRepository;
@@ -60,6 +61,7 @@ builder.Services.AddScoped<IPurchaseOrderDetailRepository, PurchaseOrderDetailRe
 builder.Services.AddScoped<IDropdownRepository, DropdownRepository>();
 builder.Services.AddScoped<ISalesOrderRepository, SalesOrderRepository>();
 builder.Services.AddScoped<ISalesOrderDetailsRepository, SalesOrderDetailRepository>();
+builder.Services.AddScoped<IBaseRepository<StockRegisterViewModel>, BaseRepository<StockRegisterViewModel>>();
 
 
 
