@@ -2,6 +2,7 @@
 using InventorySales.MVC.Models.MasterData;
 using InventorySales.MVC.Repositories.IMasterDataRepository;
 using InventorySales.MVC.Repositories.Implementation;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 
 namespace InventorySales.MVC.Repositories.MasterDataRepository
@@ -22,5 +23,25 @@ namespace InventorySales.MVC.Repositories.MasterDataRepository
                .OrderByDescending(p => p.CreatedDate)
                .ToListAsync();
         }
+
+        public async Task<string> GetAvailableStockAsync(int productId)
+        {
+            var connection = _context.Database.GetDbConnection();
+            await using (var command = connection.CreateCommand())
+            {
+                command.CommandText = "SELECT AvailableStock FROM StockRegister WHERE ProductId = @ProductId";
+                command.Parameters.Add(new SqlParameter("@ProductId", productId));
+                command.CommandType = System.Data.CommandType.Text;
+
+                if (connection.State != System.Data.ConnectionState.Open)
+                {
+                    await connection.OpenAsync();
+                }
+
+                var result = await command.ExecuteScalarAsync();
+                return result != null ? $"{result}" : "0";
+            }
+        }
+
     }
 }

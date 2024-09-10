@@ -74,6 +74,10 @@
                                                 <button type="button" id="addDetailBtn" class="btn btn-primary">
                                                     <i class="fa fa-plus-circle" aria-hidden="true"></i> Add Item
                                                 </button>
+                                                <span id="availableStockContainer">
+                                                    <span class="available-stock-label">Available Stock: N/A</span>
+                                                </span>
+
                                                 <span id="totalAmountDisplay" class="float-right font-weight-bold">
                                                     Total Amount: <b>৳</b>
                                                     <input asp-for="SalesOrder.TotalAmount" style="border:none;font-weight:700;width:auto;display:inline;" class="form-control" type="number" step="0.01" readonly />
@@ -178,9 +182,9 @@
     </div>
 </section>
 @section Scripts {
+
     <script>
         $(document).ready(function () {
-
             // Initialize Select2
             $('.select2bs4').select2({
                 theme: 'bootstrap4'
@@ -190,62 +194,56 @@
             $('#addDetailBtn').on('click', function () {
                 var index = $('#detailsContainer .detail-row').length;
                 var newDetailHtml = `
-                                                                            <div class="row detail-row">
-                                                                                <div class="col-md-3">
-                                                                                    <div class="form-group">
-                                                                                                        <label for="SalesOrderDetails_${index}__ProductId" class="control-label">Product Name</label>
-                                                                                                                <select id="SalesOrderDetails{index}__ProductId" name="SalesOrderDetails[${index}].ProductId" class="form-control select2bs4" style="width: 100%;" required>
-                                                                                            <option value="">Select Product</option>
+                        <div class="row detail-row" data-row-index="${index}">
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="SalesOrderDetails_${index}__ProductId" class="control-label">Product Name</label>
+                                    <select id="SalesOrderDetails_${index}__ProductId" name="SalesOrderDetails[${index}].ProductId" class="form-control select2bs4" style="width: 100%;" required>
+                                        <option value="">Select Product</option>
         @foreach (var product in Model.Products)
         {
-                                                                                                                <option value="@product.Id">@product.ProductName</option>
+                                            <option value="@product.Id">@product.ProductName</option>
         }
-                                                                                        </select>
-                                                                                        <span class="text-danger"></span>
-                                                                                    </div>
-                                                                                </div>
-
-                                                                                <div class="col-md-2">
-                                                                                    <div class="form-group">
-                                                                                                        <label for="SalesOrderDetails_${index}__Quantity" class="control-label">Quantity</label>
-                                                                                                                <input id="SalesOrderDetails{index}__Quantity" name="SalesOrderDetails[${index}].Quantity" type="number" step="1" class="form-control" required />
-                                                                                        <span class="text-danger"></span>
-                                                                                    </div>
-                                                                                </div>
-
-                                                                                <div class="col-md-2">
-                                                                                    <div class="form-group">
-                                                                                                        <label for="SalesOrderDetails_${index}__UnitPrice" class="control-label">Unit Price</label>
-                                                                                                                <input id="SalesOrderDetails{index}__UnitPrice" name="SalesOrderDetails[${index}].UnitPrice" type="number" step="0.01" class="form-control" required />
-                                                                                        <span class="text-danger"></span>
-                                                                                    </div>
-                                                                                </div>
-
-                                                                                        <div class="col-md-2">
-                                                                                            <div class="form-group">
-                                                                                                                <label for="SalesOrderDetails_${index}__Discount" class="control-label">Discount</label>
-                                                                                                                        <input id="SalesOrderDetails{index}__Discount" name="SalesOrderDetails[${index}].Discount" type="number" step="0.01" class="form-control" />
-                                                                                                <span class="text-danger"></span>
-                                                                                            </div>
-                                                                                        </div>
-
-                                                                                <div class="col-md-2">
-                                                                                    <div class="form-group">
-                                                                                        <label for="PurchaseOrderDetails_${index}__TotalPrice" class="control-label">Total Price</label>
-                                                                                        <input id="PurchaseOrderDetails_${index}__TotalPrice" name="PurchaseOrderDetails[${index}].TotalPrice" type="number" step="0.01" class="form-control" readonly />
-                                                                                        <span class="text-danger"></span>
-                                                                                    </div>
-                                                                                </div>
-
-                                                                                <div class="col-md-1 d-flex align-items-end">
-                                                                                    <div class="form-group">
-                                                                                        <button type="button" class="btn btn-danger remove-detail-btn">
-                                                                                            <i class="fas fa-trash" aria-hidden="true"></i>
-                                                                                        </button>
-                                                                                    </div>
-                                                                                </div>
-                                                                        </div>
-                                                                            </div>`;
+                                    </select>
+                                    <span class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label for="SalesOrderDetails_${index}__Quantity" class="control-label">Quantity</label>
+                                    <input id="SalesOrderDetails_${index}__Quantity" name="SalesOrderDetails[${index}].Quantity" type="number" step="1" class="form-control" required />
+                                    <span class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label for="SalesOrderDetails_${index}__UnitPrice" class="control-label">Unit Price</label>
+                                    <input id="SalesOrderDetails_${index}__UnitPrice" name="SalesOrderDetails[${index}].UnitPrice" type="number" step="0.01" class="form-control" required />
+                                    <span class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label for="SalesOrderDetails_${index}__Discount" class="control-label">Discount</label>
+                                    <input id="SalesOrderDetails_${index}__Discount" name="SalesOrderDetails[${index}].Discount" type="number" step="0.01" class="form-control" />
+                                    <span class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label for="SalesOrderDetails_${index}__TotalPrice" class="control-label">Total Price</label>
+                                    <input id="SalesOrderDetails_${index}__TotalPrice" name="SalesOrderDetails[${index}].TotalPrice" type="number" step="0.01" class="form-control" readonly />
+                                    <span class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-1 d-flex align-items-end">
+                                <div class="form-group">
+                                    <button type="button" class="btn btn-danger remove-detail-btn">
+                                        <i class="fas fa-trash" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>`;
                 $('#detailsContainer').append(newDetailHtml);
                 // Reinitialize Select2 on newly added elements
                 $('.select2bs4').select2({
@@ -260,12 +258,12 @@
             });
 
             // Update total price for each row
-            $(document).on('input', 'input[name$=".Quantity"], input[name$=".UnitPrice"],input[name$=".Discount"]', function () {
-                var $row = $(this).closest('.row');
+            $(document).on('input', 'input[name$=".Quantity"], input[name$=".UnitPrice"], input[name$=".Discount"]', function () {
+                var $row = $(this).closest('.detail-row');
                 var quantity = parseFloat($row.find('input[name$=".Quantity"]').val()) || 0;
                 var unitPrice = parseFloat($row.find('input[name$=".UnitPrice"]').val()) || 0;
                 var discount = parseFloat($row.find('input[name$=".Discount"]').val()) || 0;
-                var totalPrice = (quantity * unitPrice) - discount
+                var totalPrice = (quantity * unitPrice) - discount;
                 $row.find('input[name$=".TotalPrice"]').val(totalPrice.toFixed(2));
                 updateTotalAmount();
             });
@@ -280,7 +278,7 @@
                 $('input[name="SalesOrder.TotalAmount"]').val(totalAmount.toFixed(2));
             }
 
-            //Billing calculation
+            // Billing calculation
             $(document).on('input', '#receiveAmount', function () {
                 var totalAmount = parseFloat($('input[name="SalesOrder.TotalAmount"]').val()) || 0;
                 var receiveAmount = parseFloat($(this).val()) || 0;
@@ -296,6 +294,32 @@
                 }
             });
 
+            // Update product select based on selection
+            $(document).on('change', '[name^="SalesOrderDetails"][name$="ProductId"]', function () {
+                const productId = $(this).val();
+                if (productId) {
+                    $.ajax({
+                        url: '@Url.Action("GetAvailableStock")',
+                        type: 'GET',
+                        data: { productId: productId },
+                        success: function (response) {
+                            if (response && response.stock) {
+                                $('#availableStockContainer .available-stock-label').text('Available Stock: ' + response.stock);
+                            } else {
+                                $('#availableStockContainer .available-stock-label').text('Available Stock: N/A');
+                            }
+                        },
+                        error: function () {
+                            $('#availableStockContainer .available-stock-label').text('Error fetching stock');
+                        }
+                    });
+                }
+            });
+
+
         });
     </script>
+
+
+
 }

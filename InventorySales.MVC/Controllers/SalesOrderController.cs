@@ -2,6 +2,7 @@
 using InventorySales.MVC.Models.MasterData;
 using InventorySales.MVC.Repositories.IMasterDataRepository;
 using Microsoft.AspNetCore.Mvc;
+using NuGet.Protocol.Core.Types;
 
 namespace InventorySales.MVC.Controllers
 {
@@ -158,6 +159,20 @@ namespace InventorySales.MVC.Controllers
         }
 
 
+        [HttpGet]
+        public async Task<IActionResult> GetAvailableStock(int productId)
+        {
+            try
+            {
+                var stock = await _salesOrderDetailsRepository.GetAvailableStockAsync(productId);
+                return Json(new { success = true, stock });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "An error occurred while fetching available stock.");
+                return StatusCode(500, "Internal server error");
+            }
+        }
 
 
 

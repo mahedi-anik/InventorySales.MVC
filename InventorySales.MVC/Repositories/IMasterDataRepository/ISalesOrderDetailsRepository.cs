@@ -6,5 +6,6 @@ namespace InventorySales.MVC.Repositories.IMasterDataRepository
     public interface ISalesOrderDetailsRepository : IBaseRepository<SalesOrderDetail>
     {
         Task<List<SalesOrderDetail>> GetAllWithRelatedDataAsync();
+        Task<string> GetAvailableStockAsync(int productId);
     }
 }
