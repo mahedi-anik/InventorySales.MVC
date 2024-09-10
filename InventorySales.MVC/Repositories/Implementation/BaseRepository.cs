@@ -2,6 +2,7 @@
 using InventorySales.MVC.Repositories.Abstract;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
+using System.Data.Common;
 using System.Linq.Expressions;
 
 namespace InventorySales.MVC.Repositories.Implementation
@@ -82,13 +83,14 @@ namespace InventorySales.MVC.Repositories.Implementation
         {
             return await ctx.Set<T>().Where(expression).ToListAsync();
         }
-        public async Task<string> ExecuteScalarStoredProcedureAsync(string storedProcedureName, params SqlParameter[] parameters)
+        public async Task<string> ExecuteScalarStoredProcedureAsync(string storedProcedureName, DbTransaction transaction, params SqlParameter[] parameters)
         {
             using (var command = ctx.Database.GetDbConnection().CreateCommand())
             {
                 command.CommandText = storedProcedureName;
                 command.CommandType = System.Data.CommandType.StoredProcedure;
                 command.Parameters.AddRange(parameters);
+                command.Transaction = transaction; // Associate the command with the transaction
                 ctx.Database.OpenConnection();
                 var result = await command.ExecuteScalarAsync();
                 return result?.ToString();
@@ -140,7 +142,19 @@ namespace InventorySales.MVC.Repositories.Implementation
             }
         }
 
-
+        public async Task<bool> SaveChangesAsync()
+        {
+            try
+            {
+                await ctx.SaveChangesAsync();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                // Log or handle the exception as needed
+                return false;
+            }
+        }
 
     }
 

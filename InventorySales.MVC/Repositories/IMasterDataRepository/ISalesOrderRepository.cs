@@ -1,11 +1,12 @@
 ﻿using InventorySales.MVC.Models.MasterData;
 using InventorySales.MVC.Repositories.Abstract;
+using System.Data.Common;
 
 namespace InventorySales.MVC.Repositories.IMasterDataRepository
 {
     public interface ISalesOrderRepository : IBaseRepository<SalesOrder>
     {
-        Task<string> GetNextInvoiceNoAsync();
+        Task<string> GetNextInvoiceNoAsync(DbTransaction transaction);
         Task<List<SalesOrder>> GetAllWithRelatedDataAsync();
     }
 }

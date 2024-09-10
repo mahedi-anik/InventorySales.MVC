@@ -1,4 +1,6 @@
 ﻿using System.ComponentModel;
+using System.Data.Common;
+using System.Data.SqlClient;
 using System.Linq.Expressions;
 using System.Security.Principal;
 
@@ -15,7 +17,8 @@ namespace InventorySales.MVC.Repositories.Abstract
         bool Create(T entity);
         bool Update(T entity);
         bool Delete(T entity);
-        void DeleteRange(IEnumerable<T> entities);
+        void DeleteRange(IEnumerable<T> entities);        
         Task<List<Dictionary<string, object>>> ExecuteQueryViewAsync(string viewName);
+        Task<bool> SaveChangesAsync();
     }
 }

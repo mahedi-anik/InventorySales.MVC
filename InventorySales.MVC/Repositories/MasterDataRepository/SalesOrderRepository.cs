@@ -3,6 +3,7 @@ using InventorySales.MVC.Models.MasterData;
 using InventorySales.MVC.Repositories.IMasterDataRepository;
 using InventorySales.MVC.Repositories.Implementation;
 using Microsoft.EntityFrameworkCore;
+using System.Data.Common;
 
 namespace InventorySales.MVC.Repositories.MasterDataRepository
 {
@@ -25,9 +26,9 @@ namespace InventorySales.MVC.Repositories.MasterDataRepository
                  .ToListAsync();
         }
 
-        public async Task<string> GetNextInvoiceNoAsync()
+        public async Task<string> GetNextInvoiceNoAsync(DbTransaction transaction)
         {
-            return await ExecuteScalarStoredProcedureAsync("GenerateInvoiceNo");
+            return await ExecuteScalarStoredProcedureAsync("GenerateInvoiceNo",transaction);
         }
 
 
