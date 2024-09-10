@@ -6,7 +6,7 @@ namespace InventorySales.MVC.Controllers
 {
     public class StockRegisterController : Controller
     {
-        private readonly IBaseRepository<StockRegisterViewModel> _stockRepository; 
+        private readonly IBaseRepository<StockRegisterViewModel> _stockRepository;
 
         public StockRegisterController(IBaseRepository<StockRegisterViewModel> stockRepository)
         {
@@ -19,16 +19,20 @@ namespace InventorySales.MVC.Controllers
 
             if (result == null || !result.Any())
             {
-                return View(new List<StockRegisterViewModel>()); 
+                return View(new List<StockRegisterViewModel>());
             }
 
             // Map the result to a list of StockRegisterViewModel
             var viewModelList = result.Select(row => new StockRegisterViewModel
             {
-                WarehouseName = row["WarehouseName"]?.ToString(),
+                CategoryName = row["CategoryName"]?.ToString(),
                 ProductName = row["ProductName"]?.ToString(),
                 SupplierName = row["SupplierName"]?.ToString(),
-                // Add other properties as needed
+                WarehouseName = row["WarehouseName"]?.ToString(),
+                AvailableStock = row["AvailableStock"]?.ToString(),
+                UnitPrice = row["UnitPrice"]?.ToString(),
+                Amount = row["Amount"]?.ToString()
+
             }).ToList();
 
             return View(viewModelList);

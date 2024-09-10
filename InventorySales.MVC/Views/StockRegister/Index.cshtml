@@ -1,34 +1,74 @@
 ﻿@model IEnumerable<InventorySales.MVC.Models.DTO.StockRegisterViewModel>
 
-<h2>Stock Register</h2>
+@{
+    ViewData["Title"] = "Stock Register";
+}
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-xs-12 col-md-12">
+                <div class="card card-primary">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            Stock Register
 
-<table class="table">
-    <thead>
-        <tr>
-            <th>Warehouse Name</th>
-            <th>Product Name</th>
-            <th>Supplier Name</th>
-            <!-- Add other columns as needed -->
-        </tr>
-    </thead>
-    <tbody>
-        @if (Model != null)
-        {
-            foreach (var item in Model)
-            {
-                <tr>
-                    <td>@item.WarehouseName</td>
-                    <td>@item.ProductName</td>
-                    <td>@item.SupplierName</td>
-                    <!-- Add other columns as needed -->
-                </tr>
-            }
-        }
-        else
-        {
-            <tr>
-                <td colspan="3">No data available</td>
-            </tr>
-        }
-    </tbody>
-</table>
+                        </h3>
+                        @if (TempData["AlertMessage"] != null)
+                        {
+                            <div class="alert alert-success">
+                                @TempData["AlertMessage"]
+                                <button type="button" class="close" data-dismiss="alert">
+                                    <span>&times;</span>
+                                </button>
+                            </div>
+                        }
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table id="stockRegisterTable" class="table table-bordered table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Category</th>
+                                        <th>Product</th>
+                                        <th>Supplier </th>
+                                        <th>Warehouse</th>
+                                        <th>Available Stock</th>
+                                        <th>Unit Price</th>
+                                        <th>Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model)
+                                    {
+                                        <tr>
+                                            <td>@item.CategoryName</td>
+                                            <td>@item.ProductName</td>
+                                            <td>@item.SupplierName</td>
+                                            <td>@item.WarehouseName</td>
+                                            <td>@item.AvailableStock</td>
+                                            <td>@item.UnitPrice</td>
+                                            <td>@item.Amount</td>
+
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        $(function () {
+            $('#stockRegisterTable').DataTable({
+                "paging": true,
+                "searching": true,
+                "ordering": true
+            });
+        });
+    </script>
+}
