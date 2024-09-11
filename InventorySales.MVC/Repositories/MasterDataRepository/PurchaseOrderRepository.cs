@@ -26,9 +26,9 @@ namespace InventorySales.MVC.Repositories.MasterDataRepository
                 .ToListAsync();
         }
 
-        public async Task<string> GetNextChallanNoAsync(DbTransaction transaction)
+        public async Task<string> GetNextChallanNoAsync()
         {
-            return await ExecuteScalarStoredProcedureAsync("GenerateChallanNo", transaction);
+            return await ExecuteScalarStoredProcedureAsync("GenerateChallanNo");
         }
 
 

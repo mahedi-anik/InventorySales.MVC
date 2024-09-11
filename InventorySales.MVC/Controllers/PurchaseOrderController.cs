@@ -89,91 +89,94 @@ namespace InventorySales.MVC.Controllers
                 await PopulateDropdowns(viewModel);
                 return View(viewModel);
             }
-
             var currentUserName = User.Identity.Name;
-
             try
             {
-                // Start a new transaction
-                using (var transaction = await _context.Database.BeginTransactionAsync())
+                if (viewModel.PurchaseOrder.Id == 0)
                 {
-                    try
-                    {
-                        if (viewModel.PurchaseOrder.Id == 0)
-                        {
-                            // Create a new PurchaseOrder
-                            viewModel.PurchaseOrder.ChallanNo = await _purchaseOrderRepository.GetNextChallanNoAsync(transaction.GetDbTransaction());
-                            viewModel.PurchaseOrder.CreatedBy = currentUserName;
-                            viewModel.PurchaseOrder.CreatedDate = DateTime.UtcNow;
+                    // Creating a new Purchase Order
+                    viewModel.PurchaseOrder.ChallanNo = await _purchaseOrderRepository.GetNextChallanNoAsync();
+                    viewModel.PurchaseOrder.CreatedBy = currentUserName;
+                    viewModel.PurchaseOrder.CreatedDate = DateTime.UtcNow;
+                    _context.PurchaseOrders.Add(viewModel.PurchaseOrder);
 
-                            _purchaseOrderRepository.Create(viewModel.PurchaseOrder);
+                    // Save changes to get the newly generated Id
+                    await _context.SaveChangesAsync();
+
+                    // Set the PurchaseOrderDetails PurchaseOrderId to the newly created PurchaseOrder Id
+                    foreach (var detail in viewModel.PurchaseOrderDetails)
+                    {
+                        detail.PurchaseOrderId = viewModel.PurchaseOrder.Id;
+                        detail.CreatedBy = currentUserName;
+                        detail.CreatedDate = DateTime.UtcNow;
+                        _context.PurchaseOrderDetails.Add(detail);
+                    }
+                }
+                else
+                {
+                    // Updating an existing Purchase Order
+                    var existingOrder = await _context.PurchaseOrders.Include(p => p.PurchaseOrderDetails)
+                        .FirstOrDefaultAsync(p => p.Id == viewModel.PurchaseOrder.Id);
+
+                    if (existingOrder == null)
+                    {
+                        return NotFound();
+                    }
+
+                    // Update the PurchaseOrder properties
+                    existingOrder.ModifiedBy = currentUserName;
+                    existingOrder.ModifiedDate = DateTime.UtcNow;
+                    _context.Entry(existingOrder).CurrentValues.SetValues(viewModel.PurchaseOrder);
+
+                    // Remove existing details that are not in the updated list
+                    var existingDetailsIds = existingOrder.PurchaseOrderDetails.Select(d => d.Id).ToHashSet();
+                    var updatedDetailsIds = viewModel.PurchaseOrderDetails.Select(d => d.Id).ToHashSet();
+
+                    // Remove details that are no longer in the updated list
+                    foreach (var detail in existingOrder.PurchaseOrderDetails.Where(d => !updatedDetailsIds.Contains(d.Id)).ToList())
+                    {
+                        _context.PurchaseOrderDetails.Remove(detail);
+                    }
+
+                    // Update existing details and add new ones
+                    foreach (var detail in viewModel.PurchaseOrderDetails)
+                    {
+                        if (detail.Id == 0)
+                        {
+                            // New detail
+                            detail.PurchaseOrderId = existingOrder.Id;
+                            detail.ModifiedBy = currentUserName;
+                            detail.ModifiedDate = DateTime.UtcNow;
+                            _context.PurchaseOrderDetails.Add(detail);
                         }
                         else
                         {
-                            // Update existing PurchaseOrder
-                            var existingOrder = await _purchaseOrderRepository.FindByIdAsync(viewModel.PurchaseOrder.Id);
-                            if (existingOrder == null)
+                            // Update existing detail
+                            var existingDetail = existingOrder.PurchaseOrderDetails.FirstOrDefault(d => d.Id == detail.Id);
+                            if (existingDetail != null)
                             {
-                                return NotFound();
-                            }
-
-                            viewModel.PurchaseOrder.ModifiedBy = currentUserName;
-                            viewModel.PurchaseOrder.ModifiedDate = DateTime.UtcNow;
-
-                            _purchaseOrderRepository.Update(viewModel.PurchaseOrder);
-
-                            // Get existing details
-                            var existingDetails = await _purchaseOrderDetailRepository.GetAllAsync(d => d.PurchaseOrderId == viewModel.PurchaseOrder.Id);
-                            var incomingDetailIds = viewModel.PurchaseOrderDetails.Select(d => d.Id).ToHashSet();
-                            var detailsToDelete = existingDetails.Where(d => d.Id != 0 && !incomingDetailIds.Contains(d.Id)).ToList();
-
-                            if (detailsToDelete.Any())
-                            {
-                                _purchaseOrderDetailRepository.DeleteRange(detailsToDelete);
-                                await _context.SaveChangesAsync(); // Ensure deletion is committed before proceeding
+                                _context.Entry(existingDetail).CurrentValues.SetValues(detail);
                             }
                         }
-
-                        // Add new details
-                        var newDetails = viewModel.PurchaseOrderDetails
-                            .Where(d => d.Id == 0)
-                            .ToList();
-                        List<PurchaseOrderDetail> details = new List<PurchaseOrderDetail>();
-
-                        foreach (var detail in newDetails)
-                        {
-                            detail.PurchaseOrderId = viewModel.PurchaseOrder.Id;
-                            detail.CreatedBy = currentUserName;
-                            detail.CreatedDate = DateTime.UtcNow;
-
-                            _purchaseOrderDetailRepository.Create(detail);
-                            _logger.LogInformation("Created new PurchaseOrderDetail with Id: {Id}", detail.Id);
-                        }
-
-                        await _context.SaveChangesAsync(); // Ensure new details are saved
-                        await transaction.CommitAsync(); // Commit transaction
-
-                        return RedirectToAction(nameof(Index));
-                    }
-                    catch (Exception ex)
-                    {
-                        _logger.LogError(ex, "Error occurred while creating or updating PurchaseOrder. PurchaseOrder ID: {Id}", viewModel.PurchaseOrder.Id);
-                        await transaction.RollbackAsync(); // Rollback transaction on error
-                        ModelState.AddModelError(string.Empty, "An error occurred while saving changes.");
-                        await PopulateDropdowns(viewModel);
-                        return View(viewModel);
                     }
                 }
+
+                // Save changes to the database
+                await _context.SaveChangesAsync();
+
+                // Redirect to the index page or other appropriate page
+                return RedirectToAction(nameof(Index));
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "An unexpected error occurred.");
-                ModelState.AddModelError(string.Empty, "An unexpected error occurred.");
+                // Log the error
+                _logger.LogError(ex, "An error occurred while creating or updating the purchase order.");
+                // Return view with error
                 await PopulateDropdowns(viewModel);
+                ModelState.AddModelError("", "An error occurred while processing your request.");
                 return View(viewModel);
             }
         }
-
 
 
         private async Task PopulateDropdowns(PurchaseOrderViewModel viewModel)
@@ -183,19 +186,18 @@ namespace InventorySales.MVC.Controllers
             viewModel.Products = await _dropdownRepository.GetProductsAsync();
         }
 
-
-
         [HttpGet]
         public IActionResult GetBuyingPrice(int productId)
         {
-            var product = _context.Products.FirstOrDefault(p => p.Id == productId);
+            var product = _context.Products.AsNoTracking().FirstOrDefault(p => p.Id == productId);
             if (product != null)
             {
                 return Json(new { buyingPrice = product.BuyingPrice });
             }
 
-            return Json(new { buyingPrice = 0 }); 
+            return Json(new { buyingPrice = 0 });
         }
+
 
 
 

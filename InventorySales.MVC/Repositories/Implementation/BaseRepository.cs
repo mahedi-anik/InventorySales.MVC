@@ -91,14 +91,13 @@ public class BaseRepository<T> : IBaseRepository<T> where T : class
         return await _context.Set<T>().Where(expression).ToListAsync();
     }
 
-    public async Task<string> ExecuteScalarStoredProcedureAsync(string storedProcedureName, DbTransaction transaction, params SqlParameter[] parameters)
+    public async Task<string> ExecuteScalarStoredProcedureAsync(string storedProcedureName, params SqlParameter[] parameters)
     {
         using (var command = _context.Database.GetDbConnection().CreateCommand())
         {
             command.CommandText = storedProcedureName;
             command.CommandType = System.Data.CommandType.StoredProcedure;
             command.Parameters.AddRange(parameters);
-            command.Transaction = transaction;
             _context.Database.OpenConnection();
             var result = await command.ExecuteScalarAsync();
             return result?.ToString();

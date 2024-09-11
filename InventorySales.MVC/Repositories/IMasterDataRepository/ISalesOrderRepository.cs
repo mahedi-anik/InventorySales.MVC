@@ -6,7 +6,7 @@ namespace InventorySales.MVC.Repositories.IMasterDataRepository
 {
     public interface ISalesOrderRepository : IBaseRepository<SalesOrder>
     {
-        Task<string> GetNextInvoiceNoAsync(DbTransaction transaction);
+        Task<string> GetNextInvoiceNoAsync();
         Task<List<SalesOrder>> GetAllWithRelatedDataAsync();
     }
 }
