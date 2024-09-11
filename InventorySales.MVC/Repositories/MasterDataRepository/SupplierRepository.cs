@@ -9,9 +9,10 @@ namespace InventorySales.MVC.Repositories.MasterDataRepository
     public class SupplierRepository : BaseRepository<Supplier>, ISupplierRepository
     {
         private readonly DatabaseContext _context;
-        public SupplierRepository(DatabaseContext ctx, DatabaseContext context) : base(ctx)
+        public SupplierRepository(DatabaseContext ctx, ILogger<SupplierRepository> logger)
+            : base(ctx, logger)
         {
-            _context = context;
+            _context = ctx;
         }
 
         public async Task<bool> SupplierEmailExistsAsync(string email)

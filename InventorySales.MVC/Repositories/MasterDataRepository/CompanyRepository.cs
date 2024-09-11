@@ -8,9 +8,10 @@ namespace InventorySales.MVC.Repositories.MasterDataRepository
     public class CompanyRepository : BaseRepository<Company>, ICompanyRepository
     {
         private readonly DatabaseContext _context;
-        public CompanyRepository(DatabaseContext ctx, DatabaseContext context) : base(ctx)
+        public CompanyRepository(DatabaseContext ctx, ILogger<CompanyRepository> logger)
+            : base(ctx, logger)
         {
-            _context = context;
+            _context = ctx;
         }
     }
 }

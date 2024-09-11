@@ -10,9 +10,10 @@ namespace InventorySales.MVC.Repositories.MasterDataRepository
     public class SalesOrderRepository : BaseRepository<SalesOrder>, ISalesOrderRepository
     {
         private readonly DatabaseContext _context;
-        public SalesOrderRepository(DatabaseContext context) : base(context)
+        public SalesOrderRepository(DatabaseContext ctx, ILogger<SalesOrderRepository> logger)
+            : base(ctx, logger)
         {
-            _context = context;
+            _context = ctx;
         }
 
         public async Task<List<SalesOrder>> GetAllWithRelatedDataAsync()
@@ -28,7 +29,7 @@ namespace InventorySales.MVC.Repositories.MasterDataRepository
 
         public async Task<string> GetNextInvoiceNoAsync(DbTransaction transaction)
         {
-            return await ExecuteScalarStoredProcedureAsync("GenerateInvoiceNo",transaction);
+            return await ExecuteScalarStoredProcedureAsync("GenerateInvoiceNo", transaction);
         }
 
 

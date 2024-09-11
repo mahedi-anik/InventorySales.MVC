@@ -9,9 +9,9 @@ namespace InventorySales.MVC.Repositories.MasterDataRepository
     public class CustomerRepository : BaseRepository<Customer>, ICustomerRepository
     {
         private readonly DatabaseContext _context;
-        public CustomerRepository(DatabaseContext ctx, DatabaseContext context) : base(ctx)
+        public CustomerRepository(DatabaseContext ctx, ILogger<CustomerRepository> logger) : base(ctx, logger)
         {
-            _context = context;
+            _context = ctx;
         }
 
         public async Task<bool> CustomerMobileNoExistsAsync(string mobileNo)

@@ -10,9 +10,10 @@ namespace InventorySales.MVC.Repositories.MasterDataRepository
     public class UnitOfMeasurementRepository : BaseRepository<UnitOfMeasurement>, IUnitOfMeasurementRepository
     {
         private readonly DatabaseContext _context;
-        public UnitOfMeasurementRepository(DatabaseContext ctx, DatabaseContext context) : base(ctx)
+        public UnitOfMeasurementRepository(DatabaseContext ctx, ILogger<UnitOfMeasurementRepository> logger)
+            : base(ctx, logger)
         {
-            _context = context;
+            _context = ctx;
         }
 
         public async Task<bool> MeasurementNameExistsAsync(string measurementName)

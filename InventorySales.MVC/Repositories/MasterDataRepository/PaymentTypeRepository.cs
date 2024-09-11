@@ -9,9 +9,9 @@ namespace InventorySales.MVC.Repositories.MasterDataRepository
     public class PaymentTypeRepository : BaseRepository<PaymentType>, IPaymentTypeRepository
     {
         private readonly DatabaseContext _context;
-        public PaymentTypeRepository(DatabaseContext ctx, DatabaseContext context) : base(ctx)
+        public PaymentTypeRepository(DatabaseContext ctx, ILogger<PaymentTypeRepository> logger) : base(ctx, logger)
         {
-            _context = context;
+            _context = ctx;
         }
 
         public async Task<bool> PaymentTypeExistsAsync(string paymentType)

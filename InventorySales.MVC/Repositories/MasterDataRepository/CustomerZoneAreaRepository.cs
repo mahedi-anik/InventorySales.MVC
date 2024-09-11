@@ -9,10 +9,7 @@ namespace InventorySales.MVC.Repositories.MasterDataRepository
     public class CustomerZoneAreaRepository : BaseRepository<CustomerZoneArea>, ICustomerZoneAreaRepository
     {
         private readonly DatabaseContext _context;
-        public CustomerZoneAreaRepository(DatabaseContext ctx, DatabaseContext context) : base(ctx)
-        {
-            _context = context;
-        }
+        public CustomerZoneAreaRepository(DatabaseContext ctx, ILogger<CustomerZoneAreaRepository> logger) : base(ctx, logger) { _context = ctx; }
 
         public async Task<bool> CustomerZoneAreaExistsAsync(string customerZoneArea)
         {

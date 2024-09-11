@@ -9,9 +9,10 @@ namespace InventorySales.MVC.Repositories.MasterDataRepository
     public class WarehouseRepository : BaseRepository<Warehouse>, IWarehouseRepository
     {
         private readonly DatabaseContext _context;
-        public WarehouseRepository(DatabaseContext ctx, DatabaseContext context) : base(ctx)
+        public WarehouseRepository(DatabaseContext ctx, ILogger<WarehouseRepository> logger)
+            : base(ctx, logger)
         {
-            _context = context;
+            _context = ctx;
         }
 
         public async Task<bool> WarehouseNameExistsAsync(string warehouseName)

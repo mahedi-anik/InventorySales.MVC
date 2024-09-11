@@ -9,9 +9,10 @@ namespace InventorySales.MVC.Repositories.MasterDataRepository
     public class ProductRepository : BaseRepository<Product>, IProductRepository
     {
         private readonly DatabaseContext _context;
-        public ProductRepository(DatabaseContext ctx, DatabaseContext context) : base(ctx)
+        public ProductRepository(DatabaseContext ctx, ILogger<ProductRepository> logger)
+        : base(ctx, logger)
         {
-            _context = context;
+            _context = ctx;
         }
         public async Task<List<ProductCategory>> GetCategoriesAsync()
         {

@@ -9,10 +9,8 @@ namespace InventorySales.MVC.Repositories.MasterDataRepository
     public class ProductCategoryRepository : BaseRepository<ProductCategory>, IProductCategoryRepository
     {
         private readonly DatabaseContext _context;
-        public ProductCategoryRepository(DatabaseContext ctx, DatabaseContext context) : base(ctx)
-        {
-            _context = context;
-        }
+        public ProductCategoryRepository(DatabaseContext ctx, ILogger<ProductCategoryRepository> logger)
+            : base(ctx, logger) { _context = ctx; }
 
         public async Task<bool> ProductCategoryExistsAsync(string productCategory)
         {

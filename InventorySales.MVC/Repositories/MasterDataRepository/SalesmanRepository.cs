@@ -9,10 +9,8 @@ namespace InventorySales.MVC.Repositories.MasterDataRepository
     public class SalesmanRepository : BaseRepository<Salesman>, ISalesmanRepository
     {
         private readonly DatabaseContext _context;
-        public SalesmanRepository(DatabaseContext ctx, DatabaseContext context) : base(ctx)
-        {
-            _context = context;
-        }
+        public SalesmanRepository(DatabaseContext ctx, ILogger<SalesmanRepository> logger)
+            : base(ctx, logger) { _context = ctx; }
 
         public async Task<bool> SalesmanMobileNoExistsAsync(string mobileNo)
         {

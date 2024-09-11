@@ -10,9 +10,10 @@ namespace InventorySales.MVC.Repositories.MasterDataRepository
     public class SalesOrderDetailRepository : BaseRepository<SalesOrderDetail>, ISalesOrderDetailsRepository
     {
         private readonly DatabaseContext _context;
-        public SalesOrderDetailRepository(DatabaseContext context) : base(context)
+        public SalesOrderDetailRepository(DatabaseContext ctx, ILogger<SalesOrderDetailRepository> logger)
+            : base(ctx, logger)
         {
-            _context = context;
+            _context = ctx;
         }
 
         public async Task<List<SalesOrderDetail>> GetAllWithRelatedDataAsync()

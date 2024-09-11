@@ -9,10 +9,8 @@ namespace InventorySales.MVC.Repositories.MasterDataRepository
     public class ProductBrandRepository : BaseRepository<ProductBrand>, IProductBrandRepository
     {
         private readonly DatabaseContext _context;
-        public ProductBrandRepository(DatabaseContext ctx, DatabaseContext context) : base(ctx)
-        {
-            _context = context;
-        }
+        public ProductBrandRepository(DatabaseContext ctx, ILogger<ProductBrandRepository> logger)
+            : base(ctx, logger) { _context = ctx; }
 
         public async Task<bool> ProductBrandExistsAsync(string productBrand)
         {
