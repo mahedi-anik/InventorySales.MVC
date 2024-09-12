@@ -51,6 +51,54 @@ namespace InventorySales.MVC.Controllers
             return File(res.MainStream, mimeType, fileName);
         }
 
+        public IActionResult StockRegisterReport()
+        {
+            var dt = new DataTable();
+            dt = _inventoryReportServices.GetStockRegister();
+
+            string mimeType = "application/pdf"; // Specify the MIME type for PDF
+            int extension = 1; // File extension type for the report
+            var path = $"{_webHostEnvironment.WebRootPath}\\Reports\\StockRegisterReport.rdlc";
+
+            Dictionary<string, string> parameters = new Dictionary<string, string>
+            {
+                { "prm1", "Stock Register Report" }
+            };
+
+            LocalReport localReport = new LocalReport(path);
+            localReport.AddDataSource("PurchaseOrderDataSet", dt);
+
+            var res = localReport.Execute(RenderType.Pdf, extension, parameters, mimeType);
+
+            // Get today's date in the format "yyyy-MM-dd"
+            string todaysDate = DateTime.Now.ToString("yyyy-MM-dd");
+
+            // Generate the file name with today's date
+            string fileName = $"StockRegisterReport({todaysDate}).pdf";
+            return File(res.MainStream, mimeType, fileName);
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         #endregion
+
+
     }
 }

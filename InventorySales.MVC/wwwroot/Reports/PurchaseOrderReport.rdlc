@@ -125,10 +125,10 @@
                   <Width>1.04514in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>1.13889in</Width>
+                  <Width>0.94846in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>1.69792in</Width>
+                  <Width>1.5625in</Width>
                 </TablixColumn>
               </TablixColumns>
               <TablixRows>
@@ -520,7 +520,7 @@
             <Top>1.5925in</Top>
             <Left>0.10292in</Left>
             <Height>0.5in</Height>
-            <Width>7.61458in</Width>
+            <Width>7.28875in</Width>
             <Style>
               <Border>
                 <Style>None</Style>
@@ -595,9 +595,9 @@
             </Paragraphs>
             <rd:DefaultName>Textbox13</rd:DefaultName>
             <Top>0.69444in</Top>
-            <Left>5.22444in</Left>
+            <Left>4.84944in</Left>
             <Height>0.25in</Height>
-            <Width>2.49306in</Width>
+            <Width>2.54223in</Width>
             <ZIndex>2</ZIndex>
             <Style>
               <Border>
@@ -718,9 +718,9 @@
             </Paragraphs>
             <rd:DefaultName>Textbox13</rd:DefaultName>
             <Top>1.19444in</Top>
-            <Left>5.22444in</Left>
+            <Left>4.84944in</Left>
             <Height>0.25in</Height>
-            <Width>2.49306in</Width>
+            <Width>2.54223in</Width>
             <ZIndex>5</ZIndex>
             <Style>
               <Border>
@@ -760,9 +760,9 @@
             </Paragraphs>
             <rd:DefaultName>Textbox13</rd:DefaultName>
             <Top>0.94444in</Top>
-            <Left>5.22444in</Left>
+            <Left>4.84944in</Left>
             <Height>0.25in</Height>
-            <Width>2.49306in</Width>
+            <Width>2.54223in</Width>
             <ZIndex>6</ZIndex>
             <Style>
               <Border>
@@ -799,7 +799,7 @@
             <Top>0.14458in</Top>
             <Left>0.10292in</Left>
             <Height>0.25in</Height>
-            <Width>7.61458in</Width>
+            <Width>7.28875in</Width>
             <ZIndex>7</ZIndex>
             <Style>
               <Border>
@@ -871,7 +871,7 @@
             </Paragraphs>
             <rd:DefaultName>Textbox34</rd:DefaultName>
             <Top>22.47759cm</Top>
-            <Left>15.83245cm</Left>
+            <Left>15.19745cm</Left>
             <Height>0.6cm</Height>
             <Width>2.5cm</Width>
             <ZIndex>9</ZIndex>
@@ -895,10 +895,10 @@
                   <Width>2.65465cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>2.89278cm</Width>
+                  <Width>2.40911cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>4.31271cm</Width>
+                  <Width>3.96876cm</Width>
                 </TablixColumn>
               </TablixColumns>
               <TablixRows>
@@ -1022,7 +1022,7 @@
             <Top>5.31495cm</Top>
             <Left>9.74231cm</Left>
             <Height>0.6cm</Height>
-            <Width>9.86014cm</Width>
+            <Width>9.03252cm</Width>
             <ZIndex>10</ZIndex>
             <Style>
               <Border>
@@ -1063,14 +1063,14 @@
             </Style>
           </Textbox>
         </ReportItems>
-        <Height>24.5328cm</Height>
+        <Height>24.00363cm</Height>
         <Style>
           <Border>
             <Style>None</Style>
           </Border>
         </Style>
       </Body>
-      <Width>20.01224cm</Width>
+      <Width>19.01296cm</Width>
       <Page>
         <PageHeader>
           <Height>2.42245cm</Height>
@@ -1101,7 +1101,7 @@
               <Top>0.14458in</Top>
               <Left>0.125in</Left>
               <Height>0.41097in</Height>
-              <Width>7.5925in</Width>
+              <Width>7.26667in</Width>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -1205,7 +1205,7 @@
               <Top>0.5in</Top>
               <Left>0.125in</Left>
               <Height>0.34722in</Height>
-              <Width>7.5925in</Width>
+              <Width>7.26667in</Width>
               <ZIndex>1</ZIndex>
               <Style>
                 <Border>
@@ -1225,7 +1225,7 @@
           </Style>
         </PageHeader>
         <PageFooter>
-          <Height>0.64382cm</Height>
+          <Height>0.67028cm</Height>
           <PrintOnFirstPage>true</PrintOnFirstPage>
           <PrintOnLastPage>true</PrintOnLastPage>
           <ReportItems>
@@ -1253,7 +1253,7 @@
               <Top>0.01389in</Top>
               <Left>0.10292in</Left>
               <Height>0.19792in</Height>
-              <Width>7.61458in</Width>
+              <Width>7.28875in</Width>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -1271,7 +1271,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value>=Globals!PageNumber</Value>
+                      <Value>="Page " &amp; Globals!PageNumber &amp; " of " &amp; Globals!TotalPages</Value>
                       <Style>
                         <FontSize>8pt</FontSize>
                       </Style>
@@ -1282,9 +1282,9 @@
               </Paragraphs>
               <rd:DefaultName>PageNumber</rd:DefaultName>
               <Top>0.07056cm</Top>
-              <Left>16.61879cm</Left>
+              <Left>16.30129cm</Left>
               <Height>0.46743cm</Height>
-              <Width>2.5cm</Width>
+              <Width>2.15604cm</Width>
               <ZIndex>1</ZIndex>
               <Style>
                 <Border>
@@ -1338,10 +1338,10 @@
         </PageFooter>
         <PageHeight>29.7cm</PageHeight>
         <PageWidth>21cm</PageWidth>
-        <LeftMargin>0.4064cm</LeftMargin>
-        <RightMargin>0.4064cm</RightMargin>
-        <TopMargin>0cm</TopMargin>
-        <BottomMargin>0cm</BottomMargin>
+        <LeftMargin>1cm</LeftMargin>
+        <RightMargin>1cm</RightMargin>
+        <TopMargin>1cm</TopMargin>
+        <BottomMargin>1cm</BottomMargin>
         <ColumnSpacing>1.27cm</ColumnSpacing>
         <Style />
       </Page>

@@ -69,6 +69,7 @@
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
     <EmbeddedResource Include="Reports\InventoryReports\PurchaseOrderReport.rdlc" />
+    <EmbeddedResource Include="Reports\InventoryReports\StockRegisterReport.rdlc" />
     <None Include="DataSet\PurchaseOrderDataSet.xsc">
       <DependentUpon>PurchaseOrderDataSet.xsd</DependentUpon>
     </None>

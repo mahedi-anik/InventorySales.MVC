@@ -6,9 +6,11 @@
   </PropertyGroup>
   <ItemGroup>
     <Content Remove="wwwroot\Reports\PurchaseOrderReport.rdlc" />
+    <Content Remove="wwwroot\Reports\StockRegisterReport.rdlc" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="wwwroot\Reports\PurchaseOrderReport.rdlc" />
+    <EmbeddedResource Include="wwwroot\Reports\StockRegisterReport.rdlc" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="AspNetCore.Reporting" Version="2.1.0" />

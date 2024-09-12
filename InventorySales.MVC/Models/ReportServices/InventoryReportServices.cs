@@ -5,12 +5,21 @@ namespace InventorySales.MVC.Models.ReportServices
 {
     public class InventoryReportServices
     {
+        #region Fields
         private readonly string _connectionString;
+
+        #endregion
+
+        #region Ctor
 
         public InventoryReportServices(IConfiguration configuration)
         {
             _connectionString = configuration.GetConnectionString("conn");
         }
+
+        #endregion
+
+        #region Methods
         public DataTable GetPurchaseOrderDetailsByChallanNo(string challanNo)
         {
             var dt = new DataTable();
@@ -31,5 +40,49 @@ namespace InventorySales.MVC.Models.ReportServices
 
             return dt;
         }
+
+        public DataTable GetStockRegister()
+        {
+            var dt = new DataTable();
+
+            using (var conn = new SqlConnection(_connectionString))
+            {
+                using (var cmd = new SqlCommand("GetStockRegister", conn))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    using (var da = new SqlDataAdapter(cmd))
+                    {
+                        da.Fill(dt);
+                    }
+                }
+            }
+            return dt;
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        #endregion
+
+
     }
 }

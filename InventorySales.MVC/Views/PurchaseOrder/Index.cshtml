@@ -8,11 +8,11 @@
     <div class="container-fluid">
         <div class="row">
             <div class="col-xs-12 col-md-12">
-                <div class="card card-primary">
+                <div class="card card-info">
                     <div class="card-header">
                         <h3 class="card-title">
                             Purchase Orders &nbsp;
-                            <a asp-action="CreateOrUpdate" class="btn btn-primary"><i class="fa fa-plus-circle" aria-hidden="true"></i></a>
+                            <a asp-action="CreateOrUpdate" class="btn btn-info"><i class="fa fa-plus-circle" aria-hidden="true"></i></a>
                         </h3>
                         @if (TempData["AlertMessage"] != null)
                         {
@@ -53,7 +53,7 @@
                                                     <i class="fas fa-pencil-alt" aria-hidden="true"></i>
                                                 </a>&nbsp;                                                
                                                 <a href="@Url.Action("PurchaseReportByChallanNo", "Report", new { challanNo = order.ChallanNo })">
-                                                    <i class="fas fa-print"></i>
+                                                    <i class="fas fa-file-pdf"></i>
                                                 </a>
                                             </td>
                                         </tr>

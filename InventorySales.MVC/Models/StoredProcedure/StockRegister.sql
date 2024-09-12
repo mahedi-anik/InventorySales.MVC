@@ -5,11 +5,11 @@ SELECT
     Q.ProductId,
     Q.SupplierName,
     Q.WarehouseName,
-    CONCAT(Q.TotalPurchased, ' ', PR.MeasurementName) AS TotalPurchased,
-    CONCAT(Q.TotalSold, ' ', PR.MeasurementName) AS TotalSold,
-    CONCAT(Q.AvailableStock, ' ', PR.MeasurementName) AS AvailableStock,
-    Q.UnitPrice,
-    SUM(Q.AvailableStock * Q.UnitPrice) AS Amount
+    CONCAT(SUM(Q.TotalPurchased), ' ', PR.MeasurementName) AS TotalPurchased,
+    CONCAT(SUM(Q.TotalSold), ' ', PR.MeasurementName) AS TotalSold,
+    CONCAT(SUM(Q.AvailableStock), ' ', PR.MeasurementName) AS AvailableStock,
+    ROUND(CAST(AVG(Q.UnitPrice) AS DECIMAL(18, 2)), 2) AS UnitPrice,
+    SUM(Q.AvailableStock * Q.UnitPrice) AS Amount 
 FROM
     (
         SELECT
@@ -74,9 +74,5 @@ GROUP BY
     Q.ProductId,
     Q.SupplierName,
     Q.WarehouseName,
-    Q.TotalPurchased,
-    PR.MeasurementName,
-    Q.TotalSold,
-    Q.AvailableStock,
-    Q.UnitPrice;
+    PR.MeasurementName;
 
