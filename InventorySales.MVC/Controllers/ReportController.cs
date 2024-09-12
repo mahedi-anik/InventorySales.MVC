@@ -1,12 +1,12 @@
 ﻿using AspNetCore.Reporting;
 using InventorySales.MVC.Models.ReportServices;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.Logging;
 using System.Data;
 
 namespace InventorySales.MVC.Controllers
 {
+    [Authorize]
     public class ReportController : Controller
     {
         #region Fields

@@ -1,10 +1,12 @@
 ﻿using InventorySales.MVC.Models.DTO;
 using InventorySales.MVC.Models.MasterData;
 using InventorySales.MVC.Repositories.IMasterDataRepository;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace InventorySales.MVC.Controllers
 {
+    [Authorize]
     public class ProductsController : Controller
     {
         #region Fields

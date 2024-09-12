@@ -2,15 +2,13 @@
 using InventorySales.MVC.Models.MasterData;
 using InventorySales.MVC.Repositories.IMasterDataRepository;
 using InventorySales.MVC.Models.DTO;
-using System.Threading.Tasks;
-using System.Collections.Generic;
-using System.Linq;
 using InventorySales.MVC.Models.Domain;
-using Microsoft.EntityFrameworkCore.Storage;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace InventorySales.MVC.Controllers
 {
+    [Authorize]
     public class PurchaseOrderController : Controller
     {
         #region Fields

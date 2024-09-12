@@ -1,9 +1,11 @@
 ﻿using InventorySales.MVC.Models.DTO;
 using InventorySales.MVC.Repositories.Abstract;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace InventorySales.MVC.Controllers
 {
+    [Authorize]
     public class StockRegisterController : Controller
     {
         private readonly IBaseRepository<StockRegisterViewModel> _stockRepository;

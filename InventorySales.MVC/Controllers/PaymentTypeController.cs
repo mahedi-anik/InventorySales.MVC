@@ -1,9 +1,11 @@
 ﻿using InventorySales.MVC.Models.MasterData;
 using InventorySales.MVC.Repositories.IMasterDataRepository;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace InventorySales.MVC.Controllers
 {
+    [Authorize]
     public class PaymentTypeController : Controller
     {
         #region Fields
