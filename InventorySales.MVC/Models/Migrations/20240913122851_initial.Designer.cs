@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace InventorySales.MVC.Migrations
 {
     [DbContext(typeof(DatabaseContext))]
-    [Migration("20240831075152_initial")]
+    [Migration("20240913122851_initial")]
     partial class initial
     {
         /// <inheritdoc />
@@ -20,7 +20,7 @@ namespace InventorySales.MVC.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "7.0.0")
+                .HasAnnotation("ProductVersion", "7.0.20")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -97,6 +97,65 @@ namespace InventorySales.MVC.Migrations
                         .HasFilter("[NormalizedUserName] IS NOT NULL");
 
                     b.ToTable("AspNetUsers", (string)null);
+                });
+
+            modelBuilder.Entity("InventorySales.MVC.Models.MasterData.BillTransaction", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("BillAmount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("BillNo")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("CustomerId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("Date")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("InvoiceNo")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("ModifiedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("ModifiedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Month")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("PaymentTypeId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Remarks")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Year")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CustomerId");
+
+                    b.HasIndex("PaymentTypeId");
+
+                    b.ToTable("BillTransactions");
                 });
 
             modelBuilder.Entity("InventorySales.MVC.Models.MasterData.Company", b =>
@@ -267,6 +326,40 @@ namespace InventorySales.MVC.Migrations
                     b.ToTable("CustomerZoneAreas");
                 });
 
+            modelBuilder.Entity("InventorySales.MVC.Models.MasterData.PaymentType", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("ModifiedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("ModifiedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Remarks")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("TypeName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("PaymentTypes");
+                });
+
             modelBuilder.Entity("InventorySales.MVC.Models.MasterData.Product", b =>
                 {
                     b.Property<int>("Id")
@@ -408,7 +501,6 @@ namespace InventorySales.MVC.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("ChallanNo")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("CreatedBy")
@@ -479,7 +571,7 @@ namespace InventorySales.MVC.Migrations
                     b.Property<int>("ProductId")
                         .HasColumnType("int");
 
-                    b.Property<int>("PurchaseOrderId")
+                    b.Property<int?>("PurchaseOrderId")
                         .HasColumnType("int");
 
                     b.Property<int>("Quantity")
@@ -565,6 +657,9 @@ namespace InventorySales.MVC.Migrations
                     b.Property<int>("ProductId")
                         .HasColumnType("int");
 
+                    b.Property<int>("ProductQualityId")
+                        .HasColumnType("int");
+
                     b.Property<int>("Quantity")
                         .HasColumnType("int");
 
@@ -581,9 +676,45 @@ namespace InventorySales.MVC.Migrations
 
                     b.HasIndex("ProductId");
 
+                    b.HasIndex("ProductQualityId");
+
                     b.HasIndex("ReturnOrderId");
 
                     b.ToTable("ReturnOrderDetails");
+                });
+
+            modelBuilder.Entity("InventorySales.MVC.Models.MasterData.ReturnProductQuality", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("ModifiedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("ModifiedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ProductQuality")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Remarks")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ReturnProductQualities");
                 });
 
             modelBuilder.Entity("InventorySales.MVC.Models.MasterData.SalesOrder", b =>
@@ -604,7 +735,6 @@ namespace InventorySales.MVC.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("InvoiceNo")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("IsActive")
@@ -619,15 +749,23 @@ namespace InventorySales.MVC.Migrations
                     b.Property<DateTime>("OrderDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<int>("PaymentTypeId")
+                        .HasColumnType("int");
+
                     b.Property<int>("SalesmanId")
                         .HasColumnType("int");
 
                     b.Property<decimal>("TotalAmount")
                         .HasColumnType("decimal(18,2)");
 
+                    b.Property<decimal>("TotalDiscount")
+                        .HasColumnType("decimal(18,2)");
+
                     b.HasKey("Id");
 
                     b.HasIndex("CustomerId");
+
+                    b.HasIndex("PaymentTypeId");
 
                     b.HasIndex("SalesmanId");
 
@@ -647,6 +785,9 @@ namespace InventorySales.MVC.Migrations
 
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime2");
+
+                    b.Property<decimal>("Discount")
+                        .HasColumnType("decimal(18,2)");
 
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
@@ -980,6 +1121,25 @@ namespace InventorySales.MVC.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("InventorySales.MVC.Models.MasterData.BillTransaction", b =>
+                {
+                    b.HasOne("InventorySales.MVC.Models.MasterData.Customer", "Customer")
+                        .WithMany()
+                        .HasForeignKey("CustomerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("InventorySales.MVC.Models.MasterData.PaymentType", "PaymentType")
+                        .WithMany()
+                        .HasForeignKey("PaymentTypeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Customer");
+
+                    b.Navigation("PaymentType");
+                });
+
             modelBuilder.Entity("InventorySales.MVC.Models.MasterData.Customer", b =>
                 {
                     b.HasOne("InventorySales.MVC.Models.MasterData.CustomerCategory", "CustomerCategory")
@@ -1045,9 +1205,7 @@ namespace InventorySales.MVC.Migrations
 
                     b.HasOne("InventorySales.MVC.Models.MasterData.PurchaseOrder", "PurchaseOrder")
                         .WithMany("PurchaseOrderDetails")
-                        .HasForeignKey("PurchaseOrderId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("PurchaseOrderId");
 
                     b.Navigation("Product");
 
@@ -1073,6 +1231,12 @@ namespace InventorySales.MVC.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("InventorySales.MVC.Models.MasterData.ReturnProductQuality", "ReturnProductQuality")
+                        .WithMany()
+                        .HasForeignKey("ProductQualityId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("InventorySales.MVC.Models.MasterData.ReturnOrder", "ReturnOrder")
                         .WithMany("ReturnOrderDetails")
                         .HasForeignKey("ReturnOrderId")
@@ -1082,6 +1246,8 @@ namespace InventorySales.MVC.Migrations
                     b.Navigation("Product");
 
                     b.Navigation("ReturnOrder");
+
+                    b.Navigation("ReturnProductQuality");
                 });
 
             modelBuilder.Entity("InventorySales.MVC.Models.MasterData.SalesOrder", b =>
@@ -1092,6 +1258,12 @@ namespace InventorySales.MVC.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("InventorySales.MVC.Models.MasterData.PaymentType", "PaymentType")
+                        .WithMany()
+                        .HasForeignKey("PaymentTypeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("InventorySales.MVC.Models.MasterData.Salesman", "Salesman")
                         .WithMany("SalesOrders")
                         .HasForeignKey("SalesmanId")
@@ -1099,6 +1271,8 @@ namespace InventorySales.MVC.Migrations
                         .IsRequired();
 
                     b.Navigation("Customer");
+
+                    b.Navigation("PaymentType");
 
                     b.Navigation("Salesman");
                 });

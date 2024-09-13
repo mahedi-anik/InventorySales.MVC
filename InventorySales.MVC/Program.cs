@@ -62,7 +62,7 @@ builder.Services.AddScoped<IDropdownRepository, DropdownRepository>();
 builder.Services.AddScoped<ISalesOrderRepository, SalesOrderRepository>();
 builder.Services.AddScoped<ISalesOrderDetailsRepository, SalesOrderDetailRepository>();
 builder.Services.AddScoped<IBaseRepository<StockRegisterViewModel>, BaseRepository<StockRegisterViewModel>>();
-
+builder.Services.AddScoped<IBillTransactionRepository, BillTransactionRepository>();
 
 
 var app = builder.Build();

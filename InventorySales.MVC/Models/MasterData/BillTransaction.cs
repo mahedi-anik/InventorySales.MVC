@@ -12,8 +12,8 @@ namespace InventorySales.MVC.Models.MasterData
         public string? InvoiceNo { get; set; }
         public decimal BillAmount { get; set; }
         public string? Remarks { get; set; }
-        public string? Month { get; }
-        public string? Year { get; }
+        public string? Month { get; set; }
+        public string? Year { get; set; }
         public DateTime? Date { get; set; }
         public int PaymentTypeId { get; set; }
         [ForeignKey(nameof(PaymentTypeId))]

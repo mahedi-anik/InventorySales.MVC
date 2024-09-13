@@ -1,4 +1,4 @@
-﻿CREATE PROCEDURE GenerateInvoiceNo
+﻿CREATE PROCEDURE [dbo].[GenerateInvoiceNo]
 AS
 BEGIN
     DECLARE @prefix NVARCHAR(10) = 'IN-';
@@ -6,7 +6,8 @@ BEGIN
     DECLARE @nextNumber NVARCHAR(5);
     DECLARE @invoiceNo NVARCHAR(20);
 
-    SELECT @nextNumber = RIGHT('00000' + CAST(ISNULL(MAX(CAST(SUBSTRING(InvoiceNo, LEN(@prefix) + 1, LEN(InvoiceNo)) AS INT)), 0) + 1 AS NVARCHAR(5)), 5)
+    -- Use TRY_CAST to safely convert and handle cases where conversion fails
+    SELECT @nextNumber = RIGHT('00000' + CAST(ISNULL(MAX(TRY_CAST(SUBSTRING(InvoiceNo, LEN(@prefix) + 1, LEN(InvoiceNo)) AS INT)), 0) + 1 AS NVARCHAR(5)), 5)
     FROM SalesOrders
     WHERE InvoiceNo LIKE @prefix + @datePart + '%';
 

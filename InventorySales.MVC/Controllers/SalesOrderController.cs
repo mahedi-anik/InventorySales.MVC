@@ -14,6 +14,7 @@ namespace InventorySales.MVC.Controllers
         #region Fields
         private readonly ISalesOrderRepository _salesOrderRepository;
         private readonly ISalesOrderDetailsRepository _salesOrderDetailsRepository;
+        private readonly IBillTransactionRepository _billTransactionRepository;
         private readonly IDropdownRepository _dropdownRepository;
         private readonly ILogger<SalesOrderController> _logger;
         private readonly DatabaseContext _context;
@@ -24,13 +25,15 @@ namespace InventorySales.MVC.Controllers
         public SalesOrderController(
             ISalesOrderRepository salesOrderRepository,
             ISalesOrderDetailsRepository salesOrderDetailsRepository,
-            IDropdownRepository dropdownRepository,
+            IBillTransactionRepository billTransactionRepository,
+        IDropdownRepository dropdownRepository,
             ILogger<SalesOrderController> logger,
             DatabaseContext context
             )
         {
             _salesOrderRepository = salesOrderRepository;
             _salesOrderDetailsRepository = salesOrderDetailsRepository;
+            _billTransactionRepository = billTransactionRepository;
             _dropdownRepository = dropdownRepository;
             _logger = logger;
             _context = context;
@@ -68,6 +71,7 @@ namespace InventorySales.MVC.Controllers
 
                 viewmodel.SalesOrder = salesOrder;
                 viewmodel.SalesOrderDetails = await _salesOrderDetailsRepository.GetAllAsync(p => p.SalesOrderId == id.Value);
+                viewmodel.BillTransaction = (await _billTransactionRepository.GetAllAsync(bt => bt.InvoiceNo == salesOrder.InvoiceNo)).FirstOrDefault();
             }
             else
             {
@@ -110,6 +114,9 @@ namespace InventorySales.MVC.Controllers
                         detail.CreatedDate = DateTime.UtcNow;
                         _context.SalesOrderDetails.Add(detail);
                     }
+                    // Handle BillTransaction creation
+                    await CreateOrUpdateBillTransaction(viewModel.BillTransaction, viewModel.SalesOrder, currentUserName);
+
                 }
                 else
                 {
@@ -158,6 +165,9 @@ namespace InventorySales.MVC.Controllers
                             }
                         }
                     }
+                    // Handle BillTransaction update
+                    await CreateOrUpdateBillTransaction(viewModel.BillTransaction, viewModel.SalesOrder, currentUserName);
+
                 }
 
                 // Save changes to the database
@@ -177,7 +187,53 @@ namespace InventorySales.MVC.Controllers
             }
         }
 
+        // Method to Create or Update BillTransaction
+        private async Task CreateOrUpdateBillTransaction(BillTransaction billTransaction, SalesOrder salesOrder, string currentUserName)
+        {
+            if (billTransaction == null) return;
 
+            // Extract month and year from the salesOrder.OrderDate
+            string month = salesOrder.OrderDate.ToString("MMMM");
+            string year = salesOrder.OrderDate.Year.ToString();
+
+            // Fetch existing BillTransactions based on InvoiceNo
+            var existingBillTransactions = await _billTransactionRepository.FindByInvoiceNoAsync(salesOrder.InvoiceNo);
+
+            if (existingBillTransactions.Count == 0)
+            {
+                // Create a new BillTransaction
+                billTransaction.BillNo = await _billTransactionRepository.GetNextBillNoAsync();
+                billTransaction.InvoiceNo = salesOrder.InvoiceNo;
+                billTransaction.CustomerId = salesOrder.CustomerId;
+                billTransaction.Date = salesOrder.OrderDate;
+                billTransaction.PaymentTypeId = salesOrder.PaymentTypeId;
+                billTransaction.Month = month;
+                billTransaction.Year = year;
+                billTransaction.BillAmount = billTransaction.BillAmount;
+                billTransaction.Remarks = "Cash Sales";
+                billTransaction.CreatedBy = currentUserName;
+                billTransaction.CreatedDate = DateTime.UtcNow;
+                _context.BillTransactions.Add(billTransaction);
+            }
+            else
+            {
+                // Update existing BillTransaction
+                var existingBillTransaction = existingBillTransactions.First(); // Assuming you want to update the first match
+                existingBillTransaction.CustomerId = salesOrder.CustomerId;
+                existingBillTransaction.Date = salesOrder.OrderDate;
+                existingBillTransaction.PaymentTypeId = salesOrder.PaymentTypeId;
+                existingBillTransaction.Month = month;
+                existingBillTransaction.Year = year;
+                existingBillTransaction.BillAmount = billTransaction.BillAmount;
+                existingBillTransaction.ModifiedBy = currentUserName;
+                existingBillTransaction.ModifiedDate = DateTime.UtcNow;
+
+                _context.Entry(existingBillTransaction).CurrentValues.SetValues(existingBillTransaction);
+            }
+
+            // Save changes to the database
+            await _context.SaveChangesAsync();
+        }
 
         private async Task PopulateDropdowns(SalesOrderViewModel viewModel)
         {
