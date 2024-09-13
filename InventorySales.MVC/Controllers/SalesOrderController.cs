@@ -260,6 +260,21 @@ namespace InventorySales.MVC.Controllers
         }
 
         [HttpGet]
+        public async Task<IActionResult> CustomerDue(int customerId)
+        {
+            try
+            {
+                var due = await _billTransactionRepository.CustomerDue(customerId);
+                return Json(new { success = true, due });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "An error occurred while fetching customer due.");
+                return StatusCode(500, "Internal server error");
+            }
+        }
+
+        [HttpGet]
         public IActionResult GetSellingPrice(int productId)
         {
             var product = _context.Products.AsNoTracking().FirstOrDefault(p => p.Id == productId);

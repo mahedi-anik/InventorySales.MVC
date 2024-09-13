@@ -1,6 +1,8 @@
 ﻿using InventorySales.MVC.Models.Domain;
 using InventorySales.MVC.Models.MasterData;
 using InventorySales.MVC.Repositories.IMasterDataRepository;
+using Microsoft.CodeAnalysis;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 
 namespace InventorySales.MVC.Repositories.MasterDataRepository
@@ -12,6 +14,25 @@ namespace InventorySales.MVC.Repositories.MasterDataRepository
             : base(ctx, logger)
         {
             _context = ctx;
+        }
+
+        public async Task<string> CustomerDue(int customerId)
+        {
+            var connection = _context.Database.GetDbConnection();
+            await using (var command = connection.CreateCommand())
+            {
+                command.CommandText = "SELECT DueAmount FROM CustomersDue WHERE Id = @Id";
+                command.Parameters.Add(new SqlParameter("@Id", customerId));
+                command.CommandType = System.Data.CommandType.Text;
+
+                if (connection.State != System.Data.ConnectionState.Open)
+                {
+                    await connection.OpenAsync();
+                }
+
+                var result = await command.ExecuteScalarAsync();
+                return result != null ? $"{result}" : "0";
+            }
         }
 
         public async Task<List<BillTransaction>> FindByInvoiceNoAsync(string invoiceNo)

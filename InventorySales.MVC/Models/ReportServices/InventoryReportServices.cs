@@ -41,6 +41,27 @@ namespace InventorySales.MVC.Models.ReportServices
             return dt;
         }
 
+        public DataTable GetSalesOrderDetailsByInvoiceNo(string invoiceNo)
+        {
+            var dt = new DataTable();
+
+            using (var conn = new SqlConnection(_connectionString))
+            {
+                using (var cmd = new SqlCommand("GetSalesOrderDetailsByInvoiceNo", conn))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@InvoiceNo", invoiceNo);
+
+                    using (var da = new SqlDataAdapter(cmd))
+                    {
+                        da.Fill(dt);
+                    }
+                }
+            }
+
+            return dt;
+        }
+
         public DataTable GetStockRegister()
         {
             var dt = new DataTable();

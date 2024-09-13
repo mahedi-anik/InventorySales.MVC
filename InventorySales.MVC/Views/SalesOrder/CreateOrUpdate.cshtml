@@ -75,7 +75,7 @@
                                                     <i class="fa fa-plus-circle" aria-hidden="true"></i> Add Item
                                                 </button>
                                                 <span id="availableStockContainer">
-                                                    <span class="available-stock-label">Available Stock: N/A</span>
+                                                    <span style="font-weight:bold" class="available-stock-label">Available Stock: N/A</span>
                                                 </span>
 
                                                 <span id="totalAmountDisplay" class="float-right font-weight-bold">
@@ -146,6 +146,13 @@
                                         <h3 class="card-title">Billing Information</h3>
                                     </div>
                                     <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-6 col-lg-3 mb-3">
+                                                <span id="previousDue">
+                                                    <span style="font-weight:bold" class="previousDue-label">Previous Due: N/A</span>
+                                                </span>
+                                            </div>
+                                        </div>
                                         <div class="row">
                                             <div class="col-md-6 col-lg-3 mb-3">
                                                 <div class="form-group">
@@ -342,6 +349,32 @@
                             $('#availableStockContainer .available-stock-label').text('Error fetching stock');
                         }
                     });
+                }
+            });
+
+            // Previous Due select based on selection
+            $(document).on('change', '[name^="SalesOrder"][name$="CustomerId"]', function () {
+                const customerId = $(this).val(); // Get selected customer ID
+                if (customerId) {
+                    // Make AJAX request to fetch previous due if a customer is selected
+                    $.ajax({
+                        url: '@Url.Action("CustomerDue")',
+                        type: 'GET',
+                        data: { customerId: customerId },
+                        success: function (response) {
+                            if (response && response.due !== undefined) {
+                                $('#previousDue .previousDue-label').text('Previous Due: ' + response.due);
+                            } else {
+                                $('#previousDue .previousDue-label').text('Previous Due: N/A');
+                            }
+                        },
+                        error: function () {
+                            $('#previousDue .previousDue-label').text('Error fetching due');
+                        }
+                    });
+                } else {
+                    // If no customer is selected, show "N/A"
+                    $('#previousDue .previousDue-label').text('Previous Due: N/A');
                 }
             });
 
