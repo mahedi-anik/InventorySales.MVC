@@ -93,6 +93,7 @@
                                                             <label asp-for="SalesOrderDetails[i].ProductId" class="control-label">Product Name</label>
                                                             <select asp-for="SalesOrderDetails[i].ProductId" asp-items="@(new SelectList(Model.Products, "Id", "ProductName"))" class="form-control select2bs4" style="width: 100%;">
                                                             </select>
+                                                            <input type="hidden" name="SalesOrderDetails.Index" value="@i" />
                                                             <span asp-validation-for="SalesOrderDetails[i].ProductId" class="text-danger"></span>
                                                         </div>
                                                     </div>
@@ -188,6 +189,28 @@
             // Initialize Select2
             $('.select2bs4').select2({
                 theme: 'bootstrap4'
+            });
+            // Fetch SellingPrice on product selection and auto-fill Unit Price
+            $(document).on('change', 'select[name$=".ProductId"]', function () {
+                var $row = $(this).closest('.row');
+                var productId = $(this).val();
+
+                if (productId) {
+                    $.ajax({
+                        url: '/SalesOrder/GetSellingPrice',
+                        type: 'GET',
+                        data: { productId: productId },
+                        success: function (data) {
+                            if (data && data.sellingPrice) {
+                                $row.find('input[name$=".UnitPrice"]').val(data.sellingPrice.toFixed(2));
+                                updateRowTotalPrice($row);
+                            }
+                        },
+                        error: function () {
+                            console.log('Error fetching SellingPrice.');
+                        }
+                    });
+                }
             });
 
             // Add new detail row

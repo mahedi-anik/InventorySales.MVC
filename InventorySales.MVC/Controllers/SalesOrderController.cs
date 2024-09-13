@@ -1,8 +1,10 @@
-﻿using InventorySales.MVC.Models.DTO;
+﻿using InventorySales.MVC.Models.Domain;
+using InventorySales.MVC.Models.DTO;
 using InventorySales.MVC.Models.MasterData;
 using InventorySales.MVC.Repositories.IMasterDataRepository;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace InventorySales.MVC.Controllers
 {
@@ -14,6 +16,7 @@ namespace InventorySales.MVC.Controllers
         private readonly ISalesOrderDetailsRepository _salesOrderDetailsRepository;
         private readonly IDropdownRepository _dropdownRepository;
         private readonly ILogger<SalesOrderController> _logger;
+        private readonly DatabaseContext _context;
 
         #endregion
 
@@ -22,13 +25,15 @@ namespace InventorySales.MVC.Controllers
             ISalesOrderRepository salesOrderRepository,
             ISalesOrderDetailsRepository salesOrderDetailsRepository,
             IDropdownRepository dropdownRepository,
-            ILogger<SalesOrderController> logger
+            ILogger<SalesOrderController> logger,
+            DatabaseContext context
             )
         {
             _salesOrderRepository = salesOrderRepository;
             _salesOrderDetailsRepository = salesOrderDetailsRepository;
             _dropdownRepository = dropdownRepository;
             _logger = logger;
+            _context = context;
         }
 
         #endregion
@@ -76,79 +81,102 @@ namespace InventorySales.MVC.Controllers
         // POST: /SalesOrder/CreateOrUpdate
         [HttpPost]
         [ValidateAntiForgeryToken]
-        //public async Task<IActionResult> CreateOrUpdate(SalesOrderViewModel viewModel)
-        //{
-        //    if (!ModelState.IsValid)
-        //    {
-        //        await PopulateDropdowns(viewModel);
-        //        return View(viewModel);
-        //    }
-
-        //    var currentUserName = User.Identity.Name;
-        //    try
-        //    {
-        //        if (viewModel.SalesOrder.Id == 0)
-        //        {
-        //            // Creating a new SalesOrder
-        //            viewModel.SalesOrder.InvoiceNo = await _salesOrderRepository.GetNextInvoiceNoAsync(transaction.GetDbTransaction());
-        //            viewModel.SalesOrder.CreatedBy = currentUserName;
-        //            viewModel.SalesOrder.CreatedDate = DateTime.UtcNow;
-        //            _salesOrderRepository.Create(viewModel.SalesOrder);
-        //        }
-        //        else
-        //        {
-        //            // Updating an existing SalesOrder
-        //            var existingOrder = await _salesOrderRepository.FindByIdAsync(viewModel.SalesOrder.Id);
-        //            if (existingOrder == null)
-        //            {
-        //                return NotFound();
-        //            }
-
-        //            viewModel.SalesOrder.ModifiedBy = currentUserName;
-        //            viewModel.SalesOrder.ModifiedDate = DateTime.UtcNow;
-        //            _salesOrderRepository.Update(viewModel.SalesOrder);
-
-        //            // Delete existing SalesOrderDetails
-        //            await DeleteExistingSalesOrderDetails(viewModel.SalesOrder.Id);
-        //        }
-
-        //        // Save new SalesOrderDetails
-        //        foreach (var detail in viewModel.SalesOrderDetails)
-        //        {
-        //            detail.SalesOrderId = viewModel.SalesOrder.Id;
-        //            detail.CreatedBy = currentUserName;
-        //            detail.CreatedDate = DateTime.UtcNow;
-        //            _salesOrderDetailsRepository.Create(detail);
-        //        }
-
-        //        return RedirectToAction(nameof(Index));
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        _logger.LogError(ex, "Error occurred while creating or updating SalesOrder. SalesOrder ID: {Id}", viewModel.SalesOrder.Id);
-        //        ModelState.AddModelError(string.Empty, "An error occurred while saving changes.");
-        //    }
-
-        //    await PopulateDropdowns(viewModel);
-        //    return View(viewModel);
-        //}
-
-        private async Task DeleteExistingSalesOrderDetails(int salesOrderId)
+        public async Task<IActionResult> CreateOrUpdate(SalesOrderViewModel viewModel)
         {
-            var existingDetails = await _salesOrderDetailsRepository.GetAllAsync(p => p.SalesOrderId == salesOrderId);
-            if (existingDetails.Any())
+            if (!ModelState.IsValid)
             {
-                try
+                await PopulateDropdowns(viewModel);
+                return View(viewModel);
+            }
+            var currentUserName = User.Identity.Name;
+            try
+            {
+                if (viewModel.SalesOrder.Id == 0)
                 {
-                    _salesOrderDetailsRepository.DeleteRange(existingDetails);
+                    // Creating a new Sales Order
+                    viewModel.SalesOrder.InvoiceNo = await _salesOrderRepository.GetNextInvoiceNoAsync();
+                    viewModel.SalesOrder.CreatedBy = currentUserName;
+                    viewModel.SalesOrder.CreatedDate = DateTime.UtcNow;
+                    _context.SalesOrders.Add(viewModel.SalesOrder);
+
+                    // Save changes to get the newly generated Id
+                    await _context.SaveChangesAsync();
+
+                    // Set the SalesOrderDetails SalesOrderId to the newly created SalesOrder Id
+                    foreach (var detail in viewModel.SalesOrderDetails)
+                    {
+                        detail.SalesOrderId = viewModel.SalesOrder.Id;
+                        detail.CreatedBy = currentUserName;
+                        detail.CreatedDate = DateTime.UtcNow;
+                        _context.SalesOrderDetails.Add(detail);
+                    }
                 }
-                catch (Exception ex)
+                else
                 {
-                    _logger.LogError(ex, "Error occurred while deleting SalesOrderDetails. SalesOrderId ID: {Id}", salesOrderId);
-                    throw; // Optionally rethrow or handle as needed
+                    // Updating an existing Sales Order
+                    var existingOrder = await _context.SalesOrders.Include(p => p.SalesOrderDetails)
+                        .FirstOrDefaultAsync(p => p.Id == viewModel.SalesOrder.Id);
+
+                    if (existingOrder == null)
+                    {
+                        return NotFound();
+                    }
+
+                    // Update the SalesOrder properties
+                    existingOrder.ModifiedBy = currentUserName;
+                    existingOrder.ModifiedDate = DateTime.UtcNow;
+                    _context.Entry(existingOrder).CurrentValues.SetValues(viewModel.SalesOrder);
+
+                    // Remove existing details that are not in the updated list
+                    var existingDetailsIds = existingOrder.SalesOrderDetails.Select(d => d.Id).ToHashSet();
+                    var updatedDetailsIds = viewModel.SalesOrderDetails.Select(d => d.Id).ToHashSet();
+
+                    // Remove details that are no longer in the updated list
+                    foreach (var detail in existingOrder.SalesOrderDetails.Where(d => !updatedDetailsIds.Contains(d.Id)).ToList())
+                    {
+                        _context.SalesOrderDetails.Remove(detail);
+                    }
+
+                    // Update existing details and add new ones
+                    foreach (var detail in viewModel.SalesOrderDetails)
+                    {
+                        if (detail.Id == 0)
+                        {
+                            // New detail
+                            detail.SalesOrderId = existingOrder.Id;
+                            detail.ModifiedBy = currentUserName;
+                            detail.ModifiedDate = DateTime.UtcNow;
+                            _context.SalesOrderDetails.Add(detail);
+                        }
+                        else
+                        {
+                            // Update existing detail
+                            var existingDetail = existingOrder.SalesOrderDetails.FirstOrDefault(d => d.Id == detail.Id);
+                            if (existingDetail != null)
+                            {
+                                _context.Entry(existingDetail).CurrentValues.SetValues(detail);
+                            }
+                        }
+                    }
                 }
+
+                // Save changes to the database
+                await _context.SaveChangesAsync();
+
+                // Redirect to the index page or other appropriate page
+                return RedirectToAction(nameof(Index));
+            }
+            catch (Exception ex)
+            {
+                // Log the error
+                _logger.LogError(ex, "An error occurred while creating or updating the sales order.");
+                // Return view with error
+                await PopulateDropdowns(viewModel);
+                ModelState.AddModelError("", "An error occurred while processing your request.");
+                return View(viewModel);
             }
         }
+
 
 
         private async Task PopulateDropdowns(SalesOrderViewModel viewModel)
@@ -175,7 +203,17 @@ namespace InventorySales.MVC.Controllers
             }
         }
 
+        [HttpGet]
+        public IActionResult GetSellingPrice(int productId)
+        {
+            var product = _context.Products.AsNoTracking().FirstOrDefault(p => p.Id == productId);
+            if (product != null)
+            {
+                return Json(new { sellingPrice = product.SellingPrice });
+            }
 
+            return Json(new { sellingPrice = 0 });
+        }
 
 
         #endregion

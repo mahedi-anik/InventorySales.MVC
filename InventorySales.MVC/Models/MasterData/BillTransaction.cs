@@ -6,6 +6,10 @@ namespace InventorySales.MVC.Models.MasterData
     public class BillTransaction : AuditTrailBase
     {
         public string? BillNo { get; set; }
+        public int CustomerId { get; set; }
+        [ForeignKey(nameof(CustomerId))]
+        public virtual Customer? Customer { get; set; }
+        public string? InvoiceNo { get; set; }
         public decimal BillAmount { get; set; }
         public string? Remarks { get; set; }
         public string? Month { get; }

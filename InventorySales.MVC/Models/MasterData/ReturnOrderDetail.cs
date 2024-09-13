@@ -10,7 +10,10 @@ namespace InventorySales.MVC.Models.MasterData
         public virtual ReturnOrder ReturnOrder { get; set; }
         public int ProductId { get; set; }
         [ForeignKey(nameof(ProductId))]
-        public virtual Product Product { get; set; }
+        public virtual Product? Product { get; set; }
+        public int ProductQualityId { get; set; }
+        [ForeignKey(nameof(ProductQualityId))]
+        public virtual ReturnProductQuality? ReturnProductQuality { get; set; }
         public int Quantity { get; set; }
         public decimal UnitPrice { get; set; }
         public decimal TotalPrice { get; set; }
