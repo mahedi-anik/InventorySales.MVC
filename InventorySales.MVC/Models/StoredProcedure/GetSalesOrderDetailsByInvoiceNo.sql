@@ -5,7 +5,7 @@ BEGIN
     SELECT 
         c.CustomerName,
         c.Mobile,
-        c.CustomerAddress,
+        c.Address AS CustomerAddress,
         s.SalesmanName,
         p.ProductName,
         sod.Quantity,

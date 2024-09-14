@@ -163,13 +163,13 @@
                                             <div class="col-md-6 col-lg-3 mb-3">
                                                 <div class="form-group">
                                                     <label class="control-label">Discount</label>
-                                                    <input asp-for="SalesOrder.TotalDiscount" type="number" class="form-control" id="receiveAmount" value="0" />
+                                                    <input asp-for="SalesOrder.TotalDiscount" type="number" class="form-control" id="receiveAmount"  />
                                                 </div>
                                             </div>
                                             <div class="col-md-6 col-lg-3 mb-3">
                                                 <div class="form-group">
                                                     <label class="control-label">Receive Amount</label>
-                                                    <input asp-for="BillTransaction.BillAmount" type="number" class="form-control" id="receiveAmount" />
+                                                    <input asp-for="BillTransaction.BillAmount" type="number" class="form-control" id="receiveAmount"  />
                                                 </div>
                                             </div>                                     
                                             <div class="col-md-6 col-lg-3 mb-3">
@@ -316,19 +316,27 @@
 
             // Billing calculation
             $(document).on('input', '#receiveAmount', function () {
+                // Parse the total amount, total discount, and receive amount values as floats
                 var totalAmount = parseFloat($('input[name="SalesOrder.TotalAmount"]').val()) || 0;
+                var totalDiscount = parseFloat($('input[name="SalesOrder.TotalDiscount"]').val()) || 0;
                 var receiveAmount = parseFloat($(this).val()) || 0;
 
-                // Calculate due or return amount
-                var dueAmount = totalAmount - receiveAmount;
+                // Calculate the net amount after discount
+                var netAmount = totalAmount - totalDiscount;
+
+                // Calculate due amount based on net amount and received amount
+                var dueAmount = netAmount - receiveAmount;
+
+                // Update the due or return amount fields
                 if (dueAmount >= 0) {
-                    $('#dueAmount').val(dueAmount.toFixed(2));
-                    $('#returnAmount').val(0);
+                    $('#dueAmount').val(dueAmount.toFixed(2));  
+                    $('#returnAmount').val(0);                  
                 } else {
-                    $('#dueAmount').val(0);
-                    $('#returnAmount').val(Math.abs(dueAmount).toFixed(2));
+                    $('#dueAmount').val(0);                     
+                    $('#returnAmount').val(Math.abs(dueAmount).toFixed(2));  
                 }
             });
+
 
             // Update product select based on selection
             $(document).on('change', '[name^="SalesOrderDetails"][name$="ProductId"]', function () {

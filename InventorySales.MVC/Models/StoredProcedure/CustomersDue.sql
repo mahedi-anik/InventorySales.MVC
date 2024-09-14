@@ -2,12 +2,17 @@
 SELECT 
     c.Id,
     c.CustomerName,  
-    ISNULL(SUM(so.TotalAmount), 0) - ISNULL(SUM(bt.BillAmount), 0) AS DueAmount
+    ISNULL(totalSales.TotalAmount, 0) - ISNULL(totalBills.BillAmount, 0) AS DueAmount
 FROM 
     Customers c
 LEFT JOIN 
-    SalesOrders so ON c.Id = so.CustomerId
+    (SELECT CustomerId, SUM(TotalAmount) AS TotalAmount
+     FROM SalesOrders
+     GROUP BY CustomerId) AS totalSales
+    ON c.Id = totalSales.CustomerId
 LEFT JOIN 
-    BillTransactions bt ON c.Id = bt.CustomerId
-GROUP BY 
-    c.Id, c.CustomerName
+    (SELECT CustomerId, SUM(BillAmount) AS BillAmount
+     FROM BillTransactions
+     GROUP BY CustomerId) AS totalBills
+    ON c.Id = totalBills.CustomerId
+

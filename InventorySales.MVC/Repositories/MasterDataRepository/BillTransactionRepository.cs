@@ -47,10 +47,11 @@ namespace InventorySales.MVC.Repositories.MasterDataRepository
             return await _context.BillTransactions
                 .Include(p => p.Customer)
                 .Include(p => p.PaymentType)
-                .Where(p => p.IsActive)
+                .Where(p => p.IsActive && p.Remarks != "Cash Sales")
                 .OrderByDescending(p => p.Id)
                 .ToListAsync();
         }
+
 
         public async Task<string> GetNextBillNoAsync()
         {
