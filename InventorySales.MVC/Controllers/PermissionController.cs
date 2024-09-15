@@ -73,7 +73,7 @@ namespace InventorySales.MVC.Controllers
             var claimsToRemove = currentClaims.ToList();
             var selectedClaims = model.RoleClaims
                 .Where(a => a.Selected)
-                .Select(a => new Claim("permission", a.Value))
+                .Select(a => new Claim("Permission", a.Value))
                 .ToList();
 
             foreach (var claim in claimsToRemove)

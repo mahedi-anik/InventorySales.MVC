@@ -1,42 +1,84 @@
 ﻿using InventorySales.MVC.Models;
 
-namespace InventorySales.MVC.Constants
+public static class Permissions
 {
-    public static class Permissions
+    public static List<string> GeneratePermissionsForModule(string module)
     {
-        public static IEnumerable<string> GeneratePermissionsForModule(string module)
+        return new List<string>
         {
-            var permissions = new[] { "Create", "View", "Edit", "Delete" };
-            return permissions.Select(permission => $"Permissions.{module}.{permission}");
-        }
+            $"Permissions.{module}.Create",
+            $"Permissions.{module}.View",
+            $"Permissions.{module}.Edit",
+            $"Permissions.{module}.Delete"
+        };
+    }
 
-        private static readonly Dictionary<string, string[]> _modulesPermissions = new()
+    public static class Modules
+    {
+        public const string Companies = "Permissions.Companies";
+        public const string Customers = "Permissions.Customers";
+        public const string CustomerCategories = "Permissions.CustomerCategories";
+        public const string CustomerZoneArea = "Permissions.CustomerZoneArea";
+        public const string Products = "Permissions.Products";
+        public const string ProductBrands = "Permissions.ProductBrands";
+        public const string ProductCategories = "Permissions.ProductCategories";
+        public const string UnitOfMeasurements = "Permissions.UnitOfMeasurements";
+        public const string Salesmen = "Permissions.Salesmen";
+        public const string Suppliers = "Permissions.Suppliers";
+        public const string Warehouses = "Permissions.Warehouses";
+        public const string PaymentTypes = "Permissions.PaymentTypes";
+        public const string PurchaseOrders = "Permissions.PurchaseOrders";
+        public const string PurchaseOrderDetails = "Permissions.PurchaseOrderDetails";
+        public const string SalesOrders = "Permissions.SalesOrders";
+        public const string SalesOrderDetails = "Permissions.SalesOrderDetails";
+        public const string ReturnOrders = "Permissions.ReturnOrders";
+        public const string ReturnOrderDetails = "Permissions.ReturnOrderDetails";
+        public const string ReturnProductQualities = "Permissions.ReturnProductQualities";
+        public const string BillTransactions = "Permissions.BillTransactions";
+    }
+
+    public static List<RoleClaimsViewModel> GetAllPermissions()
+    {
+        var modules = new[]
         {
-            { "CompanyInfo", new[] { "View", "Create", "Edit", "Delete" } },
-            { "Customer", new[] { "View", "Create", "Edit", "Delete" } },
-            { "CustomerCategory", new[] { "View", "Create", "Edit", "Delete" } },
-            { "CustomerZoneArea", new[] { "View", "Create", "Edit", "Delete" } },
-            { "Product", new[] { "View", "Create", "Edit", "Delete" } },
-            { "ProductBrand", new[] { "View", "Create", "Edit", "Delete" } },
-            { "ProductCategory", new[] { "View", "Create", "Edit", "Delete" } },
-            { "PurchaseOrder", new[] { "View", "Create", "Edit", "Delete" } },
-            { "PurchaseOrderDetail", new[] { "View", "Create", "Edit", "Delete" } },
-            { "ReturnOrder", new[] { "View", "Create", "Edit", "Delete" } },
-            { "ReturnOrderDetail", new[] { "View", "Create", "Edit", "Delete" } },
-            { "Salesman", new[] { "View", "Create", "Edit", "Delete" } },
-            { "SalesOrder", new[] { "View", "Create", "Edit", "Delete" } },
-            { "SalesOrderDetail", new[] { "View", "Create", "Edit", "Delete" } },
-            { "Stock", new[] { "View", "Create", "Edit", "Delete" } },
-            { "Supplier", new[] { "View", "Create", "Edit", "Delete" } },
-            { "UnitOfMeasurement", new[] { "View", "Create", "Edit", "Delete" } },
-            { "Warehouse", new[] { "View", "Create", "Edit", "Delete" } },
+            Modules.Companies,
+            Modules.Customers,
+            Modules.CustomerCategories,
+            Modules.CustomerZoneArea,
+            Modules.Products,
+            Modules.ProductBrands,
+            Modules.ProductCategories,
+            Modules.UnitOfMeasurements,
+            Modules.Salesmen,
+            Modules.Suppliers,
+            Modules.Warehouses,
+            Modules.PaymentTypes,
+            Modules.PurchaseOrders,
+            Modules.PurchaseOrderDetails,
+            Modules.SalesOrders,
+            Modules.SalesOrderDetails,
+            Modules.ReturnOrders,
+            Modules.ReturnOrderDetails,
+            Modules.ReturnProductQualities,
+            Modules.BillTransactions
         };
 
-        public static List<RoleClaimsViewModel> GetAllPermissions()
+        var permissions = new List<RoleClaimsViewModel>();
+
+        foreach (var module in modules)
         {
-            return _modulesPermissions.SelectMany(module => GeneratePermissionsForModule(module.Key)
-                                             .Select(permission => new RoleClaimsViewModel { Value = permission }))
-                                      .ToList();
+            var modulePermissions = GeneratePermissionsForModule(module);
+            foreach (var permission in modulePermissions)
+            {
+                permissions.Add(new RoleClaimsViewModel
+                {
+                    Type = module,
+                    Value = permission,
+                    Selected = false 
+                });
+            }
         }
+
+        return permissions;
     }
 }
