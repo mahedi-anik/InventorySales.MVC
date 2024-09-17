@@ -68,6 +68,7 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="Reports\InventoryReports\BillReceiveReport.rdlc" />
     <EmbeddedResource Include="Reports\InventoryReports\PurchaseOrderReport.rdlc" />
     <EmbeddedResource Include="Reports\InventoryReports\SalesOrderReport.rdlc" />
     <EmbeddedResource Include="Reports\InventoryReports\StockRegisterReport.rdlc" />

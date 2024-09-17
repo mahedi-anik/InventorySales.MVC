@@ -80,7 +80,26 @@ namespace InventorySales.MVC.Models.ReportServices
             return dt;
         }
 
+        public DataTable GetBillReceiveByBillNo(string billNo)
+        {
+            var dt = new DataTable();
 
+            using (var conn = new SqlConnection(_connectionString))
+            {
+                using (var cmd = new SqlCommand("GetBillReceiveByBillNo", conn))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@BillNo", billNo);
+
+                    using (var da = new SqlDataAdapter(cmd))
+                    {
+                        da.Fill(dt);
+                    }
+                }
+            }
+
+            return dt;
+        }
 
 
 

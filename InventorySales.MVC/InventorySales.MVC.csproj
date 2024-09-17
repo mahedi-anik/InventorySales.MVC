@@ -5,11 +5,13 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
+    <Content Remove="wwwroot\Reports\BillReceiveReport.rdlc" />
     <Content Remove="wwwroot\Reports\PurchaseOrderReport.rdlc" />
     <Content Remove="wwwroot\Reports\SalesOrderReport.rdlc" />
     <Content Remove="wwwroot\Reports\StockRegisterReport.rdlc" />
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="wwwroot\Reports\BillReceiveReport.rdlc" />
     <EmbeddedResource Include="wwwroot\Reports\PurchaseOrderReport.rdlc" />
     <EmbeddedResource Include="wwwroot\Reports\SalesOrderReport.rdlc" />
     <EmbeddedResource Include="wwwroot\Reports\StockRegisterReport.rdlc" />

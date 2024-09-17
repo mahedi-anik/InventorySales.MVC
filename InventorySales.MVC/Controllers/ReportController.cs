@@ -102,7 +102,28 @@ namespace InventorySales.MVC.Controllers
         }
 
 
+        public IActionResult BillReceiveReportByBillNo(string billNo)
+        {
+            var dt = new DataTable();
+            dt = _inventoryReportServices.GetBillReceiveByBillNo(billNo);
 
+            string mimeType = "application/pdf"; // Specify the MIME type for PDF
+            int extension = 1; // File extension type for the report
+            var path = $"{_webHostEnvironment.WebRootPath}\\Reports\\BillReceiveReport.rdlc";
+
+            Dictionary<string, string> parameters = new Dictionary<string, string>
+            {
+                { "prm1", "Money Receipt" }
+            };
+
+            LocalReport localReport = new LocalReport(path);
+            localReport.AddDataSource("PurchaseOrderDataSet", dt);
+
+            var res = localReport.Execute(RenderType.Pdf, extension, parameters, mimeType);
+
+            string fileName = $"{challanNo}_PurchaseOrderReport.pdf";
+            return File(res.MainStream, mimeType, fileName);
+        }
 
 
 
