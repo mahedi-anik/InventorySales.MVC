@@ -46,13 +46,16 @@
                                             <td>@item.BillNo</td>
                                             <td>@item.Customer?.CustomerName</td>
                                             <td>@item.PaymentType?.TypeName</td>
-                                            <td>@item.Date</td>
+                                            <td>@item.Date?.ToShortDateString()</td>
                                             <td>@item.Month</td>
                                             <td>@item.Year</td>
                                             <td>@item.BillAmount</td>
                                             <td>
                                                 <a href="@Url.Action("CreateOrUpdate", new { id = item.Id })">
-                                                    <i class="fas fa-pencil-alt" aria-hidden="true"></i>
+                                                    <i class="fas fa-edit" aria-hidden="true"></i>
+                                                </a> &nbsp;
+                                                <a href="@Url.Action("BillReceiveReportByBillNo", "Report", new { billNo = item.BillNo })">
+                                                    <i class="fas fa-file-pdf"></i>
                                                 </a>
                                             </td>
                                         </tr>

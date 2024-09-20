@@ -9,7 +9,7 @@ BEGIN
         c.CustomerName,
         c.Mobile,
         c.Address AS CustomerAddress,
-        CONVERT(VARCHAR(10), b.Date, 103) AS Date,  -- Format Date as dd-mm-yyyy
+        CONVERT(VARCHAR(10), b.Date, 103) AS Date, 
         b.BillAmount,
         dbo.InWords(b.BillAmount) AS InWords,
         b.Remarks,

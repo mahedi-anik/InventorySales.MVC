@@ -50,7 +50,7 @@
                                             <td>@order.TotalAmount</td>
                                             <td>
                                                 <a asp-action="CreateOrUpdate" asp-route-id="@order.Id">
-                                                    <i class="fas fa-pencil-alt" aria-hidden="true"></i>
+                                                    <i class="fas fa-edit" aria-hidden="true"></i>
                                                 </a>&nbsp;
                                                 <a href="@Url.Action("SalesReportByInvoiceNo", "Report", new { invoiceNo = order.InvoiceNo })">
                                                     <i class="fas fa-file-pdf"></i>

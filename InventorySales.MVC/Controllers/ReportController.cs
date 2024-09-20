@@ -105,7 +105,7 @@ namespace InventorySales.MVC.Controllers
         public IActionResult BillReceiveReportByBillNo(string billNo)
         {
             var dt = new DataTable();
-            dt = _inventoryReportServices.GetBillReceiveByBillNo(billNo);
+            dt = _inventoryReportServices.GetBillDetailsByBillNo(billNo);
 
             string mimeType = "application/pdf"; // Specify the MIME type for PDF
             int extension = 1; // File extension type for the report
@@ -121,7 +121,7 @@ namespace InventorySales.MVC.Controllers
 
             var res = localReport.Execute(RenderType.Pdf, extension, parameters, mimeType);
 
-            string fileName = $"{challanNo}_PurchaseOrderReport.pdf";
+            string fileName = $"{billNo}_BillReceiveReport.pdf";
             return File(res.MainStream, mimeType, fileName);
         }
 

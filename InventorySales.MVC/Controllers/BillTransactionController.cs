@@ -79,49 +79,58 @@ namespace InventorySales.MVC.Controllers
                 await PopulateDropdowns(viewModel);
                 return View(viewModel);
             }
+
             var currentUserName = User.Identity.Name;
-            try
-            {
-                if (viewModel.BillTransaction.Id == 0)
-                {
-                    // Creating a new Sales Order
-                    viewModel.BillTransaction.BillNo = await _billTransactionRepository.GetNextBillNoAsync();
-                    viewModel.BillTransaction.CreatedBy = currentUserName;
-                    viewModel.BillTransaction.CreatedDate = DateTime.UtcNow;
-                    _context.BillTransactions.Add(viewModel.BillTransaction);
 
-                    // Save changes to get the newly generated Id
+            // Check if Date has a value
+            if (viewModel.BillTransaction.Date.HasValue)
+            {
+                string month = viewModel.BillTransaction.Date.Value.ToString("MMMM");
+                string year = viewModel.BillTransaction.Date.Value.Year.ToString();
+
+                try
+                {
+                    if (viewModel.BillTransaction.Id == 0)
+                    {
+                        viewModel.BillTransaction.BillNo = await _billTransactionRepository.GetNextBillNoAsync();
+                        viewModel.BillTransaction.Month = month;
+                        viewModel.BillTransaction.Year = year;
+                        viewModel.BillTransaction.CreatedBy = currentUserName;
+                        viewModel.BillTransaction.CreatedDate = DateTime.UtcNow;
+                        _context.BillTransactions.Add(viewModel.BillTransaction);
+
+                        await _context.SaveChangesAsync();
+                        TempData["AlertMessage"] = "Bill Transaction created successfully";
+                        _logger.LogInformation("Bill Transaction created successfully by {CreatedBy}", currentUserName);
+                    }
+                    else
+                    {
+                        viewModel.BillTransaction.Month = month;
+                        viewModel.BillTransaction.Year = year;
+                        viewModel.BillTransaction.ModifiedBy = currentUserName;
+                        viewModel.BillTransaction.ModifiedDate = DateTime.UtcNow;
+                        _billTransactionRepository.Update(viewModel.BillTransaction);
+                        TempData["AlertMessage"] = "Bill Transaction updated successfully";
+                        _logger.LogInformation("Bill Transaction {Name} updated successfully by {ModifiedBy}", viewModel.BillTransaction.BillNo, currentUserName);
+                    }
                     await _context.SaveChangesAsync();
-                    TempData["AlertMessage"] = "Bill Transaction created successfully";
-                    _logger.LogInformation("Bill Transaction successfully by {CreatedBy}", viewModel.BillTransaction.BillNo, currentUserName);
-
+                    return RedirectToAction(nameof(Index));
                 }
-                else
+                catch (Exception ex)
                 {
-                    viewModel.BillTransaction.ModifiedBy = currentUserName;
-                    viewModel.BillTransaction.ModifiedDate = DateTime.UtcNow;
-                    _billTransactionRepository.Update(viewModel.BillTransaction);
-                    TempData["AlertMessage"] = "Bill Transaction updated successfully";
-                    _logger.LogInformation("Bill Transaction {Name} updated successfully by {ModifiedBy}", viewModel.BillTransaction.BillNo, currentUserName);
-
-
+                    _logger.LogError(ex, "An error occurred while creating or updating the bill transaction.");
+                    await PopulateDropdowns(viewModel);
+                    ModelState.AddModelError("", "An error occurred while processing your request.");
+                    return View(viewModel);
                 }
-                // Save changes to the database
-                await _context.SaveChangesAsync();
-
-                // Redirect to the index page or other appropriate page
-                return RedirectToAction(nameof(Index));
             }
-            catch (Exception ex)
+            else
             {
-                // Log the error
-                _logger.LogError(ex, "An error occurred while creating or updating the sales order.");
-                // Return view with error
                 await PopulateDropdowns(viewModel);
-                ModelState.AddModelError("", "An error occurred while processing your request.");
                 return View(viewModel);
             }
         }
+
 
         private async Task PopulateDropdowns(BillTransactionViewModel viewModel)
         {

@@ -44,7 +44,7 @@
                                             <td>@(category.IsActive ? "Active" : "Inactive")</td>
                                             <td>
                                                 <a href="@Url.Action("CreateOrUpdate", new { id = category.Id })">
-                                                    <i class="fas fa-pencil-alt" aria-hidden="true"></i>
+                                                    <i class="fas fa-edit" aria-hidden="true"></i>
                                                 </a> @*|
                                                 <form asp-action="Delete" asp-route-id="@category.Id" method="post" style="display:inline;">
                                                     <button type="submit" class="btn btn-danger btn-sm">

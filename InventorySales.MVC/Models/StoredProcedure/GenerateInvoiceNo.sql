@@ -2,7 +2,7 @@
 AS
 BEGIN
     DECLARE @prefix NVARCHAR(10) = 'CN-';
-    DECLARE @datePart NVARCHAR(8) = FORMAT(GETDATE(), 'yyyyMMdd');
+    DECLARE @datePart NVARCHAR(6) = FORMAT(GETDATE(), 'yyyyMM');
     DECLARE @nextNumber NVARCHAR(5);
     DECLARE @invoiceNo NVARCHAR(20);
 
