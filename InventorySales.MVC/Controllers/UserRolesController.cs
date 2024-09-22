@@ -43,6 +43,7 @@ namespace InventorySales.MVC.Controllers
             var model = new ManageUserRolesViewModel()
             {
                 UserId = userId,
+                UserName = user.UserName,
                 UserRoles = viewModel
             };
 
@@ -58,7 +59,8 @@ namespace InventorySales.MVC.Controllers
             var currentUser = await _userManager.GetUserAsync(User);
             await _signInManager.RefreshSignInAsync(currentUser);
             await Seeds.DefaultUsers.SeedSuperAdminAsync(_userManager, _roleManager);
-            return RedirectToAction("Index", new { userId = id });
+            //return RedirectToAction("Index", new { userId = id });
+            return RedirectToAction("Index", "Users");
         }
     }
 }

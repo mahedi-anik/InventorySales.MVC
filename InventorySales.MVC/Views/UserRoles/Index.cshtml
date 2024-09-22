@@ -1,47 +1,62 @@
 ﻿@model InventorySales.MVC.Models.ManageUserRolesViewModel
-<h3>Manage Roles for @Model.UserId</h3>
-<br />
-<div class="card">
 
-    <div id="viewAll" class="card-body table-responsive">
-        <form asp-controller="userroles" method="post" asp-action="update" asp-route-id="@Model.UserId" class="d-inline">
-            <input asp-for="@Model.UserId" type="hidden" />
-            <table class="table table-striped" id="userRolesTable">
-                <thead>
-                    <tr>
-                        <th>
-                            Role
-                        </th>
-                        <th>
-                            Status
-                        </th>
-                    </tr>
-                </thead>
-                <tbody>
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-xs-12 col-md-12">
+                <div class="card card-info">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            Manage Roles for @Model.UserName
+                        </h3>
+                    </div>
+                    <form asp-controller="userroles" method="post" asp-action="update" asp-route-id="@Model.UserId" class="d-inline">
+                        <div id="viewAll" class="card-body">
+                            <input asp-for="@Model.UserId" type="hidden" />
+                            <table class="table table-bordered table-striped" id="userRolesTable">
+                                <thead>
+                                    <tr>
+                                        <th>
+                                            Role
+                                        </th>
+                                        <th>
+                                            Status
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
 
-                    @for (int i = 0; i < Model.UserRoles.Count(); i++)
-                    {
-                        <tr>
-                            <td>
-                                <input asp-for="@Model.UserRoles[i].RoleName" type="hidden" />
-                                @Model.UserRoles[i].RoleName
-                            </td>
-                            <td>
-                                <div class="form-check m-1">
-                                    <input asp-for="@Model.UserRoles[i].Selected" class="form-check-input" />
-                                </div>
-                            </td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
+                                    @for (int i = 0; i < Model.UserRoles.Count(); i++)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <input asp-for="@Model.UserRoles[i].RoleName" type="hidden" />
+                                                @Model.UserRoles[i].RoleName
+                                            </td>
+                                            <td>
+                                                <div class="form-check m-1">
+                                                    <input asp-for="@Model.UserRoles[i].Selected" class="form-check-input" />
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
 
-            <div class="col-sm-12" style=" padding: 20px 20px 0px 0px">
-                <button type="submit" id="save" class="btn btn-success">
-                    <i class="fa fa-check"></i>
-                    Save
-                </button>
+                            <div class="col-sm-12" style=" padding: 20px 20px 0px 0px">
+                                <button type="submit" id="save" class="btn btn-success">
+                                    <i class="fa fa-check"></i>
+                                    Save
+                                </button>
+                                <a href="@Url.Action("Index", "Users")" class="btn btn-secondary ms-2">
+                                    <i class="fa fa-times"></i> Cancel
+                                </a>
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
             </div>
-        </form>
+        </div>
     </div>
-</div>
+</section>

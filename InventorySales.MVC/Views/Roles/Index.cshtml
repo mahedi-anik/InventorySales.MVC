@@ -1,55 +1,72 @@
 ﻿@using Microsoft.AspNetCore.Identity
 @model IEnumerable<IdentityRole>
 
-<h1>Roles</h1>
-<br />
-<form method="post" asp-action="AddRole" asp-controller="Roles">
-    <div class="input-group">
-        <input name="roleName" class="form-control w-25" />
-        <span class="input-group-btn">
-            <button class="btn btn-info">Add New Role</button>
-        </span>
-    </div>
-</form>
-<table class="table table-striped" id="roleTable">
-    <thead>
-        <tr>
-            <th>Role</th>
-            <th>Id</th>
-            <th style="width:10%">Actions</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var role in Model)
-        {
-            <tr>
-                <td>@role.Name</td>
-                <td>@role.Id</td>
-                <td class="text-right">
-                    <div class="btn-group">
-                        <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            Action
-                        </button>
-                        <div class="dropdown-menu shadow animated--grow-in">
-                            <a class="dropdown-item">
-                                <i class="fas fa-pencil-alt"></i> Edit
-                            </a>
-                            <form class="d-inline" method="post" asp-action="DeleteRole" asp-controller="Roles">
-                                <input type="hidden" name="roleId" value="@role.Id" />
-                                <button type="submit" class="dropdown-item">
-                                    <i class="fas fa-trash-alt"></i> Delete
-                                </button>
-                            </form>
-                            @if (role.Name != "SuperAdmin")
-                            {
-                                <a style='margin-right:16px' asp-controller="Permission" asp-action="Index" asp-route-roleId="@role.Id" class="dropdown-item">
-                                    <i class="fas fa-wrench"></i> Manage Permissions
-                                </a>
-                            }
-                        </div>
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+                <div class="card card-info">
+                    <div class="card-header">
+                        <h3 class="card-title">Roles</h3>
                     </div>
-                </td>
-            </tr>
-        }
-    </tbody>
-</table>
+                    <div class="card-body">
+                        <form method="post" asp-action="AddRole" asp-controller="Roles">
+                            <div class="form-group row">
+                                <div class="col-md-4">
+                                    <input name="roleName" class="form-control" placeholder="Enter role name" />
+                                </div>
+                                <div class="col-md-2">
+                                    <button class="btn btn-info btn-block">Add New Role</button>
+                                </div>
+                            </div>
+                        </form>
+                        <table class="table table-bordered table-hover" id="roleTable">
+                            <thead class="thead-light">
+                                <tr>
+                                    <th>Role</th>
+                                    <th style="width:15%">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var role in Model)
+                                {
+                                    <tr>
+                                        <td>@role.Name</td>
+                                        <td class="text-center">
+                                            <div class="dropdown">
+                                                <button class="btn btn-secondary dropdown-toggle" type="button" id="actionMenu" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                    Action
+                                                </button>
+                                                <div class="dropdown-menu" aria-labelledby="actionMenu">
+                                                    @if (role.Name != "SuperAdmin")
+                                                    {
+                                                        <a asp-controller="Permission" asp-action="Index" asp-route-roleId="@role.Id" class="dropdown-item">
+                                                            <i class="fas fa-wrench"></i> Manage Permissions
+                                                        </a>
+                                                    }
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        $(function () {
+            $('#roleTable').DataTable({
+                "paging": true,
+                "searching": true,
+                "ordering": true,
+                "responsive": true
+            });
+        });
+    </script>
+}

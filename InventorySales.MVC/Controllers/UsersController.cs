@@ -17,7 +17,9 @@ namespace InventorySales.MVC.Controllers
         public async Task<IActionResult> Index()
         {
             var currentUser = await _userManager.GetUserAsync(HttpContext.User);
-            var allUsersExceptCurrentUser = await _userManager.Users.Where(a => a.Id != currentUser.Id).ToListAsync();
+            var allUsersExceptCurrentUser = await _userManager.Users
+        .Where(a => !(a.FirstName == currentUser.FirstName && a.LastName == currentUser.LastName))
+        .ToListAsync();
             return View(allUsersExceptCurrentUser);
         }
     }
