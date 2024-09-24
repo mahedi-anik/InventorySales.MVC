@@ -55,8 +55,10 @@ namespace InventorySales.MVC.Controllers
         [Authorize]
         public async Task<IActionResult> Logout()
         {
-            await this._authService.LogoutAsync();  
-            return RedirectToAction(nameof(Login));
+            await this._authService.LogoutAsync();
+            //return RedirectToAction(nameof(Login));
+            var loginUrl = Url.Action("Login", "UserAuthentication");
+            return Redirect(loginUrl);
         }
 
         [Authorize]

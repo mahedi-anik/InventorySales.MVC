@@ -31,8 +31,11 @@ builder.Configuration
 
 // Add services to the container
 builder.Services.AddControllersWithViews();
+//builder.Services.AddDbContext<DatabaseContext>(options =>
+//    options.UseSqlServer(builder.Configuration.GetConnectionString("conn")));
 builder.Services.AddDbContext<DatabaseContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("conn")));
+    options.UseSqlServer(builder.Configuration.GetConnectionString("conn"),
+        sqlOptions => sqlOptions.EnableRetryOnFailure()));
 
 // For Identity  
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
