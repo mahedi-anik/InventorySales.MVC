@@ -11,10 +11,10 @@
     <Content Remove="wwwroot\Reports\StockRegisterReport.rdlc" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="wwwroot\Reports\BillReceiveReport.rdlc" />
-    <EmbeddedResource Include="wwwroot\Reports\PurchaseOrderReport.rdlc" />
-    <EmbeddedResource Include="wwwroot\Reports\SalesOrderReport.rdlc" />
-    <EmbeddedResource Include="wwwroot\Reports\StockRegisterReport.rdlc" />
+    <Content Include="wwwroot\Reports\BillReceiveReport.rdlc" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="wwwroot\Reports\PurchaseOrderReport.rdlc" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="wwwroot\Reports\SalesOrderReport.rdlc" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="wwwroot\Reports\StockRegisterReport.rdlc" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="AspNetCore.Reporting" Version="2.1.0" />

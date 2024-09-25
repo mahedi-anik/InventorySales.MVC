@@ -41,7 +41,7 @@
             </a>
         </li>
         <li class="nav-item">
-            <a class="nav-link" href="/UserAuthentication/Logout">
+            <a class="nav-link" href="@Url.Action( "Logout","UserAuthentication")">
                 <i class="fas fa-power-off nav-icon"></i>         
             </a>
         </li>
@@ -51,7 +51,7 @@
 <!-- Main Sidebar Container -->
 <aside class="main-sidebar sidebar-dark-primary elevation-4">
     <!-- Brand Logo -->
-    <a href="index3.html" class="brand-link">
+    <a asp-controller="Dashboard" asp-action="Display" class="brand-link @Url.MakeActiveClass("Dashboard","Display")">
         <img src="~/dist/img/AdminLTELogo.png" alt="AdminLTE Logo" class="brand-image img-circle elevation-3" style="opacity: .8">
         <span class="brand-text font-weight-light">Brainstem Solution</span>
     </a>
@@ -283,7 +283,7 @@
                     </ul>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="/UserAuthentication/Logout">
+                    <a class="nav-link" href="@Url.Action( "Logout","UserAuthentication")">
                         <i class="fas fa-power-off nav-icon"></i>
                         <p>Logout</p>
                     </a>
