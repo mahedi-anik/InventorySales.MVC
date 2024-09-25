@@ -45,7 +45,8 @@
                                 <div class="col-12 col-sm-4">
                                     <div class="form-group">
                                         <label asp-for="ContactNumber" class="control-label">Contact Number</label>
-                                        <input asp-for="ContactNumber" class="form-control" id="MobileNoInput" maxlength="11" pattern="\d{11}" title="Mobile number must be exactly 11 digits." />
+                                        <input asp-for="ContactNumber" class="form-control" id="MobileNoInput" maxlength="11" type="text"
+                                               pattern="\d{11}" title="Mobile number must be exactly 11 digits." />
                                         <span asp-validation-for="ContactNumber" class="text-danger" id="MobileNoError"></span>
                                     </div>
                                 </div>
@@ -78,30 +79,29 @@
         $(document).ready(function () {
             var isWarehouseNameValid = true;
 
-            // Function to allow only numeric input
-            function allowOnlyNumbers(event) {
-                const keyCode = event.which ? event.which : event.keyCode;
-                if (keyCode < 48 || keyCode > 57) {
-                    if (keyCode !== 8 && keyCode !== 46 && (keyCode < 37 || keyCode > 40)) {
-                        event.preventDefault();
-                    }
-                }
-            }
-
-            // Apply numeric-only restriction on mobile number inputs
-            $('#MobileNoInput').on('keydown', allowOnlyNumbers);
-
             // Mobile number validation
             $('#MobileNoInput').on('input', function () {
                 var mobileNo = $(this).val();
                 var $errorElement = $('#MobileNoError');
                 var mobileNoRegex = /^\d{11}$/; // Regex for mobile number
 
+                // Clear validation message if input is empty
+                if (mobileNo === '') {
+                    $errorElement.text('');
+                    return;
+                }
+
+                if (mobileNo.length > 11) {
+                    $errorElement.text('Mobile no. must be exactly 11 digits.');
+                    return;
+                }
+
                 if (!mobileNoRegex.test(mobileNo)) {
                     $errorElement.text('Mobile no. must be exactly 11 digits.');
-                } else {
-                    $errorElement.text('');
+                    return;
                 }
+
+                
             });
 
             // Warehouse name validation

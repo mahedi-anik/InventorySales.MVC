@@ -16,7 +16,7 @@ BEGIN
         so.TotalAmount,
         so.CreatedBy,
         FORMAT(so.OrderDate, 'yyyy-MM-dd') AS OrderDate,
-        FORMAT(so.CreatedDate, 'yyyy-MM-dd hh:mm tt') AS CreatedDate,
+        FORMAT(so.CreatedDate AT TIME ZONE 'UTC' AT TIME ZONE 'Bangladesh Standard Time', 'yyyy-MM-dd hh:mm tt') AS CreatedDate, 
         bt.BillNo,
         bt.BillAmount,
         cd.DueAmount,

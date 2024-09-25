@@ -349,6 +349,10 @@ namespace InventorySales.MVC.Models.ReportsDataSet {
             
             private global::System.Data.DataColumn columnDate;
             
+            private global::System.Data.DataColumn columnSellingPrice;
+            
+            private global::System.Data.DataColumn columnTotal;
+            
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public PurchaseOrderDataSetDataTable() {
@@ -664,6 +668,22 @@ namespace InventorySales.MVC.Models.ReportsDataSet {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn SellingPriceColumn {
+                get {
+                    return this.columnSellingPrice;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn TotalColumn {
+                get {
+                    return this.columnTotal;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             [global::System.ComponentModel.Browsable(false)]
             public int Count {
                 get {
@@ -734,7 +754,9 @@ namespace InventorySales.MVC.Models.ReportsDataSet {
                         string DueAmount, 
                         string InWords, 
                         string Remarks, 
-                        string Date) {
+                        string Date, 
+                        string SellingPrice, 
+                        string Total) {
                 PurchaseOrderDataSetRow rowPurchaseOrderDataSetRow = ((PurchaseOrderDataSetRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         ChallanNo,
@@ -771,7 +793,9 @@ namespace InventorySales.MVC.Models.ReportsDataSet {
                         DueAmount,
                         InWords,
                         Remarks,
-                        Date};
+                        Date,
+                        SellingPrice,
+                        Total};
                 rowPurchaseOrderDataSetRow.ItemArray = columnValuesArray;
                 this.Rows.Add(rowPurchaseOrderDataSetRow);
                 return rowPurchaseOrderDataSetRow;
@@ -829,6 +853,8 @@ namespace InventorySales.MVC.Models.ReportsDataSet {
                 this.columnInWords = base.Columns["InWords"];
                 this.columnRemarks = base.Columns["Remarks"];
                 this.columnDate = base.Columns["Date"];
+                this.columnSellingPrice = base.Columns["SellingPrice"];
+                this.columnTotal = base.Columns["Total"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -904,6 +930,10 @@ namespace InventorySales.MVC.Models.ReportsDataSet {
                 base.Columns.Add(this.columnRemarks);
                 this.columnDate = new global::System.Data.DataColumn("Date", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnDate);
+                this.columnSellingPrice = new global::System.Data.DataColumn("SellingPrice", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnSellingPrice);
+                this.columnTotal = new global::System.Data.DataColumn("Total", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnTotal);
                 this.ExtendedProperties.Add("Generator_TablePropName", "_PurchaseOrderDataSet");
                 this.ExtendedProperties.Add("Generator_UserTableName", "PurchaseOrderDataSet");
             }
@@ -1609,6 +1639,38 @@ namespace InventorySales.MVC.Models.ReportsDataSet {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public string SellingPrice {
+                get {
+                    try {
+                        return ((string)(this[this.tablePurchaseOrderDataSet.SellingPriceColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'SellingPrice\' in table \'PurchaseOrderDataSet\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tablePurchaseOrderDataSet.SellingPriceColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public string Total {
+                get {
+                    try {
+                        return ((string)(this[this.tablePurchaseOrderDataSet.TotalColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'Total\' in table \'PurchaseOrderDataSet\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tablePurchaseOrderDataSet.TotalColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public bool IsChallanNoNull() {
                 return this.IsNull(this.tablePurchaseOrderDataSet.ChallanNoColumn);
             }
@@ -2025,6 +2087,30 @@ namespace InventorySales.MVC.Models.ReportsDataSet {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public void SetDateNull() {
                 this[this.tablePurchaseOrderDataSet.DateColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsSellingPriceNull() {
+                return this.IsNull(this.tablePurchaseOrderDataSet.SellingPriceColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetSellingPriceNull() {
+                this[this.tablePurchaseOrderDataSet.SellingPriceColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsTotalNull() {
+                return this.IsNull(this.tablePurchaseOrderDataSet.TotalColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetTotalNull() {
+                this[this.tablePurchaseOrderDataSet.TotalColumn] = global::System.Convert.DBNull;
             }
         }
         

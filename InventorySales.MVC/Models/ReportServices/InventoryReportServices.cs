@@ -100,9 +100,49 @@ namespace InventorySales.MVC.Models.ReportServices
 
             return dt;
         }
+        public DataTable GetDateWisePurchase(string startDate, string endDate)
+        {
+            var dt = new DataTable();
 
+            using (var conn = new SqlConnection(_connectionString))
+            {
+                using (var cmd = new SqlCommand("DateWisePurchase", conn))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@StartDate", startDate);
+                    cmd.Parameters.AddWithValue("@EndDate", endDate);
 
+                    using (var da = new SqlDataAdapter(cmd))
+                    {
+                        da.Fill(dt);
+                    }
+                }
+            }
 
+            return dt;
+        }
+
+        public DataTable GetDateWiseSales(string startDate, string endDate)
+        {
+            var dt = new DataTable();
+
+            using (var conn = new SqlConnection(_connectionString))
+            {
+                using (var cmd = new SqlCommand("DateWiseSales", conn))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@StartDate", startDate);
+                    cmd.Parameters.AddWithValue("@EndDate", endDate);
+
+                    using (var da = new SqlDataAdapter(cmd))
+                    {
+                        da.Fill(dt);
+                    }
+                }
+            }
+
+            return dt;
+        }
 
 
 

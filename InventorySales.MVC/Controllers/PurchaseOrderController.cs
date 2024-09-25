@@ -121,9 +121,13 @@ namespace InventorySales.MVC.Controllers
                         return NotFound();
                     }
 
-                    // Update the PurchaseOrder properties
-                    existingOrder.ModifiedBy = currentUserName;
-                    existingOrder.ModifiedDate = DateTime.UtcNow;
+                    // Preserve CreatedBy and CreatedDate
+                    viewModel.PurchaseOrder.CreatedBy = existingOrder.CreatedBy;
+                    viewModel.PurchaseOrder.CreatedDate = existingOrder.CreatedDate;
+
+                    // Update the ModifiedBy and ModifiedDate fields
+                    viewModel.PurchaseOrder.ModifiedBy = currentUserName;
+                    viewModel.PurchaseOrder.ModifiedDate = DateTime.UtcNow;
                     _context.Entry(existingOrder).CurrentValues.SetValues(viewModel.PurchaseOrder);
 
                     // Remove existing details that are not in the updated list

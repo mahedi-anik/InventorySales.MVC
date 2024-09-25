@@ -14,7 +14,7 @@ BEGIN
            pod.TotalPrice,
            po.TotalAmount,
            po.CreatedBy,
-           FORMAT(po.CreatedDate, 'yyyy-MM-dd hh:mm tt') AS CreatedDate, 
+           FORMAT(po.CreatedDate AT TIME ZONE 'UTC' AT TIME ZONE 'Bangladesh Standard Time', 'yyyy-MM-dd hh:mm tt') AS CreatedDate, 
            c.CompanyName,
            c.MobileOne,
            c.MobileTwo,

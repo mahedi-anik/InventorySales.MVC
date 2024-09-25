@@ -6,7 +6,8 @@ SELECT
 FROM 
     Customers c
 LEFT JOIN 
-    (SELECT CustomerId, SUM(TotalAmount) AS TotalAmount
+    (SELECT CustomerId, 
+            SUM(TotalAmount) - SUM(TotalDiscount) AS TotalAmount
      FROM SalesOrders
      GROUP BY CustomerId) AS totalSales
     ON c.Id = totalSales.CustomerId
@@ -14,5 +15,6 @@ LEFT JOIN
     (SELECT CustomerId, SUM(BillAmount) AS BillAmount
      FROM BillTransactions
      GROUP BY CustomerId) AS totalBills
-    ON c.Id = totalBills.CustomerId
+    ON c.Id = totalBills.CustomerId;
+
 

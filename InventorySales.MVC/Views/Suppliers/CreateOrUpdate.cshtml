@@ -29,7 +29,7 @@
                                 <div class="col-12 col-sm-4">
                                     <div class="form-group">
                                         <label asp-for="Mobile" class="control-label">Mobile No.</label>
-                                        <input asp-for="Mobile" class="form-control" required id="MobileNoInput" maxlength="11" pattern="\d{11}" title="Mobile number must be exactly 11 digits." />
+                                        <input asp-for="Mobile" class="form-control" required id="MobileNoInput" maxlength="11" pattern="\d{11}" title="Mobile number must be exactly 11 digits." type="tel" />
                                         <span asp-validation-for="Mobile" class="text-danger" id="MobileNoError"></span>
                                     </div>
                                 </div>
@@ -51,7 +51,8 @@
                                 <div class="col-12 col-sm-6">
                                     <div class="form-group">
                                         <label asp-for="ContactPersonMobile" class="control-label">Contact Person Mobile</label>
-                                        <input asp-for="ContactPersonMobile" class="form-control" />
+                                        <input asp-for="ContactPersonMobile" class="form-control" id="CMobileNoInput" type="tel" maxlength="11" pattern="\d{11}" title="Mobile number must be exactly 11 digits." />
+                                        <span asp-validation-for="ContactPersonMobile" class="text-danger" id="CMobileNoError"></span>
                                     </div>
                                 </div>
                             </div>
@@ -86,29 +87,57 @@
 @section Scripts {
     <script>
         $(document).ready(function () {
-            // Mobile number validation
+            // Mobile number validation and preventing non-numeric characters
+            function restrictToNumericInput(inputElement) {
+                inputElement.on('keypress', function (e) {
+                    var key = e.which || e.keyCode;
+                    if (key < 48 || key > 57) {
+                        e.preventDefault(); // Prevent non-numeric input
+                    }
+                });
+            }
+
+            restrictToNumericInput($('#MobileNoInput'));
+            restrictToNumericInput($('#CMobileNoInput'));
+
             $('#MobileNoInput').on('input', function () {
                 var mobileNo = $(this).val();
                 var $errorElement = $('#MobileNoError');
-                var mobileNoRegex = /^\d{11}$/; // Regex for mobile number
+                var mobileNoRegex = /^\d{11}$/;
 
-                if (!mobileNoRegex.test(mobileNo)) {
+                if (mobileNo === "") {
+                    $errorElement.text(''); // Clear error if input is empty
+                } else if (!mobileNoRegex.test(mobileNo)) {
                     $errorElement.text('Mobile no. must be exactly 11 digits.');
-                    return;
-                }
-
-                $.ajax({
-                    url: '@Url.Action("CheckCustomerMobileNo", "Customers")',
-                    type: 'POST',
-                    data: { mobileNo: mobileNo },
-                    success: function (response) {
-                        if (!response) {
-                            $errorElement.text('Mobile no. already exists. Please try another one.');
-                        } else {
-                            $errorElement.text('');
+                } else {
+                    $.ajax({
+                        url: '@Url.Action("CheckSupplierMobileNo", "Suppliers")',
+                        type: 'POST',
+                        data: { mobileNo: mobileNo },
+                        success: function (response) {
+                            if (!response) {
+                                $errorElement.text('Mobile no. already exists. Please try another one.');
+                            } else {
+                                $errorElement.text('');
+                            }
                         }
-                    }
-                });
+                    });
+                }
+            });
+
+            // Contact Person Mobile number validation
+            $('#CMobileNoInput').on('input', function () {
+                var cmobileNo = $(this).val();
+                var $errorElement = $('#CMobileNoError');
+                var mobileNoRegex = /^\d{11}$/;
+
+                if (cmobileNo === "") {
+                    $errorElement.text('');
+                } else if (!mobileNoRegex.test(cmobileNo)) {
+                    $errorElement.text('Mobile no. must be exactly 11 digits.');
+                } else {
+                    $errorElement.text('');
+                }
             });
 
             // Form submit validation

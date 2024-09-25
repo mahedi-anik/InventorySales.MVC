@@ -48,8 +48,10 @@
               <xs:element name="BillAmount" msprop:Generator_ColumnPropNameInTable="BillAmountColumn" msprop:Generator_ColumnPropNameInRow="BillAmount" msprop:Generator_UserColumnName="BillAmount" msprop:Generator_ColumnVarNameInTable="columnBillAmount" type="xs:string" minOccurs="0" />
               <xs:element name="DueAmount" msprop:Generator_ColumnPropNameInTable="DueAmountColumn" msprop:Generator_ColumnPropNameInRow="DueAmount" msprop:Generator_UserColumnName="DueAmount" msprop:Generator_ColumnVarNameInTable="columnDueAmount" type="xs:string" minOccurs="0" />
               <xs:element name="InWords" msprop:Generator_ColumnPropNameInTable="InWordsColumn" msprop:Generator_ColumnPropNameInRow="InWords" msprop:Generator_UserColumnName="InWords" msprop:Generator_ColumnVarNameInTable="columnInWords" type="xs:string" minOccurs="0" />
-              <xs:element name="Remarks" msprop:Generator_UserColumnName="Remarks" msprop:Generator_ColumnPropNameInTable="RemarksColumn" msprop:Generator_ColumnPropNameInRow="Remarks" msprop:Generator_ColumnVarNameInTable="columnRemarks" type="xs:string" minOccurs="0" />
-              <xs:element name="Date" msprop:Generator_ColumnPropNameInRow="Date" msprop:Generator_ColumnPropNameInTable="DateColumn" msprop:Generator_ColumnVarNameInTable="columnDate" msprop:Generator_UserColumnName="Date" type="xs:string" minOccurs="0" />
+              <xs:element name="Remarks" msprop:Generator_ColumnPropNameInTable="RemarksColumn" msprop:Generator_ColumnPropNameInRow="Remarks" msprop:Generator_UserColumnName="Remarks" msprop:Generator_ColumnVarNameInTable="columnRemarks" type="xs:string" minOccurs="0" />
+              <xs:element name="Date" msprop:Generator_UserColumnName="Date" msprop:Generator_ColumnPropNameInTable="DateColumn" msprop:Generator_ColumnPropNameInRow="Date" msprop:Generator_ColumnVarNameInTable="columnDate" type="xs:string" minOccurs="0" />
+              <xs:element name="SellingPrice" msprop:Generator_ColumnPropNameInRow="SellingPrice" msprop:Generator_ColumnPropNameInTable="SellingPriceColumn" msprop:Generator_ColumnVarNameInTable="columnSellingPrice" msprop:Generator_UserColumnName="SellingPrice" type="xs:string" minOccurs="0" />
+              <xs:element name="Total" msprop:Generator_ColumnPropNameInRow="Total" msprop:Generator_ColumnPropNameInTable="TotalColumn" msprop:Generator_ColumnVarNameInTable="columnTotal" msprop:Generator_UserColumnName="Total" type="xs:string" minOccurs="0" />
             </xs:sequence>
           </xs:complexType>
         </xs:element>

@@ -47,10 +47,12 @@
                                 <div class="col-12 col-sm-3">
                                     <div class="form-group">
                                         <label asp-for="customer.Mobile" class="control-label">Mobile No.</label>
-                                        <input asp-for="customer.Mobile" class="form-control" required id="MobileNoInput" maxlength="11" pattern="\d{11}" title="Mobile number must be exactly 11 digits." />
+                                        <input asp-for="customer.Mobile" class="form-control" required id="MobileNoInput" maxlength="11" type="text"
+                                               pattern="\d{11}" title="Mobile number must be exactly 11 digits." />
                                         <span asp-validation-for="customer.Mobile" class="text-danger" id="MobileNoError"></span>
                                     </div>
                                 </div>
+
                                 <div class="col-12 col-sm-3">
                                     <div class="form-group">
                                         <label asp-for="customer.Email" class="control-label">Email</label>
@@ -94,6 +96,17 @@
                 var $errorElement = $('#MobileNoError');
                 var mobileNoRegex = /^\d{11}$/; // Regex for mobile number
 
+                // Clear validation message if input is empty
+                if (mobileNo === '') {
+                    $errorElement.text('');
+                    return;
+                }
+
+                if (mobileNo.length > 11) {
+                    $errorElement.text('Mobile no. must be exactly 11 digits.');
+                    return;
+                }
+
                 if (!mobileNoRegex.test(mobileNo)) {
                     $errorElement.text('Mobile no. must be exactly 11 digits.');
                     return;
@@ -121,5 +134,6 @@
                 }
             });
         });
+
     </script>
 }

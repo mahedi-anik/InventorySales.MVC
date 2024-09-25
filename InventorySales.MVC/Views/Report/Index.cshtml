@@ -1,0 +1,64 @@
+﻿@page
+@model InventorySales.MVC.Views.Report.IndexModel
+@{
+}
+
+<section class="content">
+
+    <!-- Default box -->
+    <div class="card card-info">
+        <div class="card-header">
+            <h1 class="card-title">Inventory Reports</h1>
+        </div>
+        <div class="card-body">
+            <div class="form-group row">
+                <label class="col-sm-2 col-form-label">Date range:</label>
+                <div class="input-group col-sm-4">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text">
+                            <i class="far fa-calendar-alt"></i>
+                        </span>
+                    </div>
+                    <input type="text" class="form-control float-right" id="reservation" name="reservation">
+                </div>
+                <div class="input-group col-sm-6">
+                    <button type="button" class="btn btn-success" id="dateWisePurchaseBtn">
+                        Date Wise Purchase
+                    </button>&nbsp;
+                    <button type="button" class="btn btn-success" id="dateWiseSalesBtn">
+                        Date Wise Sales
+                    </button>&nbsp;
+                    <a href="@Url.Action("StockRegisterReport", "Report")" class="btn btn-success">
+                        Stock Register
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        document.getElementById('dateWisePurchaseBtn').addEventListener('click', function () {
+            var dateRange = document.getElementById('reservation').value.split(' - ');
+            if (dateRange.length === 2) {
+                var startDate = dateRange[0];
+                var endDate = dateRange[1];
+                window.location.href = '@Url.Action("DateWisePurchase", "Report")?startDate=' + encodeURIComponent(startDate) + '&endDate=' + encodeURIComponent(endDate);
+            } else {
+                alert('Please select a valid date range.');
+            }
+        });
+
+        document.getElementById('dateWiseSalesBtn').addEventListener('click', function () {
+            var dateRange = document.getElementById('reservation').value.split(' - ');
+            if (dateRange.length === 2) {
+                var startDate = dateRange[0];
+                var endDate = dateRange[1];
+                window.location.href = '@Url.Action("DateWiseSales", "Report")?startDate=' + encodeURIComponent(startDate) + '&endDate=' + encodeURIComponent(endDate);
+            } else {
+                alert('Please select a valid date range.');
+            }
+        });
+    </script>
+}

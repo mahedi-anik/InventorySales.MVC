@@ -28,6 +28,11 @@ namespace InventorySales.MVC.Controllers
 
         #region Methods
 
+        public IActionResult Index()
+        {
+            return View();
+        }
+
         public IActionResult PurchaseReportByChallanNo(string challanNo)
         {
             var dt = new DataTable();
@@ -126,6 +131,68 @@ namespace InventorySales.MVC.Controllers
         }
 
 
+        public IActionResult DateWisePurchase(string startDate, string endDate)
+        {
+            var dt = new DataTable();
+            dt = _inventoryReportServices.GetDateWisePurchase(startDate, endDate);
+
+            string mimeType = "application/pdf"; // Specify the MIME type for PDF
+            int extension = 1; // File extension type for the report
+            var path = $"{_webHostEnvironment.WebRootPath}\\Reports\\DateWisePurchaseReport.rdlc";
+
+            Dictionary<string, string> parameters = new Dictionary<string, string>
+            {
+                { "prm1", "Money Receipt" }
+            };
+
+            LocalReport localReport = new LocalReport(path);
+            localReport.AddDataSource("PurchaseOrderDataSet", dt);
+
+            var res = localReport.Execute(RenderType.Pdf, extension, parameters, mimeType);
+
+            // Format the startDate and endDate for the filename
+            DateTime start = DateTime.Parse(startDate);
+            DateTime end = DateTime.Parse(endDate);
+            string formattedStartDate = start.ToString("yyyy-MM-dd");
+            string formattedEndDate = end.ToString("yyyy-MM-dd");
+
+            // Create the filename with dates
+            string fileName = $"PurchaseReport_{formattedStartDate}_{formattedEndDate}.pdf";
+
+            return File(res.MainStream, mimeType, fileName);
+        }
+
+
+        public IActionResult DateWiseSales(string startDate, string endDate)
+        {
+            var dt = new DataTable();
+            dt = _inventoryReportServices.GetDateWiseSales(startDate, endDate);
+
+            string mimeType = "application/pdf"; // Specify the MIME type for PDF
+            int extension = 1; // File extension type for the report
+            var path = $"{_webHostEnvironment.WebRootPath}\\Reports\\DateWiseSalesReport.rdlc";
+
+            Dictionary<string, string> parameters = new Dictionary<string, string>
+            {
+                { "prm1", "Money Receipt" }
+            };
+
+            LocalReport localReport = new LocalReport(path);
+            localReport.AddDataSource("PurchaseOrderDataSet", dt);
+
+            var res = localReport.Execute(RenderType.Pdf, extension, parameters, mimeType);
+
+            // Format the startDate and endDate for the filename
+            DateTime start = DateTime.Parse(startDate);
+            DateTime end = DateTime.Parse(endDate);
+            string formattedStartDate = start.ToString("yyyyMMdd");
+            string formattedEndDate = end.ToString("yyyyMMdd");
+
+            // Create the filename with dates
+            string fileName = $"SalesReport_{formattedStartDate}_{formattedEndDate}.pdf";
+
+            return File(res.MainStream, mimeType, fileName);
+        }
 
 
 
