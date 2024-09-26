@@ -140,9 +140,15 @@ namespace InventorySales.MVC.Controllers
             int extension = 1; // File extension type for the report
             var path = $"{_webHostEnvironment.WebRootPath}\\Reports\\DateWisePurchaseReport.rdlc";
 
+            // Format the startDate and endDate 
+            DateTime start = DateTime.Parse(startDate);
+            DateTime end = DateTime.Parse(endDate);
+            string formattedStartDate = start.ToString("yyyy-MM-dd");
+            string formattedEndDate = end.ToString("yyyy-MM-dd");
+
             Dictionary<string, string> parameters = new Dictionary<string, string>
             {
-                { "prm1", "Money Receipt" }
+                { "prm1", $"Purchase List from {formattedStartDate} to {formattedEndDate}" }
             };
 
             LocalReport localReport = new LocalReport(path);
@@ -150,17 +156,12 @@ namespace InventorySales.MVC.Controllers
 
             var res = localReport.Execute(RenderType.Pdf, extension, parameters, mimeType);
 
-            // Format the startDate and endDate for the filename
-            DateTime start = DateTime.Parse(startDate);
-            DateTime end = DateTime.Parse(endDate);
-            string formattedStartDate = start.ToString("yyyy-MM-dd");
-            string formattedEndDate = end.ToString("yyyy-MM-dd");
-
             // Create the filename with dates
-            string fileName = $"PurchaseReport_{formattedStartDate}_{formattedEndDate}.pdf";
+            string fileName = $"PurchaseReport_{formattedStartDate} to {formattedEndDate}.pdf";
 
             return File(res.MainStream, mimeType, fileName);
         }
+
 
 
         public IActionResult DateWiseSales(string startDate, string endDate)
@@ -170,11 +171,17 @@ namespace InventorySales.MVC.Controllers
 
             string mimeType = "application/pdf"; // Specify the MIME type for PDF
             int extension = 1; // File extension type for the report
-            var path = $"{_webHostEnvironment.WebRootPath}\\Reports\\DateWiseSalesReport.rdlc";
+            var path = $"{_webHostEnvironment.WebRootPath}\\Reports\\DateWiseSales.rdlc";
+
+            // Format the startDate and endDate 
+            DateTime start = DateTime.Parse(startDate);
+            DateTime end = DateTime.Parse(endDate);
+            string formattedStartDate = start.ToString("yyyy-MM-dd");
+            string formattedEndDate = end.ToString("yyyy-MM-dd");
 
             Dictionary<string, string> parameters = new Dictionary<string, string>
             {
-                { "prm1", "Money Receipt" }
+                { "prm1", $"Sales List from {formattedStartDate} to {formattedEndDate}" }
             };
 
             LocalReport localReport = new LocalReport(path);
@@ -182,14 +189,8 @@ namespace InventorySales.MVC.Controllers
 
             var res = localReport.Execute(RenderType.Pdf, extension, parameters, mimeType);
 
-            // Format the startDate and endDate for the filename
-            DateTime start = DateTime.Parse(startDate);
-            DateTime end = DateTime.Parse(endDate);
-            string formattedStartDate = start.ToString("yyyyMMdd");
-            string formattedEndDate = end.ToString("yyyyMMdd");
-
             // Create the filename with dates
-            string fileName = $"SalesReport_{formattedStartDate}_{formattedEndDate}.pdf";
+            string fileName = $"SalesReport_{formattedStartDate} to {formattedEndDate}.pdf";
 
             return File(res.MainStream, mimeType, fileName);
         }

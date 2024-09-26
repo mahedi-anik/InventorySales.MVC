@@ -7,6 +7,7 @@
   <ItemGroup>
     <Content Remove="wwwroot\Reports\BillReceiveReport.rdlc" />
     <Content Remove="wwwroot\Reports\DateWisePurchaseReport.rdlc" />
+    <Content Remove="wwwroot\Reports\DateWiseSalesReport.rdlc" />
     <Content Remove="wwwroot\Reports\PurchaseOrderReport.rdlc" />
     <Content Remove="wwwroot\Reports\SalesOrderReport.rdlc" />
     <Content Remove="wwwroot\Reports\StockRegisterReport.rdlc" />
@@ -16,7 +17,11 @@
     <Content Include="wwwroot\Reports\PurchaseOrderReport.rdlc" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="wwwroot\Reports\SalesOrderReport.rdlc" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="wwwroot\Reports\StockRegisterReport.rdlc" CopyToOutputDirectory="PreserveNewest" />
-	<Content Include="wwwroot\Reports\DateWisePurchaseReport.rdlc" CopyToOutputDirectory="PreserveNewest" />
+	  <Content Include="wwwroot\Reports\DateWisePurchaseReport.rdlc" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="wwwroot\Reports\DateWiseSalesReport.rdlc" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="wwwroot\Reports\DateWiseSalesReport.rdlc" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="AspNetCore.Reporting" Version="2.1.0" />

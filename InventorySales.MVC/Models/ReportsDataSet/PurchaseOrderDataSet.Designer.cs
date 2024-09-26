@@ -353,6 +353,8 @@ namespace InventorySales.MVC.Models.ReportsDataSet {
             
             private global::System.Data.DataColumn columnTotal;
             
+            private global::System.Data.DataColumn columnInvoiceNo;
+            
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public PurchaseOrderDataSetDataTable() {
@@ -684,6 +686,14 @@ namespace InventorySales.MVC.Models.ReportsDataSet {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn InvoiceNoColumn {
+                get {
+                    return this.columnInvoiceNo;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             [global::System.ComponentModel.Browsable(false)]
             public int Count {
                 get {
@@ -756,7 +766,8 @@ namespace InventorySales.MVC.Models.ReportsDataSet {
                         string Remarks, 
                         string Date, 
                         string SellingPrice, 
-                        string Total) {
+                        string Total, 
+                        string InvoiceNo) {
                 PurchaseOrderDataSetRow rowPurchaseOrderDataSetRow = ((PurchaseOrderDataSetRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         ChallanNo,
@@ -795,7 +806,8 @@ namespace InventorySales.MVC.Models.ReportsDataSet {
                         Remarks,
                         Date,
                         SellingPrice,
-                        Total};
+                        Total,
+                        InvoiceNo};
                 rowPurchaseOrderDataSetRow.ItemArray = columnValuesArray;
                 this.Rows.Add(rowPurchaseOrderDataSetRow);
                 return rowPurchaseOrderDataSetRow;
@@ -855,6 +867,7 @@ namespace InventorySales.MVC.Models.ReportsDataSet {
                 this.columnDate = base.Columns["Date"];
                 this.columnSellingPrice = base.Columns["SellingPrice"];
                 this.columnTotal = base.Columns["Total"];
+                this.columnInvoiceNo = base.Columns["InvoiceNo"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -934,6 +947,8 @@ namespace InventorySales.MVC.Models.ReportsDataSet {
                 base.Columns.Add(this.columnSellingPrice);
                 this.columnTotal = new global::System.Data.DataColumn("Total", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnTotal);
+                this.columnInvoiceNo = new global::System.Data.DataColumn("InvoiceNo", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnInvoiceNo);
                 this.ExtendedProperties.Add("Generator_TablePropName", "_PurchaseOrderDataSet");
                 this.ExtendedProperties.Add("Generator_UserTableName", "PurchaseOrderDataSet");
             }
@@ -1671,6 +1686,22 @@ namespace InventorySales.MVC.Models.ReportsDataSet {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public string InvoiceNo {
+                get {
+                    try {
+                        return ((string)(this[this.tablePurchaseOrderDataSet.InvoiceNoColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'InvoiceNo\' in table \'PurchaseOrderDataSet\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tablePurchaseOrderDataSet.InvoiceNoColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public bool IsChallanNoNull() {
                 return this.IsNull(this.tablePurchaseOrderDataSet.ChallanNoColumn);
             }
@@ -2111,6 +2142,18 @@ namespace InventorySales.MVC.Models.ReportsDataSet {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public void SetTotalNull() {
                 this[this.tablePurchaseOrderDataSet.TotalColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsInvoiceNoNull() {
+                return this.IsNull(this.tablePurchaseOrderDataSet.InvoiceNoColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetInvoiceNoNull() {
+                this[this.tablePurchaseOrderDataSet.InvoiceNoColumn] = global::System.Convert.DBNull;
             }
         }
         

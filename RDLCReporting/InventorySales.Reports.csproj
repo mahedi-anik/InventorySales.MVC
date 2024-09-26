@@ -70,6 +70,7 @@
     </Compile>
     <EmbeddedResource Include="Reports\InventoryReports\BillReceiveReport.rdlc" />
     <EmbeddedResource Include="Reports\InventoryReports\DateWisePurchaseReport.rdlc" />
+    <EmbeddedResource Include="Reports\InventoryReports\DateWiseSalesReport.rdlc" />
     <EmbeddedResource Include="Reports\InventoryReports\PurchaseOrderReport.rdlc" />
     <EmbeddedResource Include="Reports\InventoryReports\SalesOrderReport.rdlc" />
     <EmbeddedResource Include="Reports\InventoryReports\StockRegisterReport.rdlc" />
