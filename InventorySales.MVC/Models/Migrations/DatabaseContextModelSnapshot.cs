@@ -323,6 +323,126 @@ namespace InventorySales.MVC.Migrations
                     b.ToTable("CustomerZoneAreas");
                 });
 
+            modelBuilder.Entity("InventorySales.MVC.Models.MasterData.Expense", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("Date")
+                        .HasColumnType("datetime2");
+
+                    b.Property<decimal?>("ExpenseAmount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int?>("ExpenseHeadId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("ExpenseTypeId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("ModifiedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("ModifiedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Remarks")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ExpenseHeadId");
+
+                    b.HasIndex("ExpenseTypeId");
+
+                    b.ToTable("Expenses");
+                });
+
+            modelBuilder.Entity("InventorySales.MVC.Models.MasterData.ExpenseHead", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ExpenseHeadName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("ExpenseTypeId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("ModifiedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("ModifiedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Remarks")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ExpenseTypeId");
+
+                    b.ToTable("ExpenseHeads");
+                });
+
+            modelBuilder.Entity("InventorySales.MVC.Models.MasterData.ExpenseType", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ExpenseTypeName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("ModifiedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("ModifiedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Remarks")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ExpenseTypes");
+                });
+
             modelBuilder.Entity("InventorySales.MVC.Models.MasterData.PaymentType", b =>
                 {
                     b.Property<int>("Id")
@@ -1150,6 +1270,30 @@ namespace InventorySales.MVC.Migrations
                     b.Navigation("CustomerCategory");
 
                     b.Navigation("CustomerZoneArea");
+                });
+
+            modelBuilder.Entity("InventorySales.MVC.Models.MasterData.Expense", b =>
+                {
+                    b.HasOne("InventorySales.MVC.Models.MasterData.ExpenseHead", "ExpenseHead")
+                        .WithMany()
+                        .HasForeignKey("ExpenseHeadId");
+
+                    b.HasOne("InventorySales.MVC.Models.MasterData.ExpenseType", "ExpenseType")
+                        .WithMany()
+                        .HasForeignKey("ExpenseTypeId");
+
+                    b.Navigation("ExpenseHead");
+
+                    b.Navigation("ExpenseType");
+                });
+
+            modelBuilder.Entity("InventorySales.MVC.Models.MasterData.ExpenseHead", b =>
+                {
+                    b.HasOne("InventorySales.MVC.Models.MasterData.ExpenseType", "ExpenseType")
+                        .WithMany()
+                        .HasForeignKey("ExpenseTypeId");
+
+                    b.Navigation("ExpenseType");
                 });
 
             modelBuilder.Entity("InventorySales.MVC.Models.MasterData.Product", b =>
