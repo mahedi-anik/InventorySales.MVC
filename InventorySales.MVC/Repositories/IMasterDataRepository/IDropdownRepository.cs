@@ -15,5 +15,7 @@ namespace InventorySales.MVC.Repositories.IMasterDataRepository
         Task<List<Supplier>> GetSuppliersAsync();
         Task<List<Warehouse>> GetWarehousesAsync();
         Task<List<PaymentType>> GetPaymentTypesAsync();
+        Task<List<ExpenseType>> GetExpenseTypesAsync();
+        Task<List<ExpenseHead>> GetExpenseHeadsAsync();
     }
 }

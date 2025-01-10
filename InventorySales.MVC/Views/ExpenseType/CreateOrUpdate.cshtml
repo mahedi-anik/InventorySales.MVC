@@ -1,0 +1,74 @@
+﻿@model InventorySales.MVC.Models.MasterData.ExpenseType
+
+@{
+    ViewData["Title"] = Model.Id == 0 ? "Create Expense Type" : "Edit Expense Type";
+}
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-xs-12 col-md-12">
+                <div class="card card-info">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            @ViewData["Title"]
+                        </h3>
+                    </div>
+                    <form asp-action="CreateOrUpdate" id="formCreateOrUpdate">
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label asp-for="ExpenseTypeName" class="control-label">Expense Type Name</label>
+                                <input asp-for="ExpenseTypeName" class="form-control" required id="TypeNameInput" />
+                                <span asp-validation-for="ExpenseTypeName" class="text-danger" id="TypeNameError"></span>
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="Remarks" class="control-label"></label>
+                                <textarea asp-for="Remarks" class="form-control"></textarea>
+                                <span asp-validation-for="Remarks" class="text-danger"></span>
+                            </div>
+                            <div class="form-group  custom-control custom-switch custom-switch-off-danger custom-switch-on-success">
+                                <input type="checkbox" asp-for="IsActive" class="custom-control-input" id="customSwitch1">
+                                <label class="custom-control-label" asp-for="IsActive" for="customSwitch1">Active/Inactive</label>
+                            </div>
+                            <div class="form-group">
+                                <input type="submit" value="Submit" class="btn btn-success" />
+                                <a href="@Url.Action("Index")" class="btn btn-secondary">Cancel</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('#TypeNameInput').on('input', function () {
+                var expenseType = $(this).val();
+                var $errorElement = $('#TypeNameError');
+
+                $.ajax({
+                    url: '@Url.Action("CheckExpenseType", "ExpenseType")',
+                    type: 'POST',
+                    data: { expenseType: expenseType },
+                    success: function (response) {
+                        if (!response) {
+                            $errorElement.text('Expense Type already exists. Please try another one.');
+                        } else {
+                            $errorElement.text('');
+                        }
+                    }
+                });
+            });
+
+            $('#formCreateOrUpdate').on('submit', function (event) {
+                var $errorElement = $('#TypeNameError');
+                if ($errorElement.text().length > 0) {
+                    event.preventDefault();
+                }
+            });
+        });
+    </script>
+}

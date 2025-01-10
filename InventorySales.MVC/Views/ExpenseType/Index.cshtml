@@ -1,0 +1,77 @@
+﻿@model IEnumerable<InventorySales.MVC.Models.MasterData.ExpenseType>
+
+@{
+    ViewData["Title"] = "ExpenseType Types";
+}
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-xs-12 col-md-12">
+                <div class="card card-info">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            Expense Types &nbsp;
+                            <a asp-action="CreateOrUpdate" class="btn btn-info"><i class="fa fa-plus-circle" aria-hidden="true"></i></a>
+                        </h3>
+                        @if (TempData["AlertMessage"] != null)
+                        {
+                            <div class="alert alert-success">
+                                @TempData["AlertMessage"]
+                                <button type="button" class="close" data-dismiss="alert">
+                                    <span>&times;</span>
+                                </button>
+                            </div>
+                        }
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table id="expenseTypeTable" class="table table-bordered table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Type Name</th>
+                                        <th>Remarks</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var expenseType in Model)
+                                    {
+                                        <tr>
+                                            <td>@expenseType.ExpenseTypeName</td>
+                                            <td>@expenseType.Remarks</td>
+                                            <td>@(expenseType.IsActive ? "Active" : "Inactive")</td>
+                                            <td>
+                                                <a href="@Url.Action("CreateOrUpdate", new { id = expenseType.Id })">
+                                                    <i class="fas fa-edit" aria-hidden="true"></i>
+                                                </a> @*|
+                                            <form asp-action="Delete" asp-route-id="@category.Id" method="post" style="display:inline;">
+                                            <button type="submit" class="btn btn-danger btn-sm">
+                                            <i class="fas fa-trash" aria-hidden="true"></i>
+                                            </button>
+                                            </form>*@
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        $(function () {
+            $('#expenseTypeTable').DataTable({
+                "paging": true,
+                "searching": true,
+                "ordering": true
+            });
+        });
+    </script>
+}

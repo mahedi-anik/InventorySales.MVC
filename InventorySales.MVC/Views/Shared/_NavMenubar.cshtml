@@ -258,8 +258,41 @@
                     </ul>
                 </li>
                 <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="nav-icon fas fa-hand-holding-usd"></i>
+                        <p>
+                            Expense Tracker
+                            <i class="fas fa-angle-left right"></i>
+                        </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a asp-controller="Users" asp-action="Index" class="nav-link @Url.MakeActiveClass("Users","Index")">
+                                <i class="far fa-circle nav-icon"></i>
+                                <p>Expenxe Type</p>
+                            </a>
+                        </li>
+                    </ul>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a asp-controller="Roles" asp-action="Index" class="nav-link @Url.MakeActiveClass("Roles","Index")">
+                                <i class="far fa-circle nav-icon"></i>
+                                <p>Expense Head</p>
+                            </a>
+                        </li>
+                    </ul>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a asp-controller="Roles" asp-action="Index" class="nav-link @Url.MakeActiveClass("Roles","Index")">
+                                <i class="far fa-circle nav-icon"></i>
+                                <p>Expenses</p>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="nav-item">
                     <a asp-controller="Report" asp-action="Index" class="nav-link @Url.MakeActiveClass("Report","Index")">
-                        <i class="fas fa-file-pdf"></i>
+                        <i class="nav-icon fas fa-file-pdf"></i>
                         <p>Reports</p>
                     </a>
                 </li>
