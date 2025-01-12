@@ -4,6 +4,7 @@ using InventorySales.MVC.Models.Domain;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
+using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 #nullable disable
@@ -11,9 +12,11 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace InventorySales.MVC.Migrations
 {
     [DbContext(typeof(DatabaseContext))]
-    partial class DatabaseContextModelSnapshot : ModelSnapshot
+    [Migration("20250112084700_Initial")]
+    partial class Initial
     {
-        protected override void BuildModel(ModelBuilder modelBuilder)
+        /// <inheritdoc />
+        protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
@@ -358,6 +361,9 @@ namespace InventorySales.MVC.Migrations
                     b.Property<DateTime?>("ModifiedDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<int?>("PaymentTypeId")
+                        .HasColumnType("int");
+
                     b.Property<string>("Remarks")
                         .HasColumnType("nvarchar(max)");
 
@@ -366,6 +372,8 @@ namespace InventorySales.MVC.Migrations
                     b.HasIndex("ExpenseHeadId");
 
                     b.HasIndex("ExpenseTypeId");
+
+                    b.HasIndex("PaymentTypeId");
 
                     b.ToTable("Expenses");
                 });
@@ -1282,9 +1290,15 @@ namespace InventorySales.MVC.Migrations
                         .WithMany()
                         .HasForeignKey("ExpenseTypeId");
 
+                    b.HasOne("InventorySales.MVC.Models.MasterData.PaymentType", "PaymentType")
+                        .WithMany()
+                        .HasForeignKey("PaymentTypeId");
+
                     b.Navigation("ExpenseHead");
 
                     b.Navigation("ExpenseType");
+
+                    b.Navigation("PaymentType");
                 });
 
             modelBuilder.Entity("InventorySales.MVC.Models.MasterData.ExpenseHead", b =>

@@ -1,0 +1,103 @@
+﻿@model InventorySales.MVC.Models.DTO.ExpenseHeadViewModel
+
+@{
+    ViewData["Title"] = Model.ExpenseHead?.Id == 0 ? "Create Expense Head" : "Edit Expense Head";
+}
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-xs-12 col-md-12">
+                <div class="card card-info">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            @ViewData["Title"]
+                        </h3>
+                    </div>
+
+                    <form asp-action="CreateOrUpdate" method="post" id="formCreateOrUpdate">
+                        <div class="card-body">
+                            <div class="row">
+                                <input type="hidden" asp-for="ExpenseHead.Id" />
+                               
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        <label asp-for="ExpenseHead.ExpenseTypeId" class="control-label">Expense Type</label>
+                                        <select asp-for="ExpenseHead.ExpenseTypeId" id="ExpenseHead_ExpenseTypeId" asp-items="@(new SelectList(Model.ExpenseTypes, "Id", "ExpenseTypeName"))" class="form-control select2bs4" style="width: 100%;">
+                                        </select>
+                                        <span asp-validation-for="ExpenseHead.ExpenseTypeId" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        <label asp-for="ExpenseHead.ExpenseHeadName" class="control-label">Expense Head Name</label>
+                                        <input asp-for="ExpenseHead.ExpenseHeadName" class="form-control" required id="HeadNameInput" />
+                                        <span asp-validation-for="ExpenseHead.ExpenseHeadName" class="text-danger" id="HeadNameInputError"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                
+                                <div class="col-12 col-sm-12">
+                                    <div class="form-group">
+                                        <label asp-for="ExpenseHead.Remarks" class="control-label">Remarks</label>
+                                        <input asp-for="ExpenseHead.Remarks" class="form-control" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-12 col-sm-4">
+                                    <div class="form-group  custom-control custom-switch custom-switch-off-danger custom-switch-on-success">
+                                        <input type="checkbox" asp-for="ExpenseHead.IsActive" class="custom-control-input" id="customSwitch1">
+                                        <label class="custom-control-label" asp-for="ExpenseHead.IsActive" for="customSwitch1">Active/Inactive</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <input type="submit" value="Save" class="btn btn-success" />
+                                <a href="@Url.Action("Index")" class="btn btn-secondary">Cancel</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('#HeadNameInput').on('input', function () {
+                var headName = $(this).val();
+                var expenseTypeId = $('#ExpenseHead_ExpenseTypeId').val(); 
+                var $errorElement = $('#HeadNameInputError');
+
+                if (headName && expenseTypeId) {
+                    $.ajax({
+                        url: '@Url.Action("CheckExpenseTypeExpenseHead", "ExpenseHead")',
+                        type: 'POST',
+                        data: {
+                            expenseHeadName: headName,
+                            expenseTypeId: expenseTypeId
+                        },
+                        success: function (response) {
+                            if (!response) {
+                                $errorElement.text('Expense Head Name already exists for the selected Expense Type. Please try another one.');
+                            } else {
+                                $errorElement.text('');
+                            }
+                        }
+                    });
+                }
+            });
+
+            $('#formCreateOrUpdate').on('submit', function (event) {
+                var $errorElement = $('#HeadNameInputError');
+                if ($errorElement.text().length > 0) {
+                    event.preventDefault(); 
+                }
+            });
+        });
+    </script>
+}

@@ -52,4 +52,7 @@
       <Generator>MSDataSetGenerator</Generator>
     </None>
   </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Models\Migrations\" />
+  </ItemGroup>
 </Project>

@@ -1,7 +1,6 @@
 using InventorySales.MVC.Middlewares;
 using InventorySales.MVC.Models.Domain;
 using InventorySales.MVC.Models.DTO;
-using InventorySales.MVC.Models.MasterData;
 using InventorySales.MVC.Repositories.Abstract;
 using InventorySales.MVC.Repositories.IMasterDataRepository;
 using InventorySales.MVC.Repositories.Implementation;
@@ -66,7 +65,9 @@ builder.Services.AddScoped<ISalesOrderRepository, SalesOrderRepository>();
 builder.Services.AddScoped<ISalesOrderDetailsRepository, SalesOrderDetailRepository>();
 builder.Services.AddScoped<IBaseRepository<StockRegisterViewModel>, BaseRepository<StockRegisterViewModel>>();
 builder.Services.AddScoped<IBillTransactionRepository, BillTransactionRepository>();
-
+builder.Services.AddScoped<IExpenseTypeRepository, ExpenseTypeRepository>();
+builder.Services.AddScoped<IExpenseHeadRepository, ExpenseHeadRepository>();
+builder.Services.AddScoped<IExpenseRepository, ExpenseRepository>();
 
 var app = builder.Build();
 

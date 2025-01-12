@@ -14,7 +14,7 @@ namespace InventorySales.MVC.Models.MasterData
         public DateTime Date { get; set; }
         public decimal? ExpenseAmount { get; set; }
         public int? PaymentTypeId { get; set; }
-        [ForeignKey(nameof(PaymentType))]
+        [ForeignKey(nameof(PaymentTypeId))]
         public virtual PaymentType? PaymentType { get; set; }
         public string? Remarks { get; set; }
     }

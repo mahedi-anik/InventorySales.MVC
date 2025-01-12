@@ -1,0 +1,121 @@
+﻿@model InventorySales.MVC.Models.DTO.ExpenseViewModel
+
+@{
+    ViewData["Title"] = Model.Expense?.Id == 0 ? "Create Expense" : "Edit Expense";
+}
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-xs-12 col-md-12">
+                <div class="card card-info">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            @ViewData["Title"]
+                        </h3>
+                    </div>
+
+                    <form asp-action="CreateOrUpdate" method="post" id="formCreateOrUpdate">
+                        <div class="card-body">
+                            <div class="row">
+                                <input type="hidden" asp-for="Expense.Id" />
+
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        <label asp-for="Expense.ExpenseTypeId" class="control-label">Expense Type</label>
+                                        <select asp-for="Expense.ExpenseTypeId" id="ExpenseHead_ExpenseTypeId" asp-items="@(new SelectList(Model.ExpenseTypes, "Id", "ExpenseTypeName"))" class="form-control select2bs4" style="width: 100%;">
+                                        </select>
+                                        <span asp-validation-for="Expense.ExpenseTypeId" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        <label asp-for="Expense.ExpenseHeadId" class="control-label">Expense Head</label>
+                                        <select asp-for="Expense.ExpenseHeadId" asp-items="@(new SelectList(Model.ExpenseHeads, "Id", "ExpenseHeadName"))" class="form-control select2bs4" style="width: 100%;">
+                                        </select>
+                                        <span asp-validation-for="Expense.ExpenseHeadId" class="text-danger"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-12 col-sm-4">
+                                    <div class="form-group">
+                                        <label asp-for="Expense.Date" class="control-label">Date</label>
+                                        <input asp-for="Expense.Date" class="form-control" type="date" />
+                                        <span asp-validation-for="Expense.Date" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-4">
+                                    <div class="form-group">
+                                        <label asp-for="Expense.ExpenseAmount" class="control-label">Amount</label>
+                                        <input asp-for="Expense.ExpenseAmount" class="form-control" required />
+                                        <span asp-validation-for="Expense.ExpenseAmount" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-4">
+                                    <div class="form-group">
+                                        <label asp-for="Expense.PaymentTypeId" class="control-label">Payment By</label>
+                                        <select asp-for="Expense.PaymentTypeId" asp-items="@(new SelectList(Model.PaymentTypes, "Id", "TypeName"))" class="form-control select2bs4" style="width: 100%;">
+                                        </select>
+                                        <span asp-validation-for="Expense.PaymentTypeId" class="text-danger"></span>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="row">
+                                <div class="col-12 col-sm-12">
+                                    <div class="form-group">
+                                        <label asp-for="Expense.Remarks" class="control-label">Remarks</label>
+                                        <input asp-for="Expense.Remarks" class="form-control" />
+                                    </div>
+                                </div>
+                            </div>
+                           
+                            <div class="form-group">
+                                <input type="submit" value="Save" class="btn btn-success" />
+                                <a href="@Url.Action("Index")" class="btn btn-secondary">Cancel</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('#HeadNameInput').on('input', function () {
+                var headName = $(this).val();
+                var expenseTypeId = $('#ExpenseHead_ExpenseTypeId').val();
+                var $errorElement = $('#HeadNameInputError');
+
+                if (headName && expenseTypeId) {
+                    $.ajax({
+                        url: '@Url.Action("CheckExpenseTypeExpenseHead", "ExpenseHead")',
+                        type: 'POST',
+                        data: {
+                            expenseHeadName: headName,
+                            expenseTypeId: expenseTypeId
+                        },
+                        success: function (response) {
+                            if (!response) {
+                                $errorElement.text('Expense Head Name already exists for the selected Expense Type. Please try another one.');
+                            } else {
+                                $errorElement.text('');
+                            }
+                        }
+                    });
+                }
+            });
+
+            $('#formCreateOrUpdate').on('submit', function (event) {
+                var $errorElement = $('#HeadNameInputError');
+                if ($errorElement.text().length > 0) {
+                    event.preventDefault();
+                }
+            });
+        });
+    </script>
+}

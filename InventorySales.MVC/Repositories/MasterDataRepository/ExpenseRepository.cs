@@ -19,6 +19,7 @@ namespace InventorySales.MVC.Repositories.MasterDataRepository
             return await _context.Expenses
                 .Include(p => p.ExpenseType)
                 .Include(p => p.ExpenseHead)
+                .Include(p => p.PaymentType)
                 .Where(p => p.IsActive)
                 .OrderByDescending(p => p.Date)
                 .ToListAsync();
