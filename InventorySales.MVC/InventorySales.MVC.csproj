@@ -6,6 +6,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Content Remove="wwwroot\Reports\BillReceiveReport.rdlc" />
+    <Content Remove="wwwroot\Reports\DateWiseExpenseReport.rdlc" />
     <Content Remove="wwwroot\Reports\DateWisePurchaseReport.rdlc" />
     <Content Remove="wwwroot\Reports\DateWiseSalesReport.rdlc" />
     <Content Remove="wwwroot\Reports\PurchaseOrderReport.rdlc" />
@@ -19,9 +20,7 @@
     <Content Include="wwwroot\Reports\StockRegisterReport.rdlc" CopyToOutputDirectory="PreserveNewest" />
 	  <Content Include="wwwroot\Reports\DateWisePurchaseReport.rdlc" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="wwwroot\Reports\DateWiseSalesReport.rdlc" CopyToOutputDirectory="PreserveNewest" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="wwwroot\Reports\DateWiseSalesReport.rdlc" />
+    <Content Include="wwwroot\Reports\DateWiseExpenseReport.rdlc" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="AspNetCore.Reporting" Version="2.1.0" />
@@ -51,8 +50,5 @@
       <LastGenOutput>PurchaseOrderDataSet.Designer.cs</LastGenOutput>
       <Generator>MSDataSetGenerator</Generator>
     </None>
-  </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Models\Migrations\" />
   </ItemGroup>
 </Project>

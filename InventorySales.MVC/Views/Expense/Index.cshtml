@@ -48,7 +48,6 @@
                                             <td>@expense.ExpenseAmount</td>
                                             <td>@expense.PaymentType.TypeName</td>
                                             <td>@expense.Remarks</td>
-                                            <td>@(expense.IsActive ? "Active" : "Inactive")</td>
                                             <td>
                                                 <a href="@Url.Action("CreateOrUpdate", new { id = expense.Id })">
                                                     <i class="fas fa-edit" aria-hidden="true"></i>

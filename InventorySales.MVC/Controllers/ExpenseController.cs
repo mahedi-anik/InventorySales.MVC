@@ -84,7 +84,7 @@ namespace InventorySales.MVC.Controllers
                     model.Expense.CreatedDate = currentDateTime;
                     _repository.Create(model.Expense);
                     TempData["AlertMessage"] = "Expense created successfully";
-                    _logger.LogInformation("Expense created successfully by {CreatedBy}", model.Expense.ExpenseHead.ExpenseHeadName, createdBy);
+                    _logger.LogInformation("Expense created successfully by {CreatedBy}", model.Expense.ExpenseAmount, createdBy);
                 }
                 else
                 {
@@ -92,7 +92,7 @@ namespace InventorySales.MVC.Controllers
                     model.Expense.ModifiedDate = currentDateTime;
                     _repository.Update(model.Expense);
                     TempData["AlertMessage"] = "Expense Updated successfully";
-                    _logger.LogInformation("Expense updated successfully by {CreatedBy}", model.Expense.ExpenseHead.ExpenseHeadName, createdBy);
+                    _logger.LogInformation("Expense updated successfully by {CreatedBy}", model.Expense.ExpenseAmount, createdBy);
                 }
 
                 return RedirectToAction(nameof(Index));
@@ -105,6 +105,21 @@ namespace InventorySales.MVC.Controllers
                 model.ExpenseTypes = await _dropdownRepository.GetExpenseTypesAsync();
                 model.ExpenseHeads = await _dropdownRepository.GetExpenseHeadsAsync();
                 return View(model);
+            }
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GetExpenseHeadsByType(int expenseTypeId)
+        {
+            try
+            {
+                var expenseHeads = await _dropdownRepository.GetExpenseHeadsByExpenseTypeAsync(expenseTypeId);
+                return Json(expenseHeads);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error while fetching expense heads");
+                return StatusCode(500, "Internal server error");
             }
         }
 

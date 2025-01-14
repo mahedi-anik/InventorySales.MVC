@@ -48,6 +48,12 @@ namespace InventorySales.MVC.Repositories.MasterDataRepository
                Where(c => c.IsActive).OrderBy(c => c.ExpenseHeadName).ToListAsync();
         }
 
+        public async Task<List<ExpenseHead>> GetExpenseHeadsByExpenseTypeAsync(int expenseTypeId)
+        {
+            return await _context.Set<ExpenseHead>().
+              Where(c => c.ExpenseTypeId == expenseTypeId && c.IsActive).OrderBy(c => c.ExpenseHeadName).ToListAsync();
+        }
+
         public async Task<List<ExpenseType>> GetExpenseTypesAsync()
         {
             return await _context.Set<ExpenseType>().

@@ -19,25 +19,6 @@
                         <div class="card-body">
                             <div class="row">
                                 <input type="hidden" asp-for="Expense.Id" />
-
-                                <div class="col-12 col-sm-6">
-                                    <div class="form-group">
-                                        <label asp-for="Expense.ExpenseTypeId" class="control-label">Expense Type</label>
-                                        <select asp-for="Expense.ExpenseTypeId" id="ExpenseHead_ExpenseTypeId" asp-items="@(new SelectList(Model.ExpenseTypes, "Id", "ExpenseTypeName"))" class="form-control select2bs4" style="width: 100%;">
-                                        </select>
-                                        <span asp-validation-for="Expense.ExpenseTypeId" class="text-danger"></span>
-                                    </div>
-                                </div>
-                                <div class="col-12 col-sm-6">
-                                    <div class="form-group">
-                                        <label asp-for="Expense.ExpenseHeadId" class="control-label">Expense Head</label>
-                                        <select asp-for="Expense.ExpenseHeadId" asp-items="@(new SelectList(Model.ExpenseHeads, "Id", "ExpenseHeadName"))" class="form-control select2bs4" style="width: 100%;">
-                                        </select>
-                                        <span asp-validation-for="Expense.ExpenseHeadId" class="text-danger"></span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row">
                                 <div class="col-12 col-sm-4">
                                     <div class="form-group">
                                         <label asp-for="Expense.Date" class="control-label">Date</label>
@@ -47,8 +28,29 @@
                                 </div>
                                 <div class="col-12 col-sm-4">
                                     <div class="form-group">
+                                        <label asp-for="Expense.ExpenseTypeId" class="control-label">Expense Type</label>
+                                        <select asp-for="Expense.ExpenseTypeId" id="ExpenseHead_ExpenseTypeId" asp-items="@(new SelectList(Model.ExpenseTypes, "Id", "ExpenseTypeName"))" class="form-control select2bs4" style="width: 100%;">
+                                        </select>
+                                        <span asp-validation-for="Expense.ExpenseTypeId" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-4">
+                                    <div class="form-group">
+                                        <label asp-for="Expense.ExpenseHeadId" class="control-label">Expense Head</label>
+                                        @* <select asp-for="Expense.ExpenseHeadId" asp-items="@(new SelectList(Model.ExpenseHeads, "Id", "ExpenseHeadName"))" class="form-control select2bs4" style="width: 100%;">
+                                        </select> *@
+                                        <select id="Expense_ExpenseHeadId" asp-for="Expense.ExpenseHeadId" asp-items="@(new SelectList(Model.ExpenseHeads, "Id", "ExpenseHeadName"))" class="form-control select2bs4" style="width: 100%;">
+                                            <option value="">Select Expense Head</option>
+                                        </select>
+                                        <span asp-validation-for="Expense.ExpenseHeadId" class="text-danger"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-12 col-sm-4">
+                                    <div class="form-group">
                                         <label asp-for="Expense.ExpenseAmount" class="control-label">Amount</label>
-                                        <input asp-for="Expense.ExpenseAmount" class="form-control" required />
+                                        <input asp-for="Expense.ExpenseAmount" class="form-control" type="number" required />
                                         <span asp-validation-for="Expense.ExpenseAmount" class="text-danger"></span>
                                     </div>
                                 </div>
@@ -60,17 +62,14 @@
                                         <span asp-validation-for="Expense.PaymentTypeId" class="text-danger"></span>
                                     </div>
                                 </div>
-
-                            </div>
-                            <div class="row">
-                                <div class="col-12 col-sm-12">
+                                <div class="col-12 col-sm-4">
                                     <div class="form-group">
                                         <label asp-for="Expense.Remarks" class="control-label">Remarks</label>
                                         <input asp-for="Expense.Remarks" class="form-control" />
                                     </div>
                                 </div>
                             </div>
-                           
+
                             <div class="form-group">
                                 <input type="submit" value="Save" class="btn btn-success" />
                                 <a href="@Url.Action("Index")" class="btn btn-secondary">Cancel</a>
@@ -86,36 +85,32 @@
 @section Scripts {
     <script>
         $(document).ready(function () {
-            $('#HeadNameInput').on('input', function () {
-                var headName = $(this).val();
-                var expenseTypeId = $('#ExpenseHead_ExpenseTypeId').val();
-                var $errorElement = $('#HeadNameInputError');
+            $('#ExpenseHead_ExpenseTypeId').change(function () {
+                const expenseTypeId = $(this).val();
 
-                if (headName && expenseTypeId) {
+                if (expenseTypeId) {
                     $.ajax({
-                        url: '@Url.Action("CheckExpenseTypeExpenseHead", "ExpenseHead")',
-                        type: 'POST',
-                        data: {
-                            expenseHeadName: headName,
-                            expenseTypeId: expenseTypeId
+                        url: '@Url.Action("GetExpenseHeadsByType", "Expense")',
+                        type: 'GET',
+                        data: { expenseTypeId: expenseTypeId },
+                        success: function (data) {
+                            let expenseHeadDropdown = $('#Expense_ExpenseHeadId');
+                            expenseHeadDropdown.empty();
+                            expenseHeadDropdown.append('<option value="">Select Expense Head</option>');
+                            $.each(data, function (index, item) {
+                                expenseHeadDropdown.append(`<option value="${item.id}">${item.expenseHeadName}</option>`);
+                            });
                         },
-                        success: function (response) {
-                            if (!response) {
-                                $errorElement.text('Expense Head Name already exists for the selected Expense Type. Please try another one.');
-                            } else {
-                                $errorElement.text('');
-                            }
+                        error: function () {
+                            alert('Error loading expense heads.');
                         }
                     });
-                }
-            });
-
-            $('#formCreateOrUpdate').on('submit', function (event) {
-                var $errorElement = $('#HeadNameInputError');
-                if ($errorElement.text().length > 0) {
-                    event.preventDefault();
+                } else {
+                    $('#Expense_ExpenseHeadId').empty();
+                    $('#Expense_ExpenseHeadId').append('<option value="">Select Expense Head</option>');
                 }
             });
         });
     </script>
 }
+

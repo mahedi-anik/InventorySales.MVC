@@ -1,5 +1,7 @@
 ﻿using AspNetCore.Reporting;
+using InventorySales.MVC.Models.DTO;
 using InventorySales.MVC.Models.ReportServices;
+using InventorySales.MVC.Repositories.IMasterDataRepository;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Data;
@@ -13,25 +15,34 @@ namespace InventorySales.MVC.Controllers
         private readonly IWebHostEnvironment _webHostEnvironment;
         private readonly ILogger<ReportController> _logger;
         private readonly InventoryReportServices _inventoryReportServices;
+        private readonly IDropdownRepository _dropdownRepository;
 
         #endregion
 
         #region Ctor
-        public ReportController(IWebHostEnvironment webHostEnvironment, ILogger<ReportController> logger, IConfiguration configuration)
+        public ReportController(IWebHostEnvironment webHostEnvironment, ILogger<ReportController> logger, IConfiguration configuration, IDropdownRepository dropdownRepository)
         {
             _webHostEnvironment = webHostEnvironment;
             _logger = logger;
             _inventoryReportServices = new InventoryReportServices(configuration);
             System.Text.Encoding.RegisterProvider(System.Text.CodePagesEncodingProvider.Instance);
+            _dropdownRepository = dropdownRepository;
         }
         #endregion
 
         #region Methods
 
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
-            return View();
+            var viewModel = new ReportIndexViewModel
+            {
+                ExpenseTypes = await _dropdownRepository.GetExpenseTypesAsync(),
+                ExpenseHeads = await _dropdownRepository.GetExpenseHeadsAsync()
+            };
+
+            return View(viewModel);
         }
+
 
         public IActionResult PurchaseReportByChallanNo(string challanNo)
         {
