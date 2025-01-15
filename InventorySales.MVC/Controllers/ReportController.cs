@@ -242,7 +242,7 @@ namespace InventorySales.MVC.Controllers
             return File(res.MainStream, mimeType, fileName);
         }
 
-        public IActionResult DateWiseIndividualTypeExpenses(int expenseTypeId, string startDate, string endDate)
+        public IActionResult DateWiseIndividualTypeExpenses(int expenseTypeId, string startDate, string endDate, string expenseTypeName)
         {
             var dt = new DataTable();
             dt = _expenseReportService.GetDateWiseIndividualExpenseTypeExpenses(expenseTypeId,startDate, endDate);
@@ -259,7 +259,7 @@ namespace InventorySales.MVC.Controllers
 
             Dictionary<string, string> parameters = new Dictionary<string, string>
             {
-                { "prm1", $"Expense History from {formattedStartDate} to {formattedEndDate}" }
+                { "prm1", $"Expense History for {expenseTypeName} from {formattedStartDate} to {formattedEndDate}" }
             };
 
             LocalReport localReport = new LocalReport(path);
@@ -268,12 +268,12 @@ namespace InventorySales.MVC.Controllers
             var res = localReport.Execute(RenderType.Pdf, extension, parameters, mimeType);
 
             // Create the filename with dates
-            string fileName = $"ExpenseReport_{formattedStartDate} to {formattedEndDate}.pdf";
+            string fileName = $"{expenseTypeName}_ExpenseReport_{formattedStartDate} to {formattedEndDate}.pdf";
 
             return File(res.MainStream, mimeType, fileName);
         }
 
-        public IActionResult DateWiseIndividualHeadExpenses(int expenseHeadId, string startDate, string endDate)
+        public IActionResult DateWiseIndividualHeadExpenses(int expenseHeadId, string startDate, string endDate, string expenseHeadName)
         {
             var dt = new DataTable();
             dt = _expenseReportService.GetDateWiseIndividualExpenseHeadExpenses(expenseHeadId, startDate, endDate);
@@ -290,7 +290,7 @@ namespace InventorySales.MVC.Controllers
 
             Dictionary<string, string> parameters = new Dictionary<string, string>
             {
-                { "prm1", $"Expense History from {formattedStartDate} to {formattedEndDate}" }
+                { "prm1", $"Expense History for {expenseHeadName} from {formattedStartDate} to {formattedEndDate}" }
             };
 
             LocalReport localReport = new LocalReport(path);
@@ -299,7 +299,7 @@ namespace InventorySales.MVC.Controllers
             var res = localReport.Execute(RenderType.Pdf, extension, parameters, mimeType);
 
             // Create the filename with dates
-            string fileName = $"ExpenseReport_{formattedStartDate} to {formattedEndDate}.pdf";
+            string fileName = $"{expenseHeadName}_ExpenseReport_{formattedStartDate} to {formattedEndDate}.pdf";
 
             return File(res.MainStream, mimeType, fileName);
         }

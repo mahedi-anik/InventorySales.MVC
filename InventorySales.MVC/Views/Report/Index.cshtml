@@ -134,6 +134,7 @@
         document.getElementById('dateWiseIndividualTypeExpenseBtn').addEventListener('click', function () {
             var dateRange = document.getElementById('expenseDateRange').value.split(' - ');
             var expenseTypeId = document.getElementById('ExpenseHead_ExpenseTypeId').value;
+            var expenseTypeName = $("#ExpenseHead_ExpenseTypeId option:selected").text();
             if (dateRange.length === 2) {
                 var startDate = dateRange[0];
                 var endDate = dateRange[1];
@@ -142,7 +143,9 @@
                     + '&endDate='
                     + encodeURIComponent(endDate)
                     + '&expenseTypeId='
-                    + encodeURIComponent(expenseTypeId);
+                    + encodeURIComponent(expenseTypeId)
+                    + '&expenseTypeName='
+                    + encodeURIComponent(expenseTypeName);
             } else {
                 alert('Please select a valid date range.');
             }
@@ -151,15 +154,18 @@
         document.getElementById('dateWiseIndividualHeadExpenseBtn').addEventListener('click', function () {
             var dateRange = document.getElementById('expenseDateRange').value.split(' - ');
             var expenseHeadId = document.getElementById('Expense_ExpenseHeadId').value;
+            var expenseHeadName = $("#Expense_ExpenseHeadId option:selected").text();
             if (dateRange.length === 2) {
                 var startDate = dateRange[0];
                 var endDate = dateRange[1];
-                window.location.href = '@Url.Action("DateWiseIndividualHeadExpenses", "Report")?startDate='
-                    + encodeURIComponent(startDate)
-                    + '&endDate='
-                    + encodeURIComponent(endDate)
-                    + '&expenseHeadId='
-                    + encodeURIComponent(expenseHeadId);
+                        window.location.href = '@Url.Action("DateWiseIndividualHeadExpenses", "Report")?startDate='
+                        + encodeURIComponent(startDate)
+                        + '&endDate='
+                        + encodeURIComponent(endDate)
+                        + '&expenseHeadId='
+                        + encodeURIComponent(expenseHeadId)
+                        + '&expenseHeadName='
+                        + encodeURIComponent(expenseHeadName);
             } else {
                 alert('Please select a valid date range.');
             }
