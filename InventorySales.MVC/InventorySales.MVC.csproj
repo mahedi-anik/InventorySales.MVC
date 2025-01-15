@@ -12,6 +12,8 @@
     <Content Remove="wwwroot\Reports\PurchaseOrderReport.rdlc" />
     <Content Remove="wwwroot\Reports\SalesOrderReport.rdlc" />
     <Content Remove="wwwroot\Reports\StockRegisterReport.rdlc" />
+    <Content Remove="wwwroot\Reports\DateWiseIndividualTypeExpenseReport.rdlc" />
+    <Content Remove="wwwroot\Reports\DateWiseIndividualHeadExpenseReport.rdlc" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="wwwroot\Reports\BillReceiveReport.rdlc" CopyToOutputDirectory="PreserveNewest" />
@@ -21,6 +23,8 @@
 	  <Content Include="wwwroot\Reports\DateWisePurchaseReport.rdlc" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="wwwroot\Reports\DateWiseSalesReport.rdlc" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="wwwroot\Reports\DateWiseExpenseReport.rdlc" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="wwwroot\Reports\DateWiseIndividualTypeExpenseReport.rdlc" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="wwwroot\Reports\DateWiseIndividualHeadExpenseReport.rdlc" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="AspNetCore.Reporting" Version="2.1.0" />
@@ -38,6 +42,11 @@
     <PackageReference Include="System.Data.SqlClient" Version="4.8.6" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Update="Models\ReportsDataSet\ExpenseDataSet.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>ExpenseDataSet.xsd</DependentUpon>
+    </Compile>
     <Compile Update="Models\ReportsDataSet\PurchaseOrderDataSet.Designer.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
@@ -45,6 +54,19 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <Content Update="wwwroot\Reports\DateWiseIndividualHeadExpenseReport.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Update="wwwroot\Reports\DateWiseIndividualTypeExpenseReport.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="Models\ReportsDataSet\ExpenseDataSet.xsd">
+      <SubType>Designer</SubType>
+      <LastGenOutput>ExpenseDataSet.Designer.cs</LastGenOutput>
+      <Generator>MSDataSetGenerator</Generator>
+    </None>
     <None Update="Models\ReportsDataSet\PurchaseOrderDataSet.xsd">
       <SubType>Designer</SubType>
       <LastGenOutput>PurchaseOrderDataSet.Designer.cs</LastGenOutput>

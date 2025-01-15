@@ -16,6 +16,7 @@ namespace InventorySales.MVC.Controllers
         private readonly ILogger<ReportController> _logger;
         private readonly InventoryReportServices _inventoryReportServices;
         private readonly IDropdownRepository _dropdownRepository;
+        private readonly ExpenseReportService _expenseReportService;
 
         #endregion
 
@@ -27,10 +28,11 @@ namespace InventorySales.MVC.Controllers
             _inventoryReportServices = new InventoryReportServices(configuration);
             System.Text.Encoding.RegisterProvider(System.Text.CodePagesEncodingProvider.Instance);
             _dropdownRepository = dropdownRepository;
+            _expenseReportService = new ExpenseReportService(configuration);
         }
         #endregion
 
-        #region Methods
+        #region Sales & Purchase Reports Methods
 
         public async Task<IActionResult> Index()
         {
@@ -206,9 +208,101 @@ namespace InventorySales.MVC.Controllers
             return File(res.MainStream, mimeType, fileName);
         }
 
+        #endregion
 
+        #region Expense Reports Methods
+        public IActionResult DateWiseExpenses(string startDate, string endDate)
+        {
+            var dt = new DataTable();
+            dt = _expenseReportService.GetDateWiseExpenses(startDate, endDate);
 
+            string mimeType = "application/pdf"; // Specify the MIME type for PDF
+            int extension = 1; // File extension type for the report
+            var path = $"{_webHostEnvironment.WebRootPath}\\Reports\\DateWiseExpenseReport.rdlc";
 
+            // Format the startDate and endDate 
+            DateTime start = DateTime.Parse(startDate);
+            DateTime end = DateTime.Parse(endDate);
+            string formattedStartDate = start.ToString("yyyy-MM-dd");
+            string formattedEndDate = end.ToString("yyyy-MM-dd");
+
+            Dictionary<string, string> parameters = new Dictionary<string, string>
+            {
+                { "prm1", $"Expense History from {formattedStartDate} to {formattedEndDate}" }
+            };
+
+            LocalReport localReport = new LocalReport(path);
+            localReport.AddDataSource("ExpenseDataSet", dt);
+
+            var res = localReport.Execute(RenderType.Pdf, extension, parameters, mimeType);
+
+            // Create the filename with dates
+            string fileName = $"ExpenseReport_{formattedStartDate} to {formattedEndDate}.pdf";
+
+            return File(res.MainStream, mimeType, fileName);
+        }
+
+        public IActionResult DateWiseIndividualTypeExpenses(int expenseTypeId, string startDate, string endDate)
+        {
+            var dt = new DataTable();
+            dt = _expenseReportService.GetDateWiseIndividualExpenseTypeExpenses(expenseTypeId,startDate, endDate);
+
+            string mimeType = "application/pdf"; // Specify the MIME type for PDF
+            int extension = 1; // File extension type for the report
+            var path = $"{_webHostEnvironment.WebRootPath}\\Reports\\DateWiseIndividualTypeExpenseReport.rdlc";
+
+            // Format the startDate and endDate 
+            DateTime start = DateTime.Parse(startDate);
+            DateTime end = DateTime.Parse(endDate);
+            string formattedStartDate = start.ToString("yyyy-MM-dd");
+            string formattedEndDate = end.ToString("yyyy-MM-dd");
+
+            Dictionary<string, string> parameters = new Dictionary<string, string>
+            {
+                { "prm1", $"Expense History from {formattedStartDate} to {formattedEndDate}" }
+            };
+
+            LocalReport localReport = new LocalReport(path);
+            localReport.AddDataSource("ExpenseDataSet", dt);
+
+            var res = localReport.Execute(RenderType.Pdf, extension, parameters, mimeType);
+
+            // Create the filename with dates
+            string fileName = $"ExpenseReport_{formattedStartDate} to {formattedEndDate}.pdf";
+
+            return File(res.MainStream, mimeType, fileName);
+        }
+
+        public IActionResult DateWiseIndividualHeadExpenses(int expenseHeadId, string startDate, string endDate)
+        {
+            var dt = new DataTable();
+            dt = _expenseReportService.GetDateWiseIndividualExpenseHeadExpenses(expenseHeadId, startDate, endDate);
+
+            string mimeType = "application/pdf"; // Specify the MIME type for PDF
+            int extension = 1; // File extension type for the report
+            var path = $"{_webHostEnvironment.WebRootPath}\\Reports\\DateWiseIndividualHeadExpenseReport.rdlc";
+
+            // Format the startDate and endDate 
+            DateTime start = DateTime.Parse(startDate);
+            DateTime end = DateTime.Parse(endDate);
+            string formattedStartDate = start.ToString("yyyy-MM-dd");
+            string formattedEndDate = end.ToString("yyyy-MM-dd");
+
+            Dictionary<string, string> parameters = new Dictionary<string, string>
+            {
+                { "prm1", $"Expense History from {formattedStartDate} to {formattedEndDate}" }
+            };
+
+            LocalReport localReport = new LocalReport(path);
+            localReport.AddDataSource("ExpenseDataSet", dt);
+
+            var res = localReport.Execute(RenderType.Pdf, extension, parameters, mimeType);
+
+            // Create the filename with dates
+            string fileName = $"ExpenseReport_{formattedStartDate} to {formattedEndDate}.pdf";
+
+            return File(res.MainStream, mimeType, fileName);
+        }
 
 
 

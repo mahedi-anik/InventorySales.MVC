@@ -1,8 +1,10 @@
 ﻿CREATE PROCEDURE DateWiseExpense 
-    @startDate DATE,
-    @endDate DATE
+    @StartDate DATE,
+    @EndDate DATE
 AS
 BEGIN
+    SET NOCOUNT ON;
+
     SELECT 
         CONVERT(VARCHAR(10), expense.Date, 103) AS Date,
         expense_T.ExpenseTypeName,
@@ -11,9 +13,9 @@ BEGIN
         payment.TypeName AS PaymentType,
         expense.Remarks,
         expense.CreatedBy,
-        expense.CreatedDate,
+        CONVERT(VARCHAR(10), expense.CreatedDate, 103) AS CreatedDate,
         expense.ModifiedBy,
-        expense.ModifiedDate,
+        CONVERT(VARCHAR(10), expense.ModifiedDate,103) AS ModifiedDate,
         c.CompanyName,
         c.Address,
         c.Email,
@@ -31,5 +33,5 @@ BEGIN
     CROSS JOIN 
         Companies c
     WHERE 
-        expense.Date BETWEEN @startDate AND @endDate
-END
+        expense.Date BETWEEN @StartDate AND @EndDate;
+END;

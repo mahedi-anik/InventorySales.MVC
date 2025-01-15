@@ -56,7 +56,7 @@
                     </select>
                 </div>
                 <div class="input-group col-sm-6">
-                    <button type="button" class="btn btn-success" id="dateWiseExpenseBtn">
+                    <button type="button" class="btn btn-success" id="dateWiseIndividualTypeExpenseBtn">
                         Type Wise Expense
                     </button>&nbsp;
                 </div>
@@ -69,7 +69,7 @@
                     </select>
                 </div>
                 <div class="input-group col-sm-6">
-                    <button type="button" class="btn btn-success" id="dateWiseExpenseBtn">
+                    <button type="button" class="btn btn-success" id="dateWiseIndividualHeadExpenseBtn">
                         Head Wise Expense
                     </button>&nbsp;
                 </div>
@@ -125,11 +125,46 @@
             if (dateRange.length === 2) {
                 var startDate = dateRange[0];
                 var endDate = dateRange[1];
-                window.location.href = '@Url.Action("DateWiseExpense", "Report")?startDate=' + encodeURIComponent(startDate) + '&endDate=' + encodeURIComponent(endDate);
+                window.location.href = '@Url.Action("DateWiseExpenses", "Report")?startDate=' + encodeURIComponent(startDate) + '&endDate=' + encodeURIComponent(endDate);
             } else {
                 alert('Please select a valid date range.');
             }
         });
+        // Date Wise Individual Type Expense
+        document.getElementById('dateWiseIndividualTypeExpenseBtn').addEventListener('click', function () {
+            var dateRange = document.getElementById('expenseDateRange').value.split(' - ');
+            var expenseTypeId = document.getElementById('ExpenseHead_ExpenseTypeId').value;
+            if (dateRange.length === 2) {
+                var startDate = dateRange[0];
+                var endDate = dateRange[1];
+                window.location.href = '@Url.Action("DateWiseIndividualTypeExpenses", "Report")?startDate='
+                    + encodeURIComponent(startDate)
+                    + '&endDate='
+                    + encodeURIComponent(endDate)
+                    + '&expenseTypeId='
+                    + encodeURIComponent(expenseTypeId);
+            } else {
+                alert('Please select a valid date range.');
+            }
+        });
+        // Date Wise Individual Head Expense
+        document.getElementById('dateWiseIndividualHeadExpenseBtn').addEventListener('click', function () {
+            var dateRange = document.getElementById('expenseDateRange').value.split(' - ');
+            var expenseHeadId = document.getElementById('Expense_ExpenseHeadId').value;
+            if (dateRange.length === 2) {
+                var startDate = dateRange[0];
+                var endDate = dateRange[1];
+                window.location.href = '@Url.Action("DateWiseIndividualHeadExpenses", "Report")?startDate='
+                    + encodeURIComponent(startDate)
+                    + '&endDate='
+                    + encodeURIComponent(endDate)
+                    + '&expenseHeadId='
+                    + encodeURIComponent(expenseHeadId);
+            } else {
+                alert('Please select a valid date range.');
+            }
+        });
+
         $(document).ready(function () {
             $('#ExpenseHead_ExpenseTypeId').change(function () {
                 const expenseTypeId = $(this).val();

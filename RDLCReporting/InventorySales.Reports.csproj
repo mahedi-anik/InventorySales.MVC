@@ -46,6 +46,11 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="DataSet\ExpenseDataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ExpenseDataSet.xsd</DependentUpon>
+    </Compile>
     <Compile Include="DataSet\PurchaseOrderDataSet.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -75,6 +80,17 @@
     <EmbeddedResource Include="Reports\InventoryReports\PurchaseOrderReport.rdlc" />
     <EmbeddedResource Include="Reports\InventoryReports\SalesOrderReport.rdlc" />
     <EmbeddedResource Include="Reports\InventoryReports\StockRegisterReport.rdlc" />
+    <None Include="DataSet\ExpenseDataSet.xsc">
+      <DependentUpon>ExpenseDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="DataSet\ExpenseDataSet.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>ExpenseDataSet.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="DataSet\ExpenseDataSet.xss">
+      <DependentUpon>ExpenseDataSet.xsd</DependentUpon>
+    </None>
     <None Include="DataSet\PurchaseOrderDataSet.xsc">
       <DependentUpon>PurchaseOrderDataSet.xsd</DependentUpon>
     </None>
