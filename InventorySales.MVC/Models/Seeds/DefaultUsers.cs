@@ -59,9 +59,49 @@ namespace InventorySales.MVC.Seeds
         private async static Task SeedClaimsForSuperAdmin(this RoleManager<IdentityRole> roleManager)
         {
             var adminRole = await roleManager.FindByNameAsync("SuperAdmin");
-            await roleManager.AddPermissionClaim(adminRole, "Products");
             await roleManager.AddPermissionClaim(adminRole, "Companies");
             await roleManager.AddPermissionClaim(adminRole, "Customers");
+            await roleManager.AddPermissionClaim(adminRole, "CustomerCategories");
+            await roleManager.AddPermissionClaim(adminRole, "CustomerZoneAreas");
+            await roleManager.AddPermissionClaim(adminRole, "Products");
+            await roleManager.AddPermissionClaim(adminRole, "ProductBrands");
+            await roleManager.AddPermissionClaim(adminRole, "ProductCategories");
+            await roleManager.AddPermissionClaim(adminRole, "UnitOfMeasurements");
+            await roleManager.AddPermissionClaim(adminRole, "Salesmen");
+            await roleManager.AddPermissionClaim(adminRole, "Suppliers");
+            await roleManager.AddPermissionClaim(adminRole, "Warehouses");
+            await roleManager.AddPermissionClaim(adminRole, "PaymentTypes");
+            await roleManager.AddPermissionClaim(adminRole, "PurchaseOrders");
+            await roleManager.AddPermissionClaim(adminRole, "PurchaseOrderDetails");
+            await roleManager.AddPermissionClaim(adminRole, "SalesOrders");
+            await roleManager.AddPermissionClaim(adminRole, "SalesOrderDetails");
+            await roleManager.AddPermissionClaim(adminRole, "ReturnOrders");
+            await roleManager.AddPermissionClaim(adminRole, "ReturnOrderDetails");
+            await roleManager.AddPermissionClaim(adminRole, "ReturnProductQualities");
+            await roleManager.AddPermissionClaim(adminRole, "BillTransactions");
+            await roleManager.AddPermissionClaim(adminRole, "ExpenseTypes");
+            await roleManager.AddPermissionClaim(adminRole, "ExpenseHeads");
+            await roleManager.AddPermissionClaim(adminRole, "Expenses");
+            await roleManager.AddPermissionClaim(adminRole, "PurchaseOrders");
+
+            // Add report permissions
+            var reports = new List<string>
+                {
+                    "PurchaseReportByChallanNo",
+                    "SalesReportByInvoiceNo",
+                    "StockRegisterReport",
+                    "BillReceiveReportByBillNo",
+                    "DateWisePurchase",
+                    "DateWiseSales",
+                    "DateWiseExpenses",
+                    "DateWiseIndividualTypeExpenses",
+                    "DateWiseIndividualHeadExpenses",
+                };
+
+            foreach (var report in reports)
+            {
+                await roleManager.AddPermissionClaim(adminRole, $"Reports.{report}");
+            }
         }
 
         public static async Task AddPermissionClaim(this RoleManager<IdentityRole> roleManager, IdentityRole role, string module)
