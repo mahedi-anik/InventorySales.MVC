@@ -72,6 +72,12 @@ namespace InventorySales.MVC.Repositories.MasterDataRepository
                Where(c => c.IsActive).OrderBy(c => c.ProductName).ToListAsync();
         }
 
+        public async Task<List<ReturnProductQuality>> GetReturnProductQualitiesAsync()
+        {
+            return await _context.Set<ReturnProductQuality>().
+               Where(c => c.IsActive).OrderBy(c => c.ProductQuality).ToListAsync();
+        }
+
         public async Task<List<Salesman>> GetSalesmenAsync()
         {
             return await _context.Set<Salesman>().

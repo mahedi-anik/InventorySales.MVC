@@ -1,7 +1,6 @@
 ﻿using InventorySales.MVC.Models.Domain;
 using InventorySales.MVC.Models.MasterData;
 using InventorySales.MVC.Repositories.IMasterDataRepository;
-using InventorySales.MVC.Repositories.Implementation;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 

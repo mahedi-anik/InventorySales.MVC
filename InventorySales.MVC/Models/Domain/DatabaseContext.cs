@@ -34,6 +34,7 @@ namespace InventorySales.MVC.Models.Domain
         public DbSet<ExpenseType> ExpenseTypes { get; set; }
         public DbSet<ExpenseHead> ExpenseHeads { get; set; }
         public DbSet<Expense> Expenses { get; set; }
+        public DbSet<Refund> Refunds { get; set; }
 
 
         protected override void OnModelCreating(ModelBuilder builder)

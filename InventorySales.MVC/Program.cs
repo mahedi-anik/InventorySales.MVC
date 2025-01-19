@@ -68,6 +68,10 @@ builder.Services.AddScoped<IBillTransactionRepository, BillTransactionRepository
 builder.Services.AddScoped<IExpenseTypeRepository, ExpenseTypeRepository>();
 builder.Services.AddScoped<IExpenseHeadRepository, ExpenseHeadRepository>();
 builder.Services.AddScoped<IExpenseRepository, ExpenseRepository>();
+builder.Services.AddScoped<IReturnProductQualityRepository, ReturnProductQualityRepository>();
+builder.Services.AddScoped<IReturnOrderRepository, ReturnOrderRepository>();
+builder.Services.AddScoped<IReturnOrderDetailRepository, ReturnOrderDetailRepository>();
+builder.Services.AddScoped<IRefundRepository, RefundRepository>();
 
 var app = builder.Build();
 

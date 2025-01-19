@@ -18,5 +18,6 @@ namespace InventorySales.MVC.Repositories.IMasterDataRepository
         Task<List<ExpenseType>> GetExpenseTypesAsync();
         Task<List<ExpenseHead>> GetExpenseHeadsAsync();
         Task<List<ExpenseHead>> GetExpenseHeadsByExpenseTypeAsync(int expenseTypeId);
+        Task<List<ReturnProductQuality>> GetReturnProductQualitiesAsync();
     }
 }
