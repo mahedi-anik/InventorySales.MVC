@@ -7,7 +7,7 @@ namespace InventorySales.MVC.Models.MasterData
     {
         public string RefundNo { get; set; }
         public string? ReturnNo { get; set; }
-        public int ReturnOrderId { get; set; }
+        public int? ReturnOrderId { get; set; }
         [ForeignKey(nameof(ReturnOrderId))]
         public virtual ReturnOrder? ReturnOrder { get; set; }
         public int CustomerId { get; set; }

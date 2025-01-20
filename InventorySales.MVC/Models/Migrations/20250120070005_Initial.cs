@@ -695,9 +695,13 @@ namespace InventorySales.MVC.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    SalesOrderId = table.Column<int>(type: "int", nullable: false),
+                    ReturnNo = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    SalesOrderId = table.Column<int>(type: "int", nullable: true),
+                    CustomerId = table.Column<int>(type: "int", nullable: false),
                     ReturnDate = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    TotalAmount = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
+                    TotalRefundAmount = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
+                    PaymentTypeId = table.Column<int>(type: "int", nullable: false),
+                    Remarks = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     CreatedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
                     ModifiedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
@@ -708,11 +712,22 @@ namespace InventorySales.MVC.Migrations
                 {
                     table.PrimaryKey("PK_ReturnOrders", x => x.Id);
                     table.ForeignKey(
+                        name: "FK_ReturnOrders_Customers_CustomerId",
+                        column: x => x.CustomerId,
+                        principalTable: "Customers",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_ReturnOrders_PaymentTypes_PaymentTypeId",
+                        column: x => x.PaymentTypeId,
+                        principalTable: "PaymentTypes",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
                         name: "FK_ReturnOrders_SalesOrders_SalesOrderId",
                         column: x => x.SalesOrderId,
                         principalTable: "SalesOrders",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumn: "Id");
                 });
 
             migrationBuilder.CreateTable(
@@ -751,17 +766,60 @@ namespace InventorySales.MVC.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "Refunds",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    RefundNo = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    ReturnNo = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    ReturnOrderId = table.Column<int>(type: "int", nullable: true),
+                    CustomerId = table.Column<int>(type: "int", nullable: false),
+                    RefundAmount = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
+                    PaymentTypeId = table.Column<int>(type: "int", nullable: false),
+                    RefundDate = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    Remarks = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    CreatedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    ModifiedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    ModifiedDate = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    IsActive = table.Column<bool>(type: "bit", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Refunds", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Refunds_Customers_CustomerId",
+                        column: x => x.CustomerId,
+                        principalTable: "Customers",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_Refunds_PaymentTypes_PaymentTypeId",
+                        column: x => x.PaymentTypeId,
+                        principalTable: "PaymentTypes",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_Refunds_ReturnOrders_ReturnOrderId",
+                        column: x => x.ReturnOrderId,
+                        principalTable: "ReturnOrders",
+                        principalColumn: "Id");
+                });
+
+            migrationBuilder.CreateTable(
                 name: "ReturnOrderDetails",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     ReturnOrderId = table.Column<int>(type: "int", nullable: false),
+                    SalesOrderDetailId = table.Column<int>(type: "int", nullable: true),
                     ProductId = table.Column<int>(type: "int", nullable: false),
                     ProductQualityId = table.Column<int>(type: "int", nullable: false),
-                    Quantity = table.Column<int>(type: "int", nullable: false),
+                    ReturnQuantity = table.Column<int>(type: "int", nullable: false),
                     UnitPrice = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
-                    TotalPrice = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
+                    RefundAmount = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
                     CreatedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
                     ModifiedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
@@ -789,6 +847,11 @@ namespace InventorySales.MVC.Migrations
                         principalTable: "ReturnProductQualities",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_ReturnOrderDetails_SalesOrderDetails_SalesOrderDetailId",
+                        column: x => x.SalesOrderDetailId,
+                        principalTable: "SalesOrderDetails",
+                        principalColumn: "Id");
                 });
 
             migrationBuilder.CreateIndex(
@@ -906,6 +969,21 @@ namespace InventorySales.MVC.Migrations
                 column: "WarehouseId");
 
             migrationBuilder.CreateIndex(
+                name: "IX_Refunds_CustomerId",
+                table: "Refunds",
+                column: "CustomerId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Refunds_PaymentTypeId",
+                table: "Refunds",
+                column: "PaymentTypeId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Refunds_ReturnOrderId",
+                table: "Refunds",
+                column: "ReturnOrderId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_ReturnOrderDetails_ProductId",
                 table: "ReturnOrderDetails",
                 column: "ProductId");
@@ -919,6 +997,21 @@ namespace InventorySales.MVC.Migrations
                 name: "IX_ReturnOrderDetails_ReturnOrderId",
                 table: "ReturnOrderDetails",
                 column: "ReturnOrderId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_ReturnOrderDetails_SalesOrderDetailId",
+                table: "ReturnOrderDetails",
+                column: "SalesOrderDetailId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_ReturnOrders_CustomerId",
+                table: "ReturnOrders",
+                column: "CustomerId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_ReturnOrders_PaymentTypeId",
+                table: "ReturnOrders",
+                column: "PaymentTypeId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_ReturnOrders_SalesOrderId",
@@ -982,10 +1075,10 @@ namespace InventorySales.MVC.Migrations
                 name: "PurchaseOrderDetails");
 
             migrationBuilder.DropTable(
-                name: "ReturnOrderDetails");
+                name: "Refunds");
 
             migrationBuilder.DropTable(
-                name: "SalesOrderDetails");
+                name: "ReturnOrderDetails");
 
             migrationBuilder.DropTable(
                 name: "AspNetRoles");
@@ -1006,7 +1099,7 @@ namespace InventorySales.MVC.Migrations
                 name: "ReturnProductQualities");
 
             migrationBuilder.DropTable(
-                name: "Products");
+                name: "SalesOrderDetails");
 
             migrationBuilder.DropTable(
                 name: "ExpenseTypes");
@@ -1016,6 +1109,9 @@ namespace InventorySales.MVC.Migrations
 
             migrationBuilder.DropTable(
                 name: "Warehouses");
+
+            migrationBuilder.DropTable(
+                name: "Products");
 
             migrationBuilder.DropTable(
                 name: "SalesOrders");

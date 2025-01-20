@@ -15,6 +15,13 @@ namespace InventorySales.MVC.Repositories.MasterDataRepository
             _context = ctx;
         }
 
+        public async Task<List<SalesOrderDetail>> FindByInvoiceNoAsync(string invoiceNo)
+        {
+            return await _context.SalesOrderDetails
+            .Where(bt => bt.SalesOrder.InvoiceNo == invoiceNo)
+            .ToListAsync();
+        }
+
         public async Task<List<SalesOrderDetail>> GetAllWithRelatedDataAsync()
         {
             return await _context.SalesOrderDetails

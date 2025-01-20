@@ -7,5 +7,6 @@ namespace InventorySales.MVC.Repositories.IMasterDataRepository
     {
         Task<List<SalesOrderDetail>> GetAllWithRelatedDataAsync();
         Task<string> GetAvailableStockAsync(int productId);
+        Task<List<SalesOrderDetail>> FindByInvoiceNoAsync(string invoiceNo);
     }
 }

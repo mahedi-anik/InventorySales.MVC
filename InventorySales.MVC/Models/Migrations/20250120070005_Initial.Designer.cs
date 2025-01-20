@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace InventorySales.MVC.Migrations
 {
     [DbContext(typeof(DatabaseContext))]
-    [Migration("20250112084700_Initial")]
+    [Migration("20250120070005_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -717,6 +717,65 @@ namespace InventorySales.MVC.Migrations
                     b.ToTable("PurchaseOrderDetails");
                 });
 
+            modelBuilder.Entity("InventorySales.MVC.Models.MasterData.Refund", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("CustomerId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("ModifiedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("ModifiedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("PaymentTypeId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("RefundAmount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime>("RefundDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("RefundNo")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Remarks")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ReturnNo")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("ReturnOrderId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CustomerId");
+
+                    b.HasIndex("PaymentTypeId");
+
+                    b.HasIndex("ReturnOrderId");
+
+                    b.ToTable("Refunds");
+                });
+
             modelBuilder.Entity("InventorySales.MVC.Models.MasterData.ReturnOrder", b =>
                 {
                     b.Property<int>("Id")
@@ -731,6 +790,9 @@ namespace InventorySales.MVC.Migrations
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<int>("CustomerId")
+                        .HasColumnType("int");
+
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
@@ -740,16 +802,29 @@ namespace InventorySales.MVC.Migrations
                     b.Property<DateTime?>("ModifiedDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<int>("PaymentTypeId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Remarks")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<DateTime>("ReturnDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("SalesOrderId")
+                    b.Property<string>("ReturnNo")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("SalesOrderId")
                         .HasColumnType("int");
 
-                    b.Property<decimal>("TotalAmount")
+                    b.Property<decimal>("TotalRefundAmount")
                         .HasColumnType("decimal(18,2)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("CustomerId");
+
+                    b.HasIndex("PaymentTypeId");
 
                     b.HasIndex("SalesOrderId");
 
@@ -785,14 +860,17 @@ namespace InventorySales.MVC.Migrations
                     b.Property<int>("ProductQualityId")
                         .HasColumnType("int");
 
-                    b.Property<int>("Quantity")
-                        .HasColumnType("int");
+                    b.Property<decimal>("RefundAmount")
+                        .HasColumnType("decimal(18,2)");
 
                     b.Property<int>("ReturnOrderId")
                         .HasColumnType("int");
 
-                    b.Property<decimal>("TotalPrice")
-                        .HasColumnType("decimal(18,2)");
+                    b.Property<int>("ReturnQuantity")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("SalesOrderDetailId")
+                        .HasColumnType("int");
 
                     b.Property<decimal>("UnitPrice")
                         .HasColumnType("decimal(18,2)");
@@ -804,6 +882,8 @@ namespace InventorySales.MVC.Migrations
                     b.HasIndex("ProductQualityId");
 
                     b.HasIndex("ReturnOrderId");
+
+                    b.HasIndex("SalesOrderDetailId");
 
                     b.ToTable("ReturnOrderDetails");
                 });
@@ -1367,13 +1447,52 @@ namespace InventorySales.MVC.Migrations
                     b.Navigation("PurchaseOrder");
                 });
 
-            modelBuilder.Entity("InventorySales.MVC.Models.MasterData.ReturnOrder", b =>
+            modelBuilder.Entity("InventorySales.MVC.Models.MasterData.Refund", b =>
                 {
-                    b.HasOne("InventorySales.MVC.Models.MasterData.SalesOrder", "SalesOrder")
+                    b.HasOne("InventorySales.MVC.Models.MasterData.Customer", "Customer")
                         .WithMany()
-                        .HasForeignKey("SalesOrderId")
+                        .HasForeignKey("CustomerId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.HasOne("InventorySales.MVC.Models.MasterData.PaymentType", "PaymentType")
+                        .WithMany()
+                        .HasForeignKey("PaymentTypeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("InventorySales.MVC.Models.MasterData.ReturnOrder", "ReturnOrder")
+                        .WithMany()
+                        .HasForeignKey("ReturnOrderId");
+
+                    b.Navigation("Customer");
+
+                    b.Navigation("PaymentType");
+
+                    b.Navigation("ReturnOrder");
+                });
+
+            modelBuilder.Entity("InventorySales.MVC.Models.MasterData.ReturnOrder", b =>
+                {
+                    b.HasOne("InventorySales.MVC.Models.MasterData.Customer", "Customer")
+                        .WithMany()
+                        .HasForeignKey("CustomerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("InventorySales.MVC.Models.MasterData.PaymentType", "PaymentType")
+                        .WithMany()
+                        .HasForeignKey("PaymentTypeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("InventorySales.MVC.Models.MasterData.SalesOrder", "SalesOrder")
+                        .WithMany()
+                        .HasForeignKey("SalesOrderId");
+
+                    b.Navigation("Customer");
+
+                    b.Navigation("PaymentType");
 
                     b.Navigation("SalesOrder");
                 });
@@ -1398,11 +1517,17 @@ namespace InventorySales.MVC.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("InventorySales.MVC.Models.MasterData.SalesOrderDetail", "SalesOrderDetail")
+                        .WithMany()
+                        .HasForeignKey("SalesOrderDetailId");
+
                     b.Navigation("Product");
 
                     b.Navigation("ReturnOrder");
 
                     b.Navigation("ReturnProductQuality");
+
+                    b.Navigation("SalesOrderDetail");
                 });
 
             modelBuilder.Entity("InventorySales.MVC.Models.MasterData.SalesOrder", b =>

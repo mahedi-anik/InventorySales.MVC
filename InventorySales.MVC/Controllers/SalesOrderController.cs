@@ -290,6 +290,46 @@ namespace InventorySales.MVC.Controllers
             return Json(new { sellingPrice = 0 });
         }
 
+        [HttpGet]
+        public async Task<IActionResult> SearchByInvoiceNo(string invoiceNo)
+        {
+            if (string.IsNullOrWhiteSpace(invoiceNo))
+            {
+                return Json(new { success = false, message = "Invoice number cannot be empty." });
+            }
+
+            try
+            {
+                // Find the Sales Order by InvoiceNo
+                var salesOrder = await _salesOrderRepository.FindByInvoiceNoAsync(invoiceNo);
+                if (salesOrder == null)
+                {
+                    return Json(new { success = false, message = "Sales order not found for the provided invoice number." });
+                }
+
+                // Get related data
+                var salesOrderDetails = await _salesOrderDetailsRepository.GetAllAsync(p => p.SalesOrder.InvoiceNo == invoiceNo);
+                var billTransaction = (await _billTransactionRepository.GetAllAsync(bt => bt.InvoiceNo == invoiceNo)).FirstOrDefault();
+
+                // Return data to the front-end
+                return Json(new
+                {
+                    success = true,
+                    salesOrder,
+                    salesOrderDetails,
+                    billTransaction
+                });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "An error occurred while searching for a sales order by InvoiceNo.");
+                return Json(new { success = false, message = "An error occurred while processing your request." });
+            }
+        }
+
+
+
+
 
         #endregion
 

@@ -1,0 +1,79 @@
+﻿@model IEnumerable<InventorySales.MVC.Models.MasterData.ReturnOrder>
+
+@{
+    ViewData["Title"] = "Return Orders";
+}
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-xs-12 col-md-12">
+                <div class="card card-info">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            Return Orders &nbsp;
+                            <a asp-action="CreateOrUpdate" class="btn btn-info"><i class="fa fa-plus-circle" aria-hidden="true"></i></a>
+                        </h3>
+                        @if (TempData["AlertMessage"] != null)
+                        {
+                            <div class="alert alert-success">
+                                @TempData["AlertMessage"]
+                                <button type="button" class="close" data-dismiss="alert">
+                                    <span>&times;</span>
+                                </button>
+                            </div>
+                        }
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table id="returnOrdersTable" class="table table-bordered table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Return No</th>
+                                        <th>Invoice No</th>
+                                        <th>Return Date</th>
+                                        <th>Customer</th>
+                                        <th>Refund Amount</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var order in Model)
+                                    {
+                                        <tr>
+                                            <td>@order.ReturnNo</td>
+                                            <td>@order.SalesOrder.InvoiceNo</td>
+                                            <td>@order.ReturnDate.ToShortDateString()</td>
+                                            <td>@order.Customer?.CustomerName</td>
+                                            <td>@order.TotalRefundAmount</td>
+                                            <td>
+                                                <a asp-action="CreateOrUpdate" asp-route-id="@order.Id">
+                                                    <i class="fas fa-edit" aria-hidden="true"></i>
+                                                </a>&nbsp;
+                                                <a href="@Url.Action("SalesReportByInvoiceNo", "Report", new { invoiceNo = order.SalesOrder.Id })">
+                                                    <i class="fas fa-file-pdf"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        $(function () {
+            $('#returnOrdersTable').DataTable({
+                "paging": true,
+                "searching": true,
+                "ordering": true
+            });
+        });
+    </script>
+}
