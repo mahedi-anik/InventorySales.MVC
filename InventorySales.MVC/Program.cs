@@ -29,7 +29,13 @@ builder.Configuration
     .AddEnvironmentVariables();
 
 // Add services to the container
-builder.Services.AddControllersWithViews();
+//builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.ReferenceHandler = System.Text.Json.Serialization.ReferenceHandler.Preserve;
+        options.JsonSerializerOptions.DefaultIgnoreCondition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull;
+    });
 //builder.Services.AddDbContext<DatabaseContext>(options =>
 //    options.UseSqlServer(builder.Configuration.GetConnectionString("conn")));
 builder.Services.AddDbContext<DatabaseContext>(options =>

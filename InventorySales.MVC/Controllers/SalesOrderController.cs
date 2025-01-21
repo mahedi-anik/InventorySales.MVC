@@ -308,7 +308,7 @@ namespace InventorySales.MVC.Controllers
                 }
 
                 // Get related data
-                var salesOrderDetails = await _salesOrderDetailsRepository.GetAllAsync(p => p.SalesOrder.InvoiceNo == invoiceNo);
+                var salesOrderDetails = await _salesOrderDetailsRepository.FindByInvoiceNoAsync(invoiceNo);
                 var billTransaction = (await _billTransactionRepository.GetAllAsync(bt => bt.InvoiceNo == invoiceNo)).FirstOrDefault();
 
                 // Return data to the front-end

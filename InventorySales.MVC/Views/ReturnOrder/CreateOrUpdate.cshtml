@@ -7,7 +7,6 @@
 <section class="content">
     <div class="container-fluid">
         <div class="row">
-            <!-- Basic Info Card -->
             <div class="col-md-12">
                 <div class="card card-info">
                     <div class="card-header">
@@ -15,442 +14,154 @@
                     </div>
                     <form asp-action="CreateOrUpdate" method="post">
                         <div class="card-body">
-                            <!-- Necessary Information Section -->
-                            <div class="mb-4">
-                                <div class="row">
 
-                                    <div class="col-md-6 col-lg-3 mb-3">
-                                        <div class="form-group">  
-                                            <input asp-for="ReturnOrder.SalesOrder.InvoiceNo" class="form-control" placeholder="Invoice no." id="searchInvoiceNo" />
-                                        </div>&nbsp;
-
-                                    </div>
-
-                                    <div class="col-md-6 col-lg-3 mb-3">
-                                        <button type="button" id="searchInvoiceBtn" class="btn btn-success">Search</button>
-                                    </div>
-
-                                </div>
-                                </div>
-                                <div class="mb-4">
-                                    <div class="row">
-                                        <input type="hidden" asp-for="ReturnOrder.Id" />
-                                        @if (Model.ReturnOrder.Id != 0)
-                                        {
-                                            <div class="col-md-6 col-lg-3 mb-3">
-                                                <div class="form-group">
-                                                    <label asp-for="ReturnOrder.SalesOrder.InvoiceNo" class="control-label">Invoice No</label>
-                                                    <input asp-for="ReturnOrder.SalesOrder.InvoiceNo" class="form-control" readonly />
-                                                </div>
-                                            </div>
-                                        }
-                                        <div class="col-md-6 col-lg-3 mb-3">
-                                            <div class="form-group">
-                                                <label asp-for="ReturnOrder.SalesOrder.OrderDate" class="control-label">Date</label>
-                                                <input asp-for="ReturnOrder.SalesOrder.OrderDate" class="form-control" type="date" />
-                                                <span asp-validation-for="ReturnOrder.SalesOrder.OrderDate" class="text-danger"></span>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6 col-lg-3 mb-3">
-                                            <div class="form-group">
-                                                <label asp-for="ReturnOrder.SalesOrder.CustomerId" class="control-label">Customer Name</label>
-                                                <select asp-for="ReturnOrder.SalesOrder.CustomerId" asp-items="@(new SelectList(Model.Customers, "Id", "CustomerName"))" class="form-control select2bs4" style="width: 100%;">
-                                                </select>
-                                                <span asp-validation-for="ReturnOrder.SalesOrder.CustomerId" class="text-danger"></span>
-                                            </div>
-                                        </div>
-                                        @* <div class="col-md-6 col-lg-3 mb-3">
-                                        <div class="form-group">
-                                        <label asp-for="ReturnOrder.SalesOrder.SalesmanId" class="control-label">Salesman</label>
-                                        <select asp-for="ReturnOrder.SalesOrder.SalesmanId" asp-items="@(new SelectList(Model.Salesmen, "Id", "SalesmanName"))" class="form-control select2bs4" style="width: 100%;">
-                                        </select>
-                                        <span asp-validation-for="ReturnOrder.SalesOrder.SalesmanId" class="text-danger"></span>
-                                        </div>
-                                        </div> *@
-                                        <div class="col-md-6 col-lg-3 mb-3">
-                                            <div class="form-group">
-                                                <label asp-for="ReturnOrder.SalesOrder.PaymentTypeId" class="control-label">Payment Type</label>
-                                                <select asp-for="ReturnOrder.SalesOrder.PaymentTypeId" asp-items="@(new SelectList(Model.PaymentTypes, "Id", "TypeName"))" class="form-control select2bs4" style="width: 100%;">
-                                                </select>
-                                                <span asp-validation-for="ReturnOrder.SalesOrder.PaymentTypeId" class="text-danger"></span>
-                                            </div>
-                                        </div>
+                            <!-- Basic Info: Invoice Search -->
+                            <div class="row">
+                                <div class="col-md-2">
+                                    <div class="form-group">
+                                        <input asp-for="ReturnOrder.SalesOrder.InvoiceNo" class="form-control" placeholder="Enter Invoice No." id="searchInvoiceNo" />
                                     </div>
                                 </div>
-
-                                <!-- Sales Items List Card -->
-                                <div class="mb-4">
-                                    <div class="card card-info">
-                                        <div class="card-header">
-                                            <h3 class="card-title">Sales Items List</h3>
-                                        </div>
-                                        <div class="card-body">
-                                            <div class="row mb-2">
-                                                <div class="col-12 d-flex justify-content-between align-items-center mb-3">
-                                                    <button type="button" id="addDetailBtn" class="btn btn-primary">
-                                                        <i class="fa fa-plus-circle" aria-hidden="true"></i> Add Item
-                                                    </button>
-                                                    <span id="availableStockContainer">
-                                                        <span style="font-weight:bold" class="available-stock-label">Available Stock: N/A</span>
-                                                    </span>
-
-                                                    <span id="totalAmountDisplay" class="float-right font-weight-bold">
-                                                        Total Amount: <b>৳</b>
-                                                        <input asp-for="ReturnOrder.SalesOrder.TotalAmount" style="border:none;font-weight:700;width:auto;display:inline;" class="form-control" type="number" step="0.01" readonly />
-                                                    </span>
-                                                </div>
-                                            </div>
-                                            <div id="detailsContainer">
-                                                @for (var i = 0; i < Model.ReturnOrderDetails.Count; i++)
-                                                {
-                                                    <div class="row detail-row mb-3">
-                                                        <div class="col-md-6 col-lg-3 mb-3">
-                                                            <div class="form-group">
-                                                                <label asp-for="ReturnOrderDetails[i].ProductId" class="control-label">Product Name</label>
-                                                                <select asp-for="ReturnOrderDetails[i].ProductId" asp-items="@(new SelectList(Model.Products, "Id", "ProductName"))" class="form-control select2bs4" style="width: 100%;">
-                                                                </select>
-                                                                <input type="hidden" name="SalesOrderDetails.Index" value="@i" />
-                                                                <span asp-validation-for="ReturnOrderDetails[i].ProductId" class="text-danger"></span>
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-md-6 col-lg-2 mb-3">
-                                                            <div class="form-group">
-                                                                <label asp-for="ReturnOrderDetails[i].ReturnQuantity" class="control-label">Quantity</label>
-                                                                <input asp-for="ReturnOrderDetails[i].ReturnQuantity" class="form-control" type="number" step="1" required />
-                                                                <span asp-validation-for="ReturnOrderDetails[i].ReturnQuantity" class="text-danger"></span>
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-md-6 col-lg-2 mb-3">
-                                                            <div class="form-group">
-                                                                <label asp-for="ReturnOrderDetails[i].UnitPrice" class="control-label">Unit Price</label>
-                                                                <input asp-for="ReturnOrderDetails[i].UnitPrice" class="form-control" type="number" step="0.01" required />
-                                                                <span asp-validation-for="ReturnOrderDetails[i].UnitPrice" class="text-danger"></span>
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-md-6 col-lg-2 mb-3">
-                                                            <div class="form-group">
-                                                                <label asp-for="ReturnOrderDetails[i].Id" class="control-label">Discount</label>
-                                                                <input asp-for="ReturnOrderDetails[i].Id" class="form-control" type="number" step="0.01" value="0" />
-                                                                <span asp-validation-for="ReturnOrderDetails[i].Id" class="text-danger"></span>
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-md-6 col-lg-2 mb-3">
-                                                            <div class="form-group">
-                                                                <label asp-for="ReturnOrderDetails[i].Id" class="control-label">Total Price</label>
-                                                                <input asp-for="ReturnOrderDetails[i].Id" class="form-control" type="number" step="0.01" readonly />
-                                                                <span asp-validation-for="ReturnOrderDetails[i].Id" class="text-danger"></span>
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-md-6 col-lg-1 mb-3 d-flex align-items-end">
-                                                            <div class="form-group">
-                                                                <button type="button" class="btn btn-danger remove-detail-btn">
-                                                                    <i class="fa fa-trash"></i>
-                                                                </button>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                }
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- Billing Info Card -->
-                                <div class="mb-4">
-                                    <div class="card card-info">
-                                        <div class="card-header">
-                                            <h3 class="card-title">Billing Information</h3>
-                                        </div>
-                                        <div class="card-body">
-                                            <div class="row">
-                                                <div class="col-md-6 col-lg-3 mb-3">
-                                                    <span id="previousDue">
-                                                        <span style="font-weight:bold" class="previousDue-label">Previous Due: N/A</span>
-                                                    </span>
-                                                </div>
-                                            </div>
-                                            <div class="row">
-                                                <div class="col-md-6 col-lg-3 mb-3">
-                                                    <div class="form-group">
-                                                        <label asp-for="ReturnOrder.TotalRefundAmount" class="control-label">Total Amount</label>
-                                                        <input asp-for="ReturnOrder.TotalRefundAmount" class="form-control" readonly />
-                                                    </div>
-                                                </div>
-                                                <div class="col-md-6 col-lg-3 mb-3">
-                                                    <div class="form-group">
-                                                        <label class="control-label">Discount</label>
-                                                        <input asp-for="ReturnOrder.TotalRefundAmount" type="number" class="form-control" id="receiveAmount" />
-                                                    </div>
-                                                </div>
-                                                <div class="col-md-6 col-lg-3 mb-3">
-                                                    <div class="form-group">
-                                                        <label class="control-label">Receive Amount</label>
-                                                        <input asp-for="ReturnOrder.TotalRefundAmount" type="number" class="form-control" id="receiveAmount" />
-                                                    </div>
-                                                </div>
-                                                <div class="col-md-6 col-lg-3 mb-3">
-                                                    <div class="form-group">
-                                                        <label class="control-label">Due Amount</label>
-                                                        <input type="number" class="form-control" id="dueAmount" readonly />
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- Submit Button -->
-                                <div class="card-footer">
-                                    <button type="submit" class="btn btn-success">Save</button>
-                                    <a href="@Url.Action("Index")" class="btn btn-secondary">Cancel</a>
+                                <div class="col-md-2">
+                                    <button type="button" id="searchInvoiceBtn" class="btn btn-success w-100">Search</button>
                                 </div>
                             </div>
+
+                            <!-- Sales Order and Bill Transaction Info in a Single Row -->
+                            <div class="row" id="orderBillInfo" style="display:none;">
+                                <div class="col-md-12">
+                                    <div class="form-row">
+                                        <!-- Sales Order Info -->
+                                        <div class="col-md-2">
+                                            <div class="form-group">
+                                                <label for="customerName">Customer</label>
+                                                <input type="text" class="form-control" id="customerName" readonly />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <div class="form-group">
+                                                <label for="salesmanName">Salesman</label>
+                                                <input type="text" class="form-control" id="salesmanName" readonly />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-1">
+                                            <div class="form-group">
+                                                <label for="totalAmount">Total Bill</label>
+                                                <input type="text" class="form-control" id="totalAmount" readonly />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <div class="form-group">
+                                                <label for="totalDiscount">Total Discount</label>
+                                                <input type="text" class="form-control" id="totalDiscount" readonly />
+                                            </div>
+                                        </div>
+
+                                        <!-- Bill Transaction Info -->
+                                        <div class="col-md-2">
+                                            <div class="form-group">
+                                                <label for="billNo">Bill No</label>
+                                                <input type="text" class="form-control" id="billNo" readonly />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-1">
+                                            <div class="form-group">
+                                                <label for="billAmount">Receive</label>
+                                                <input type="text" class="form-control" id="billAmount" readonly />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <div class="form-group">
+                                                <label for="remarks">Remarks</label>
+                                                <input type="text" class="form-control" id="remarks" readonly />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Sales Order Details Table -->
+                            <div id="salesOrderDetails" style="display:none;">
+                                <h4>Sales Order Details:</h4>
+                                <table class="table table-success table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Product Name</th>
+                                            <th>Quantity</th>
+                                            <th>Unit Price</th>
+                                            <th>Discount</th>
+                                            <th>Total Price</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="salesOrderDetailsBody"></tbody>
+                                </table>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="card-footer text-right">
+                                <button type="submit" class="btn btn-success">Save</button>
+                                <a href="@Url.Action("Index")" class="btn btn-secondary">Cancel</a>
+                            </div>
+                        </div>
                     </form>
                 </div>
             </div>
         </div>
     </div>
 </section>
+
 @section Scripts {
-
     <script>
-        $(document).ready(function () {
-            // Initialize Select2
-            $('.select2bs4').select2({
-                theme: 'bootstrap4'
-            });
-            // Fetch SellingPrice on product selection and auto-fill Unit Price
-            $(document).on('change', 'select[name$=".ProductId"]', function () {
-                var $row = $(this).closest('.row');
-                var productId = $(this).val();
-
-                if (productId) {
-                    $.ajax({
-                        url: '/SalesOrder/GetSellingPrice',
-                        type: 'GET',
-                        data: { productId: productId },
-                        success: function (data) {
-                            if (data && data.sellingPrice) {
-                                $row.find('input[name$=".UnitPrice"]').val(data.sellingPrice.toFixed(2));
-                                updateRowTotalPrice($row);
-                            }
-                        },
-                        error: function () {
-                            console.log('Error fetching SellingPrice.');
-                        }
-                    });
-                }
-            });
-
-            // Add new detail row
-            $('#addDetailBtn').on('click', function () {
-                var index = $('#detailsContainer .detail-row').length;
-                var newDetailHtml = `
-                                <div class="row detail-row" data-row-index="${index}">
-                                    <div class="col-md-3">
-                                        <div class="form-group">
-                                            <label for="SalesOrderDetails_${index}__ProductId" class="control-label">Product Name</label>
-                                            <select id="SalesOrderDetails_${index}__ProductId" name="SalesOrderDetails[${index}].ProductId" class="form-control select2bs4" style="width: 100%;" required>
-                                                <option value="">Select Product</option>
-        @foreach (var product in Model.Products)
-        {
-                                                        <option value="@product.Id">@product.ProductName</option>
-        }
-                                            </select>
-                                            <span class="text-danger"></span>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-2">
-                                        <div class="form-group">
-                                            <label for="SalesOrderDetails_${index}__Quantity" class="control-label">Quantity</label>
-                                            <input id="SalesOrderDetails_${index}__Quantity" name="SalesOrderDetails[${index}].Quantity" type="number" step="1" class="form-control" required />
-                                            <span class="text-danger"></span>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-2">
-                                        <div class="form-group">
-                                            <label for="SalesOrderDetails_${index}__UnitPrice" class="control-label">Unit Price</label>
-                                            <input id="SalesOrderDetails_${index}__UnitPrice" name="SalesOrderDetails[${index}].UnitPrice" type="number" step="0.01" class="form-control" required />
-                                            <span class="text-danger"></span>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-2">
-                                        <div class="form-group">
-                                            <label for="SalesOrderDetails_${index}__Discount" class="control-label">Discount</label>
-                                                    <input id="SalesOrderDetails_${index}__Discount" name="SalesOrderDetails[${index}].Discount" type="number" step="0.01" value="0" class="form-control" />
-                                            <span class="text-danger"></span>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-2">
-                                        <div class="form-group">
-                                            <label for="SalesOrderDetails_${index}__TotalPrice" class="control-label">Total Price</label>
-                                            <input id="SalesOrderDetails_${index}__TotalPrice" name="SalesOrderDetails[${index}].TotalPrice" type="number" step="0.01" class="form-control" readonly />
-                                            <span class="text-danger"></span>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-1 d-flex align-items-end">
-                                        <div class="form-group">
-                                            <button type="button" class="btn btn-danger remove-detail-btn">
-                                                <i class="fas fa-trash" aria-hidden="true"></i>
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>`;
-                $('#detailsContainer').append(newDetailHtml);
-                // Reinitialize Select2 on newly added elements
-                $('.select2bs4').select2({
-                    theme: 'bootstrap4'
-                });
-            });
-
-            // Remove detail row
-            $(document).on('click', '.remove-detail-btn', function () {
-                $(this).closest('.detail-row').remove();
-                updateTotalAmount();
-            });
-
-            // Update total price for each row
-            $(document).on('input', 'input[name$=".Quantity"], input[name$=".UnitPrice"], input[name$=".Discount"]', function () {
-                var $row = $(this).closest('.detail-row');
-                var quantity = parseFloat($row.find('input[name$=".Quantity"]').val()) || 0;
-                var unitPrice = parseFloat($row.find('input[name$=".UnitPrice"]').val()) || 0;
-                var discount = parseFloat($row.find('input[name$=".Discount"]').val()) || 0;
-                var totalPrice = (quantity * unitPrice) - discount;
-                $row.find('input[name$=".TotalPrice"]').val(totalPrice.toFixed(2));
-                updateTotalAmount();
-            });
-
-            // Update total amount based on all detail rows
-            function updateTotalAmount() {
-                var totalAmount = 0;
-                $('#detailsContainer .detail-row').each(function () {
-                    var totalPrice = parseFloat($(this).find('input[name$=".TotalPrice"]').val()) || 0;
-                    totalAmount += totalPrice;
-                });
-                $('input[name="SalesOrder.TotalAmount"]').val(totalAmount.toFixed(2));
+        document.getElementById('searchInvoiceBtn').addEventListener('click', function () {
+            const invoiceNo = document.getElementById('searchInvoiceNo').value;
+            if (!invoiceNo) {
+                alert("Please enter an Invoice Number.");
+                return;
             }
 
-            // Billing calculation
-            $(document).on('input', '#receiveAmount', function () {
-                // Parse the total amount, total discount, and receive amount values as floats
-                var totalAmount = parseFloat($('input[name="SalesOrder.TotalAmount"]').val()) || 0;
-                var totalDiscount = parseFloat($('input[name="SalesOrder.TotalDiscount"]').val()) || 0;
-                var receiveAmount = parseFloat($(this).val()) || 0;
+            fetch(`/SalesOrder/SearchByInvoiceNo?invoiceNo=${invoiceNo}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        // Show the info sections
+                        document.getElementById('orderBillInfo').style.display = 'flex';
+                        document.getElementById('salesOrderDetails').style.display = 'block';
 
-                // Calculate the net amount after discount
-                var netAmount = totalAmount - totalDiscount;
+                        // Bind SalesOrder information
+                        document.getElementById('customerName').value = data.salesOrder.customer.customerName;
+                        document.getElementById('salesmanName').value = data.salesOrder.salesman.salesmanName;
+                        document.getElementById('totalAmount').value = data.salesOrder.totalAmount;
+                        document.getElementById('totalDiscount').value = data.salesOrder.totalDiscount;
 
-                // Calculate due amount based on net amount and received amount
-                var dueAmount = netAmount - receiveAmount;
+                        // Bind BillTransaction information
+                        document.getElementById('billNo').value = data.billTransaction.billNo;
+                        document.getElementById('billAmount').value = data.billTransaction.billAmount;
+                        document.getElementById('remarks').value = data.billTransaction.remarks;
 
-                // Update the due or return amount fields
-                if (dueAmount >= 0) {
-                    $('#dueAmount').val(dueAmount.toFixed(2));
-                    $('#returnAmount').val(0);
-                } else {
-                    $('#dueAmount').val(0);
-                    $('#returnAmount').val(Math.abs(dueAmount).toFixed(2));
-                }
-            });
+                        // Clear previous rows in SalesOrderDetails table
+                        const salesOrderDetailsBody = document.getElementById('salesOrderDetailsBody');
+                        salesOrderDetailsBody.innerHTML = '';
 
-
-            // Update product select based on selection
-            $(document).on('change', '[name^="SalesOrderDetails"][name$="ProductId"]', function () {
-                const productId = $(this).val();
-                if (productId) {
-                    $.ajax({
-                        url: '@Url.Action("GetAvailableStock")',
-                        type: 'GET',
-                        data: { productId: productId },
-                        success: function (response) {
-                            if (response && response.stock) {
-                                $('#availableStockContainer .available-stock-label').text('Available Stock: ' + response.stock);
-                            } else {
-                                $('#availableStockContainer .available-stock-label').text('Available Stock: N/A');
-                            }
-                        },
-                        error: function () {
-                            $('#availableStockContainer .available-stock-label').text('Error fetching stock');
-                        }
-                    });
-                }
-            });
-
-            // Previous Due select based on selection
-            $(document).on('change', '[name^="SalesOrder"][name$="CustomerId"]', function () {
-                const customerId = $(this).val(); // Get selected customer ID
-                if (customerId) {
-                    // Make AJAX request to fetch previous due if a customer is selected
-                    $.ajax({
-                        url: '@Url.Action("CustomerDue")',
-                        type: 'GET',
-                        data: { customerId: customerId },
-                        success: function (response) {
-                            if (response && response.due !== undefined) {
-                                $('#previousDue .previousDue-label').text('Previous Due: ' + response.due);
-                            } else {
-                                $('#previousDue .previousDue-label').text('Previous Due: N/A');
-                            }
-                        },
-                        error: function () {
-                            $('#previousDue .previousDue-label').text('Error fetching due');
-                        }
-                    });
-                } else {
-                    // If no customer is selected, show "N/A"
-                    $('#previousDue .previousDue-label').text('Previous Due: N/A');
-                }
-            });
-
-
+                        // Loop through and add SalesOrderDetails to the table
+                        data.salesOrder.salesOrderDetails.$values.forEach(detail => {
+                            const row = document.createElement('tr');
+                            row.innerHTML = `
+                                        <td>${detail.product.productName}</td>
+                                        <td>${detail.quantity}</td>
+                                        <td>${detail.unitPrice}</td>
+                                        <td>${detail.discount}</td>
+                                        <td>${detail.totalPrice}</td>
+                                    `;
+                            salesOrderDetailsBody.appendChild(row);
+                        });
+                    } else {
+                        alert('Invoice number not found.');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Error fetching data.');
+                });
         });
     </script>
-
-
-
 }
-<script>
-    document.getElementById('searchInvoiceBtn').addEventListener('click', function () {
-        const invoiceNo = document.getElementById('searchInvoiceNo').value;
-        if (!invoiceNo) {
-            alert("Please enter an Invoice Number.");
-            return;
-        }
-
-        fetch(`/SalesOrder/SearchByInvoiceNo?invoiceNo=${invoiceNo}`)
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    // Bind data to the form fields
-                    document.getElementById('SalesOrder_CustomerId').value = data.salesOrder.customerId;
-                    document.getElementById('SalesOrder_OrderDate').value = data.salesOrder.orderDate;
-                    document.getElementById('SalesOrder_PaymentTypeId').value = data.salesOrder.paymentTypeId;
-
-                    // Bind SalesOrderDetails
-                    const detailsTable = document.getElementById('salesOrderDetailsTable');
-                    detailsTable.innerHTML = ""; // Clear existing rows
-                    data.salesOrderDetails.forEach(detail => {
-                        const row = `<tr>
-                            <td>${detail.productName}</td>
-                            <td>${detail.quantity}</td>
-                            <td>${detail.unitPrice}</td>
-                            <td>${detail.totalPrice}</td>
-                        </tr>`;
-                        detailsTable.innerHTML += row;
-                    });
-
-                    // Bind BillTransaction
-                    if (data.billTransaction) {
-                        document.getElementById('BillTransaction_BillNo').value = data.billTransaction.billNo;
-                        document.getElementById('BillTransaction_BillAmount').value = data.billTransaction.billAmount;
-                    }
-                } else {
-                    alert(data.message || "Failed to fetch sales order data.");
-                }
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                alert("An error occurred while fetching sales order data.");
-            });
-    });
-</script>

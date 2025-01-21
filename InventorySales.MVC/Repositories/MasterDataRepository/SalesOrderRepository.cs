@@ -16,7 +16,11 @@ namespace InventorySales.MVC.Repositories.MasterDataRepository
 
         public async Task<SalesOrder> FindByInvoiceNoAsync(string invoiceNo)
         {
-            return await _context.SalesOrders.FirstOrDefaultAsync(s => s.InvoiceNo == invoiceNo);
+            return await _context.SalesOrders
+                 .Include(p => p.Customer)
+                 .Include(p => p.Salesman)
+                 .Include(p => p.PaymentType)
+                 .FirstOrDefaultAsync(p => p.InvoiceNo==invoiceNo);
         }
 
         public async Task<List<SalesOrder>> GetAllWithRelatedDataAsync()
