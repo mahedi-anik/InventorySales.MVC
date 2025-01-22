@@ -42,7 +42,7 @@
                                     {
                                         <tr>
                                             <td>@order.ReturnNo</td>
-                                            <td>@order.SalesOrder.InvoiceNo</td>
+                                            <td>@order.SalesOrder?.InvoiceNo</td>
                                             <td>@order.ReturnDate.ToShortDateString()</td>
                                             <td>@order.Customer?.CustomerName</td>
                                             <td>@order.TotalRefundAmount</td>

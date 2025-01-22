@@ -5,7 +5,7 @@ namespace InventorySales.MVC.Models.MasterData
 {
     public class Refund : AuditTrailBase
     {
-        public string RefundNo { get; set; }
+        public string? RefundNo { get; set; }
         public string? ReturnNo { get; set; }
         public int? ReturnOrderId { get; set; }
         [ForeignKey(nameof(ReturnOrderId))]

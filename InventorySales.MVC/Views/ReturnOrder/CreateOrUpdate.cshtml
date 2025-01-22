@@ -81,6 +81,16 @@
                                                             <input type="text" class="form-control" id="remarks" readonly />
                                                         </div>
                                                     </div>
+                                                    <div class="col-md-1" style="display:none;">
+                                                        <div class="form-group">
+                                                            <input asp-for="ReturnOrder.CustomerId" type="text" class="form-control" id="customerId" readonly />
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-1" style="display:none;">
+                                                        <div class="form-group">
+                                                            <input asp-for="ReturnOrder.SalesOrderId" type="text" class="form-control" id="salesOrderId" readonly />
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
@@ -107,40 +117,9 @@
                             <!-- Necessary Return Information Section -->
                             <div class="mb-4">
                                 <div class="row">
-                                    <input type="hidden" asp-for="ReturnOrder.Id" />
-                                    @if (Model.ReturnOrder.Id != 0)
-                                    {
-                                        <div class="col-md-6 col-lg-3 mb-3">
-                                            <div class="form-group">
-                                                <label asp-for="ReturnOrder.ReturnNo" class="control-label">Return No</label>
-                                                <input asp-for="ReturnOrder.ReturnNo" class="form-control" readonly />
-                                            </div>
-                                        </div>
-                                    }
-                                    <div class="col-md-6 col-lg-3 mb-3">
-                                        <div class="form-group">
-                                            <label asp-for="ReturnOrder.ReturnDate" class="control-label">Date</label>
-                                            <input asp-for="ReturnOrder.ReturnDate" class="form-control" type="date" />
-                                            <span asp-validation-for="ReturnOrder.ReturnDate" class="text-danger"></span>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6 col-lg-3 mb-3">
-                                        <div class="form-group">
-                                            <label asp-for="ReturnOrder.CustomerId" class="control-label">Customer Name</label>
-                                            <select asp-for="ReturnOrder.CustomerId" asp-items="@(new SelectList(Model.Customers, "Id", "CustomerName"))" class="form-control select2bs4" style="width: 100%;">
-                                            </select>
-                                            <span asp-validation-for="ReturnOrder.CustomerId" class="text-danger"></span>
-                                        </div>
-                                    </div>
                                     
-                                    <div class="col-md-6 col-lg-3 mb-3">
-                                        <div class="form-group">
-                                            <label asp-for="ReturnOrder.PaymentTypeId" class="control-label">Payment Type</label>
-                                            <select asp-for="ReturnOrder.PaymentTypeId" asp-items="@(new SelectList(Model.PaymentTypes, "Id", "TypeName"))" class="form-control select2bs4" style="width: 100%;">
-                                            </select>
-                                            <span asp-validation-for="ReturnOrder.PaymentTypeId" class="text-danger"></span>
-                                        </div>
-                                    </div>
+                                    
+                                    
                                 </div>
                             </div>
 
@@ -151,12 +130,36 @@
                                         <h3 class="card-title">Return Items List</h3>
                                     </div>
                                     <div class="card-body">
-                                        <div class="row mb-2">
+                                        <div class="row mb-4">
+                                            <input type="hidden" asp-for="ReturnOrder.Id" />
+                                            @if (Model.ReturnOrder.Id != 0)
+                                            {
+                                                <div class="col-md-6 col-lg-3 mb-3">
+                                                    <div class="form-group">
+                                                        <label asp-for="ReturnOrder.ReturnNo" class="control-label">Return No</label>
+                                                        <input asp-for="ReturnOrder.ReturnNo" class="form-control" readonly />
+                                                    </div>
+                                                </div>
+                                            }
+                                            <div class="col-md-6 col-lg-3 mb-3">
+                                                <div class="form-group">
+                                                    <input asp-for="ReturnOrder.ReturnDate" class="form-control" type="date" />
+                                                    <span asp-validation-for="ReturnOrder.ReturnDate" class="text-danger"></span>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6 col-lg-3 mb-3">
+                                                <div class="form-group">
+                                                    <select asp-for="ReturnOrder.PaymentTypeId" asp-items="@(new SelectList(Model.PaymentTypes, "Id", "TypeName"))" class="form-control select2bs4" style="width: 100%;">
+                                                    </select>
+                                                    <span asp-validation-for="ReturnOrder.PaymentTypeId" class="text-danger"></span>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6 col-lg-3 mb-3">
                                             <div class="col-12 d-flex justify-content-between align-items-center mb-3">
                                                 <button type="button" id="addDetailBtn" class="btn btn-primary">
                                                     <i class="fa fa-plus-circle" aria-hidden="true"></i> Add Item
                                                 </button>
-                                                
+                                            </div>
                                             </div>
                                         </div>
                                         <div id="detailsContainer">
@@ -265,6 +268,8 @@
 
                         // Bind SalesOrder information
                         document.getElementById('customerName').value = data.salesOrder.customer.customerName;
+                        document.getElementById('customerId').value = data.salesOrder.customer.id;
+                        document.getElementById('salesOrderId').value = data.salesOrder.id;
                         document.getElementById('salesmanName').value = data.salesOrder.salesman.salesmanName;
                         document.getElementById('totalAmount').value = data.salesOrder.totalAmount;
                         document.getElementById('totalDiscount').value = data.salesOrder.totalDiscount;
@@ -340,8 +345,8 @@
                                             </div>
                                     <div class="col-md-2">
                                         <div class="form-group">
-                                                    <label for="ReturnOrderDetails_${index}__Quantity" class="control-label">Quantity</label>
-                                                            <input id="ReturnOrderDetails_${index}__Quantity" name="ReturnOrderDetails[${index}].Quantity" type="number" step="1" class="form-control" required />
+                                                            <label for="ReturnOrderDetails_${index}__ReturnQuantity" class="control-label">Quantity</label>
+                                                                            <input id="ReturnOrderDetails_${index}__ReturnQuantity" name="ReturnOrderDetails[${index}].ReturnQuantity" type="number" step="1" class="form-control" required />
                                             <span class="text-danger"></span>
                                         </div>
                                     </div>
@@ -382,9 +387,9 @@
             });
 
             // Update total price for each row
-            $(document).on('input', 'input[name$=".Quantity"], input[name$=".UnitPrice"]', function () {
+            $(document).on('input', 'input[name$=".ReturnQuantity"], input[name$=".UnitPrice"]', function () {
                 var $row = $(this).closest('.detail-row');
-                var quantity = parseFloat($row.find('input[name$=".Quantity"]').val()) || 0;
+                var quantity = parseFloat($row.find('input[name$=".ReturnQuantity"]').val()) || 0;
                 var unitPrice = parseFloat($row.find('input[name$=".UnitPrice"]').val()) || 0;
                 var totalPrice = (quantity * unitPrice);
                 $row.find('input[name$=".TotalPrice"]').val(totalPrice.toFixed(2));
@@ -398,80 +403,10 @@
                     var totalPrice = parseFloat($(this).find('input[name$=".TotalPrice"]').val()) || 0;
                     totalAmount += totalPrice;
                 });
-                $('input[name="SalesOrder.TotalAmount"]').val(totalAmount.toFixed(2));
+                $('input[name="ReturnOrder.TotalRefundAmount"]').val(totalAmount.toFixed(2));
             }
 
-            // Billing calculation
-            $(document).on('input', '#receiveAmount', function () {
-                // Parse the total amount, total discount, and receive amount values as floats
-                var totalAmount = parseFloat($('input[name="SalesOrder.TotalAmount"]').val()) || 0;
-                var totalDiscount = parseFloat($('input[name="SalesOrder.TotalDiscount"]').val()) || 0;
-                var receiveAmount = parseFloat($(this).val()) || 0;
-
-                // Calculate the net amount after discount
-                var netAmount = totalAmount - totalDiscount;
-
-                // Calculate due amount based on net amount and received amount
-                var dueAmount = netAmount - receiveAmount;
-
-                // Update the due or return amount fields
-                if (dueAmount >= 0) {
-                    $('#dueAmount').val(dueAmount.toFixed(2));
-                    $('#returnAmount').val(0);
-                } else {
-                    $('#dueAmount').val(0);
-                    $('#returnAmount').val(Math.abs(dueAmount).toFixed(2));
-                }
-            });
-
-
-            // Update product select based on selection
-            $(document).on('change', '[name^="SalesOrderDetails"][name$="ProductId"]', function () {
-                const productId = $(this).val();
-                if (productId) {
-                    $.ajax({
-                        url: '@Url.Action("GetAvailableStock")',
-                        type: 'GET',
-                        data: { productId: productId },
-                        success: function (response) {
-                            if (response && response.stock) {
-                                $('#availableStockContainer .available-stock-label').text('Available Stock: ' + response.stock);
-                            } else {
-                                $('#availableStockContainer .available-stock-label').text('Available Stock: N/A');
-                            }
-                        },
-                        error: function () {
-                            $('#availableStockContainer .available-stock-label').text('Error fetching stock');
-                        }
-                    });
-                }
-            });
-
-            // Previous Due select based on selection
-            $(document).on('change', '[name^="SalesOrder"][name$="CustomerId"]', function () {
-                const customerId = $(this).val(); // Get selected customer ID
-                if (customerId) {
-                    // Make AJAX request to fetch previous due if a customer is selected
-                    $.ajax({
-                        url: '@Url.Action("CustomerDue")',
-                        type: 'GET',
-                        data: { customerId: customerId },
-                        success: function (response) {
-                            if (response && response.due !== undefined) {
-                                $('#previousDue .previousDue-label').text('Previous Due: ' + response.due);
-                            } else {
-                                $('#previousDue .previousDue-label').text('Previous Due: N/A');
-                            }
-                        },
-                        error: function () {
-                            $('#previousDue .previousDue-label').text('Error fetching due');
-                        }
-                    });
-                } else {
-                    // If no customer is selected, show "N/A"
-                    $('#previousDue .previousDue-label').text('Previous Due: N/A');
-                }
-            });
+            
 
 
         });
