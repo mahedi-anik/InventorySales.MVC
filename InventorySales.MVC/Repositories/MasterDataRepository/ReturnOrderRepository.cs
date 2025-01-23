@@ -17,7 +17,6 @@ namespace InventorySales.MVC.Repositories.MasterDataRepository
         public async Task<List<ReturnOrder>> GetAllWithRelatedDataAsync()
         {
             return await _context.ReturnOrders
-              .Include(p => p.SalesOrder)
               .Include(p => p.Customer)
               .Where(p => p.IsActive)
               .OrderByDescending(p => p.ReturnDate)

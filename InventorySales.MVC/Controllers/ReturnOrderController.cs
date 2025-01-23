@@ -19,6 +19,7 @@ namespace InventorySales.MVC.Controllers
         private readonly IDropdownRepository _dropdownRepository;
         private readonly ILogger<ReturnOrderController> _logger;
         private readonly DatabaseContext _context;
+        private readonly ICustomerRepository _customerRepository;
 
         #endregion
 
@@ -30,7 +31,8 @@ namespace InventorySales.MVC.Controllers
             IBillTransactionRepository billTransactionRepository,
             IDropdownRepository dropdownRepository,
             ILogger<ReturnOrderController> logger,
-            DatabaseContext context
+            DatabaseContext context,
+            ICustomerRepository customerRepository
             )
         {
             _returnOrderRepository = returnOrderRepository;
@@ -39,6 +41,7 @@ namespace InventorySales.MVC.Controllers
             _dropdownRepository = dropdownRepository;
             _logger = logger;
             _context = context;
+            _customerRepository = customerRepository;
         }
 
         #endregion
@@ -97,6 +100,7 @@ namespace InventorySales.MVC.Controllers
             var currentUserName = User.Identity.Name;
             try
             {
+                
                 if (viewModel.ReturnOrder.Id == 0)
                 {
                     // Creating a new Return Order

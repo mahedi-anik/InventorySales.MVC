@@ -30,10 +30,10 @@
                                 <thead>
                                     <tr>
                                         <th>Return No</th>
-                                        <th>Invoice No</th>
                                         <th>Return Date</th>
                                         <th>Customer</th>
                                         <th>Refund Amount</th>
+                                        <th>Remarks</th>
                                         <th></th>
                                     </tr>
                                 </thead>
@@ -42,15 +42,15 @@
                                     {
                                         <tr>
                                             <td>@order.ReturnNo</td>
-                                            <td>@order.SalesOrder?.InvoiceNo</td>
                                             <td>@order.ReturnDate.ToShortDateString()</td>
                                             <td>@order.Customer?.CustomerName</td>
                                             <td>@order.TotalRefundAmount</td>
+                                            <td>@order.Remarks</td>
                                             <td>
                                                 <a asp-action="CreateOrUpdate" asp-route-id="@order.Id">
                                                     <i class="fas fa-edit" aria-hidden="true"></i>
                                                 </a>&nbsp;
-                                                <a href="@Url.Action("SalesReportByInvoiceNo", "Report", new { invoiceNo = order.SalesOrder.Id })">
+                                                <a href="@Url.Action("SalesReportByInvoiceNo", "Report", new { invoiceNo = order.ReturnNo })">
                                                     <i class="fas fa-file-pdf"></i>
                                                 </a>
                                             </td>
