@@ -1,4 +1,4 @@
-﻿CREATE PROCEDURE DateWiseExpense 
+﻿CREATE OR ALTER PROCEDURE DateWiseExpense 
     @StartDate DATE,
     @EndDate DATE
 AS

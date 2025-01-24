@@ -1,4 +1,4 @@
-﻿CREATE PROCEDURE GenerateChallanNo
+﻿CREATE OR ALTER PROCEDURE GenerateChallanNo
 AS
 BEGIN
     DECLARE @prefix NVARCHAR(10) = 'CN-';

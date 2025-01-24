@@ -16,6 +16,24 @@
     <Content Remove="wwwroot\Reports\DateWiseIndividualHeadExpenseReport.rdlc" />
   </ItemGroup>
   <ItemGroup>
+    <None Remove="Models\StoredProcedure\CustomersDue.sql" />
+    <None Remove="Models\StoredProcedure\DateWiseExpense.sql" />
+    <None Remove="Models\StoredProcedure\DateWiseIndiviualHeadExpense.sql" />
+    <None Remove="Models\StoredProcedure\DateWiseIndiviualTypeExpense.sql" />
+    <None Remove="Models\StoredProcedure\DateWisePurchase.sql" />
+    <None Remove="Models\StoredProcedure\GenerateBillNo.sql" />
+    <None Remove="Models\StoredProcedure\GenerateChallanNo.sql" />
+    <None Remove="Models\StoredProcedure\GenerateInvoiceNo.sql" />
+    <None Remove="Models\StoredProcedure\GenerateRefundNo.sql" />
+    <None Remove="Models\StoredProcedure\GenerateReturnNo.sql" />
+    <None Remove="Models\StoredProcedure\GetBillDetailsByBillNo.sql" />
+    <None Remove="Models\StoredProcedure\GetPurchaseOrderDetailsByChallanNo.sql" />
+    <None Remove="Models\StoredProcedure\GetSalesOrderDetailsByInvoiceNo.sql" />
+    <None Remove="Models\StoredProcedure\GetStockRegister.sql" />
+    <None Remove="Models\StoredProcedure\InWords.sql" />
+    <None Remove="Models\StoredProcedure\StockRegister.sql" />
+  </ItemGroup>
+  <ItemGroup>
     <Content Include="wwwroot\Reports\BillReceiveReport.rdlc" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="wwwroot\Reports\PurchaseOrderReport.rdlc" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="wwwroot\Reports\SalesOrderReport.rdlc" CopyToOutputDirectory="PreserveNewest" />
@@ -25,6 +43,53 @@
     <Content Include="wwwroot\Reports\DateWiseExpenseReport.rdlc" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="wwwroot\Reports\DateWiseIndividualTypeExpenseReport.rdlc" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="wwwroot\Reports\DateWiseIndividualHeadExpenseReport.rdlc" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Models\StoredProcedure\CustomersDue.sql">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Models\StoredProcedure\DateWiseExpense.sql">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Models\StoredProcedure\DateWiseIndiviualHeadExpense.sql">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Models\StoredProcedure\DateWiseIndiviualTypeExpense.sql">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Models\StoredProcedure\DateWisePurchase.sql">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Models\StoredProcedure\GenerateBillNo.sql">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Models\StoredProcedure\GenerateChallanNo.sql">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Models\StoredProcedure\GenerateInvoiceNo.sql">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Models\StoredProcedure\GenerateRefundNo.sql">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Models\StoredProcedure\GenerateReturnNo.sql">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Models\StoredProcedure\GetBillDetailsByBillNo.sql">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Models\StoredProcedure\GetPurchaseOrderDetailsByChallanNo.sql">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Models\StoredProcedure\GetStockRegister.sql">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Models\StoredProcedure\InWords.sql">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Models\StoredProcedure\StockRegister.sql">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="AspNetCore.Reporting" Version="2.1.0" />
@@ -40,6 +105,11 @@
     <PackageReference Include="Serilog.Sinks.MSSqlServer" Version="6.6.1" />
     <PackageReference Include="System.CodeDom" Version="7.0.0" />
     <PackageReference Include="System.Data.SqlClient" Version="4.8.6" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Models\StoredProcedure\GetSalesOrderDetailsByInvoiceNo.sql">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
     <Compile Update="Models\ReportsDataSet\ExpenseDataSet.Designer.cs">

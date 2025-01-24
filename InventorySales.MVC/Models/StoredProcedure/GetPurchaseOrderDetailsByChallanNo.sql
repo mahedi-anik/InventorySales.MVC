@@ -1,4 +1,4 @@
-﻿CREATE PROCEDURE GetPurchaseOrderDetailsByChallanNo
+﻿CREATE OR ALTER PROCEDURE GetPurchaseOrderDetailsByChallanNo
     @ChallanNo NVARCHAR(50)
 AS
 BEGIN

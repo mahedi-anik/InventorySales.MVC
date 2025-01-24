@@ -1,4 +1,4 @@
-﻿CREATE PROCEDURE DateWisePurchase
+﻿CREATE OR ALTER PROCEDURE DateWisePurchase
     @StartDate DATE,
     @EndDate DATE
 AS

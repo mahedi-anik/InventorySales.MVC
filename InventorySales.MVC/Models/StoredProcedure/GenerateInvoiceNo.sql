@@ -1,4 +1,4 @@
-﻿CREATE PROCEDURE GenerateInvoiceNo
+﻿CREATE OR ALTER PROCEDURE GenerateInvoiceNo
 AS
 BEGIN
     DECLARE @prefix NVARCHAR(10) = 'IN-';

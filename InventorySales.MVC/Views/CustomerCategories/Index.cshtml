@@ -1,4 +1,8 @@
-﻿@model IEnumerable<InventorySales.MVC.Models.MasterData.CustomerCategory>
+﻿@using Microsoft.AspNetCore.Authorization
+@inject IAuthorizationService AuthorizationService
+@using InventorySales.MVC.Constants
+
+@model IEnumerable<InventorySales.MVC.Models.MasterData.CustomerCategory>
 
 @{
     ViewData["Title"] = "Customer Categories";
@@ -12,7 +16,10 @@
                     <div class="card-header">
                         <h3 class="card-title">
                             Customer Categories &nbsp;
+                            @if ((AuthorizationService.AuthorizeAsync(User, Permissions.CustomerCategories.Create)).Result.Succeeded)
+{
                             <a asp-action="CreateOrUpdate" class="btn btn-info"><i class="fa fa-plus-circle" aria-hidden="true"></i></a>
+}
                         </h3>
                         @if (TempData["AlertMessage"] != null)
                         {
@@ -43,9 +50,13 @@
                                             <td>@category.Description</td>
                                             <td>@(category.IsActive ? "Active" : "Inactive")</td>
                                             <td>
-                                                <a href="@Url.Action("CreateOrUpdate", new { id = category.Id })">
-                                                    <i class="fas fa-edit"></i>
-                                                </a> @*|
+                                                @if ((AuthorizationService.AuthorizeAsync(User, Permissions.CustomerCategories.Edit)).Result.Succeeded)
+                                                {
+                                                    <a href="@Url.Action("CreateOrUpdate", new { id = category.Id })">
+                                                        <i class="fas fa-edit"></i>
+                                                    </a>
+                                                }
+                                                @*|
                                                 <form asp-action="Delete" asp-route-id="@category.Id" method="post" style="display:inline;">
                                                     <button type="submit" class="btn btn-danger btn-sm">
                                                         <i class="fas fa-trash" aria-hidden="true"></i>

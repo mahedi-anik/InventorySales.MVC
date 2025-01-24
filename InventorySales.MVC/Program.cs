@@ -1,11 +1,14 @@
+using InventorySales.MVC.Helpers;
 using InventorySales.MVC.Middlewares;
 using InventorySales.MVC.Models.Domain;
 using InventorySales.MVC.Models.DTO;
+using InventorySales.MVC.Permission;
 using InventorySales.MVC.Repositories.Abstract;
 using InventorySales.MVC.Repositories.IMasterDataRepository;
 using InventorySales.MVC.Repositories.Implementation;
 using InventorySales.MVC.Repositories.MasterDataRepository;
 using InventorySales.MVC.Seeds;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Serilog;
@@ -49,6 +52,9 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
 
 builder.Services.ConfigureApplicationCookie(options =>
     options.LoginPath = "/UserAuthentication/Login");
+
+//builder.Services.AddSingleton<IAuthorizationPolicyProvider, PermissionPolicyProvider>();
+//builder.Services.AddScoped<IAuthorizationHandler, PermissionAuthorizationHandler>();
 
 // Add services to the container
 builder.Services.AddScoped<IUserAuthenticationService, UserAuthenticationService>();
@@ -94,6 +100,9 @@ using (var scope = app.Services.CreateScope())
     await DefaultRoles.SeedAsync(userManager, roleManager);
     await DefaultUsers.SeedSuperAdminAsync(userManager, roleManager);
     await DefaultUsers.SeedBasicUserAsync(userManager, roleManager);
+    // Seed stored procedures
+    await SqlSeeder.ExecuteSqlScriptsFromEmbeddedResources(services, "InventorySales.MVC.Models.StoredProcedure");
+
 }
 
 // Configure the HTTP request pipeline

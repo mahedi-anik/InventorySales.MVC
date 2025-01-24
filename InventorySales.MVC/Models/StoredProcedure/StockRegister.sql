@@ -1,4 +1,4 @@
-﻿CREATE VIEW StockRegister AS
+﻿CREATE OR ALTER VIEW StockRegister AS
 SELECT 
     PR.CategoryName,
     PR.ProductName,

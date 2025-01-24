@@ -1,4 +1,4 @@
-﻿CREATE PROCEDURE GetSalesOrderDetailsByInvoiceNo
+﻿CREATE OR ALTER PROCEDURE GetSalesOrderDetailsByInvoiceNo
     @InvoiceNo NVARCHAR(50)
 AS
 BEGIN

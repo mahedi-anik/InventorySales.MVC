@@ -1,4 +1,4 @@
-﻿CREATE VIEW CustomersDue AS
+﻿CREATE OR ALTER VIEW CustomersDue AS
 SELECT 
     c.Id,
     c.CustomerName,  

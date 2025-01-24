@@ -34,10 +34,10 @@ namespace InventorySales.MVC.Seeds
         {
             var defaultUser = new ApplicationUser
             {
-                FirstName = "Mahedi",
-                LastName = "Anik",
-                UserName = "Anik",
-                Email = "superadmin@gmail.com",
+                FirstName = "Software",
+                LastName = "Developer",
+                UserName = "Developer",
+                Email = "mahedianik7@gmail.com",
                 EmailConfirmed = true,
                 PhoneNumberConfirmed = true,
             };
@@ -47,7 +47,7 @@ namespace InventorySales.MVC.Seeds
                 var user = await userManager.FindByEmailAsync(defaultUser.Email);
                 if (user == null)
                 {
-                    await userManager.CreateAsync(defaultUser, "Admin@123");
+                    await userManager.CreateAsync(defaultUser, "Admin@121996");
                     await userManager.AddToRoleAsync(defaultUser, Roles.Basic.ToString());
                     await userManager.AddToRoleAsync(defaultUser, Roles.Admin.ToString());
                     await userManager.AddToRoleAsync(defaultUser, Roles.SuperAdmin.ToString());
@@ -59,6 +59,8 @@ namespace InventorySales.MVC.Seeds
         private async static Task SeedClaimsForSuperAdmin(this RoleManager<IdentityRole> roleManager)
         {
             var adminRole = await roleManager.FindByNameAsync("SuperAdmin");
+
+            // Add permissions for various modules
             await roleManager.AddPermissionClaim(adminRole, "Companies");
             await roleManager.AddPermissionClaim(adminRole, "Customers");
             await roleManager.AddPermissionClaim(adminRole, "CustomerCategories");
@@ -82,25 +84,30 @@ namespace InventorySales.MVC.Seeds
             await roleManager.AddPermissionClaim(adminRole, "ExpenseTypes");
             await roleManager.AddPermissionClaim(adminRole, "ExpenseHeads");
             await roleManager.AddPermissionClaim(adminRole, "Expenses");
-            await roleManager.AddPermissionClaim(adminRole, "PurchaseOrders");
 
-            // Add report permissions
+            // Add report permissions directly without generating them
             var reports = new List<string>
-                {
-                    "PurchaseReportByChallanNo",
-                    "SalesReportByInvoiceNo",
-                    "StockRegisterReport",
-                    "BillReceiveReportByBillNo",
-                    "DateWisePurchase",
-                    "DateWiseSales",
-                    "DateWiseExpenses",
-                    "DateWiseIndividualTypeExpenses",
-                    "DateWiseIndividualHeadExpenses",
-                };
+            {
+                Permissions.Reports.PurchaseReportByChallanNo,
+                Permissions.Reports.SalesReportByInvoiceNo,
+                Permissions.Reports.StockRegisterReport,
+                Permissions.Reports.BillReceiveReportByBillNo,
+                Permissions.Reports.DateWisePurchase,
+                Permissions.Reports.DateWiseSales,
+                Permissions.Reports.DateWiseExpenses,
+                Permissions.Reports.DateWiseIndividualTypeExpenses,
+                Permissions.Reports.DateWiseReturnProducts,
+                Permissions.Reports.DateQualityWiseReturnProducts,
+                Permissions.Reports.ReturnReportByReturnNo,
+                Permissions.Reports.ProductWiseStockHistory,
+                Permissions.Reports.SalesmanWiseSalesHistory,
+                Permissions.Reports.ProfitLossSatement,
+                Permissions.Reports.CashFlowSatement,
+            };
 
             foreach (var report in reports)
             {
-                await roleManager.AddPermissionClaim(adminRole, $"Reports.{report}");
+                await roleManager.AddClaimAsync(adminRole, new Claim("Permission", report));
             }
         }
 

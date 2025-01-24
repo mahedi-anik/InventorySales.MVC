@@ -1,4 +1,4 @@
-﻿CREATE PROCEDURE GetStockRegister
+﻿CREATE OR ALTER PROCEDURE GetStockRegister
 AS
 BEGIN
     SELECT 

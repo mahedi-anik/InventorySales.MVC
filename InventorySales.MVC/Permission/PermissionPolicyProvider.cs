@@ -32,6 +32,10 @@ namespace InventorySales.MVC.Permission
             return FallbackPolicyProvider.GetPolicyAsync(policyName);
         }
 
+
         public Task<AuthorizationPolicy> GetFallbackPolicyAsync() => FallbackPolicyProvider.GetDefaultPolicyAsync();
+      
+
+
     }
 }

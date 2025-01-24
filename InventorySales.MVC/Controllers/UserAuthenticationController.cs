@@ -49,7 +49,15 @@ namespace InventorySales.MVC.Controllers
             model.Role = "user";
             var result = await this._authService.RegisterAsync(model);
             TempData["msg"] = result.Message;
-            return RedirectToAction(nameof(Registration));
+            //return RedirectToAction(nameof(Registration));
+            if (result.Message == "You have registered successfully") 
+            {
+                // Redirect to the Index action of the UserController
+                return RedirectToAction("Index", "Users");
+            }
+
+            // If registration fails, return to the same Registration view
+            return View(model);
         }
 
         [Authorize]
@@ -64,7 +72,7 @@ namespace InventorySales.MVC.Controllers
         [Authorize]
         public IActionResult ChangePassword()
         {
-            return View();
+            return View(new ChangePasswordModel());
         }
 
         [Authorize]
@@ -73,9 +81,22 @@ namespace InventorySales.MVC.Controllers
         {
             if (!ModelState.IsValid)
               return View(model);
-            var result = await _authService.ChangePasswordAsync(model, User.Identity.Name);
+            var username = User.Identity?.Name;
+
+            if (string.IsNullOrEmpty(username))
+            {
+                TempData["msg"] = "Unauthorized action";
+                return RedirectToAction(nameof(ChangePassword));
+            }
+            // Call ChangePasswordAsync without passing username as it's already derived from User.Identity
+            var result = await _authService.ChangePasswordAsync(model, username);
             TempData["msg"] = result.Message;
-            return RedirectToAction(nameof(ChangePassword));
+            if (result.StatusCode == 1)
+            {
+                return RedirectToAction("Login", "UserAuthentication"); 
+            }
+
+            return View(model);
         }
 
     }

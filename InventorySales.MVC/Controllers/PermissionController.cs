@@ -21,13 +21,40 @@ namespace InventorySales.MVC.Controllers
 
         public async Task<ActionResult> Index(string roleId)
         {
-            var model = new PermissionViewModel();
+            //var model = new PermissionViewModel();
+            var model = new PermissionViewModel
+            {
+                RoleId = roleId,
+                RoleClaims = new List<RoleClaimsViewModel>()
+            };
             var allPermissions = new List<RoleClaimsViewModel>();
             allPermissions.GetPermissions(typeof(Permissions.Companies), roleId);
-            allPermissions.GetPermissions(typeof(Permissions.Customers), roleId);
+            allPermissions.GetPermissions(typeof(Permissions.UnitOfMeasurements), roleId);
+            allPermissions.GetPermissions(typeof(Permissions.ProductCategories), roleId);
+            allPermissions.GetPermissions(typeof(Permissions.ProductBrands), roleId);
             allPermissions.GetPermissions(typeof(Permissions.Products), roleId);
+            allPermissions.GetPermissions(typeof(Permissions.CustomerCategories), roleId);
+            allPermissions.GetPermissions(typeof(Permissions.CustomerZoneAreas), roleId);
+            allPermissions.GetPermissions(typeof(Permissions.Customers), roleId);
+            allPermissions.GetPermissions(typeof(Permissions.Warehouses), roleId);
+            allPermissions.GetPermissions(typeof(Permissions.Suppliers), roleId);
+            allPermissions.GetPermissions(typeof(Permissions.PurchaseOrders), roleId);
+            allPermissions.GetPermissions(typeof(Permissions.PurchaseOrderDetails), roleId);
+            allPermissions.GetPermissions(typeof(Permissions.Salesmen), roleId);
+            allPermissions.GetPermissions(typeof(Permissions.PaymentTypes), roleId);
+            allPermissions.GetPermissions(typeof(Permissions.SalesOrders), roleId);
+            allPermissions.GetPermissions(typeof(Permissions.SalesOrderDetails), roleId);
+            allPermissions.GetPermissions(typeof(Permissions.BillTransactions), roleId);
+            allPermissions.GetPermissions(typeof(Permissions.ReturnProductQualities), roleId);
+            allPermissions.GetPermissions(typeof(Permissions.ReturnOrders), roleId);
+            allPermissions.GetPermissions(typeof(Permissions.ReturnOrderDetails), roleId);
+            allPermissions.GetPermissions(typeof(Permissions.ExpenseTypes), roleId);
+            allPermissions.GetPermissions(typeof(Permissions.ExpenseHeads), roleId);
+            allPermissions.GetPermissions(typeof(Permissions.Expenses), roleId);
+            allPermissions.GetPermissions(typeof(Permissions.Reports), roleId);
+            model.RoleClaims = allPermissions.OrderBy(p => p.Module).ToList();
             var role = await _roleManager.FindByIdAsync(roleId);
-            model.RoleId = roleId;
+            //model.RoleId = roleId;
             var claims = await _roleManager.GetClaimsAsync(role);
             var allClaimValues = allPermissions.Select(a => a.Value).ToList();
             var roleClaimValues = claims.Select(a => a.Value).ToList();
@@ -39,7 +66,7 @@ namespace InventorySales.MVC.Controllers
                     permission.Selected = true;
                 }
             }
-            model.RoleClaims = allPermissions;
+            //model.RoleClaims = allPermissions;
             return View(model);
         }
 

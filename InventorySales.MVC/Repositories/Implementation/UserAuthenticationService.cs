@@ -130,6 +130,20 @@ namespace InventorySales.MVC.Repositories.Implementation
                 status.StatusCode = 0;
                 return status;
             }
+            // Check if the username matches the logged-in user's username
+            if (user.UserName != username)
+            {
+                status.Message = "Unauthorized action";
+                status.StatusCode = 0;
+                return status;
+            }
+            var passwordCheck = await userManager.CheckPasswordAsync(user, model.CurrentPassword);
+            if (!passwordCheck)
+            {
+                status.Message = "Current password is incorrect.";
+                status.StatusCode = 0;
+                return status;
+            }
             var result = await userManager.ChangePasswordAsync(user, model.CurrentPassword, model.NewPassword);
             if (result.Succeeded)
             {

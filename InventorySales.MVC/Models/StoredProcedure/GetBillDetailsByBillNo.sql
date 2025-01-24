@@ -1,4 +1,4 @@
-CREATE PROCEDURE GetBillDetailsByBillNo
+CREATE OR ALTER PROCEDURE GetBillDetailsByBillNo
     @BillNo NVARCHAR(50)
 AS
 BEGIN

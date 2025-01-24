@@ -1,4 +1,4 @@
-﻿CREATE PROCEDURE DateWiseIndiviualHeadExpense 
+﻿CREATE OR ALTER PROCEDURE DateWiseIndiviualHeadExpense 
 	@ExpenseHead Int,
     @StartDate DATE,
     @EndDate DATE

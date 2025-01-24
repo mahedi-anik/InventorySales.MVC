@@ -1,4 +1,4 @@
-﻿CREATE PROCEDURE GenerateReturnNo
+﻿CREATE OR ALTER PROCEDURE GenerateReturnNo
 AS
 BEGIN
     DECLARE @prefix NVARCHAR(10) = 'RN-';

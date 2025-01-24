@@ -1,4 +1,4 @@
-﻿CREATE PROCEDURE GenerateBillNo
+﻿CREATE OR ALTER PROCEDURE GenerateBillNo
 AS
 BEGIN
     DECLARE @prefix NVARCHAR(10) = 'BN-';

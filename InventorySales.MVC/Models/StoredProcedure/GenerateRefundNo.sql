@@ -1,4 +1,4 @@
-﻿CREATE PROCEDURE GenerateRefundNo
+﻿CREATE OR ALTER PROCEDURE GenerateRefundNo
 AS
 BEGIN
     DECLARE @prefix NVARCHAR(10) = 'ReN-';

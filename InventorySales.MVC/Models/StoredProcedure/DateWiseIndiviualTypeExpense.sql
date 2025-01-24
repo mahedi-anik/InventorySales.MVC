@@ -1,4 +1,4 @@
-﻿CREATE PROCEDURE DateWiseIndiviualTypeExpense 
+﻿CREATE OR ALTER PROCEDURE DateWiseIndiviualTypeExpense 
 	@ExpenseType Int,
     @StartDate DATE,
     @EndDate DATE

@@ -1,15 +1,16 @@
 ﻿@model InventorySales.MVC.Models.PermissionViewModel
+@{
+    var sortedClaims = Model.RoleClaims.OrderBy(c => c.Module).ToList();
+}
 <section class="content">
     <div class="container-fluid">
         <div class="row">
             <div class="col-xs-12 col-md-12">
                 <div class="card card-info">
                     <div class="card-header">
-                        <h3 class="card-title">
-                            Permissions
-                        </h3>
+                        <h3 class="card-title">Permissions</h3>
                     </div>
-                    <form asp-controller="permission" method="post" asp-action="Update" class="d-inline">
+                    <form asp-controller="Permission" method="post" asp-action="Update" class="d-inline">
                         <input asp-for="@Model.RoleId" type="hidden" />
                         <div class="card-body">
                             <div class="table-responsive">
@@ -17,31 +18,33 @@
                                     <thead>
                                         <tr>
                                             <th>
-                                                Module
+                                                <input type="checkbox" id="selectAll" />
+                                                <label for="selectAll">Select All</label>
                                             </th>
-                                            <th>
-                                                Permission
-                                            </th>
-                                            <th>
-                                                Status
-                                            </th>
+                                            <th>Module</th>
+                                            <th>Permission</th>
                                         </tr>
                                     </thead>
                                     <tbody>
-
-                                        @for (int i = 0; i < Model.RoleClaims.Count(); i++)
+                                        @for (int i = 0; i < sortedClaims.Count; i++)
                                         {
                                             <tr>
                                                 <td>
-                                                    @Model.RoleClaims[i].Module
+                                                    @sortedClaims[i].Module
+                                                    <input type="hidden" name="RoleClaims[@i].Module" value="@sortedClaims[i].Module" />
                                                 </td>
                                                 <td>
-                                                    <input asp-for="@Model.RoleClaims[i].Value" type="hidden" />
-                                                    @Model.RoleClaims[i].Value
+                                                    <input type="hidden" name="RoleClaims[@i].Value" value="@sortedClaims[i].Value" />
+                                                    @sortedClaims[i].Value
                                                 </td>
                                                 <td>
                                                     <div class="form-check m-1">
-                                                        <input asp-for="@Model.RoleClaims[i].Selected" class="form-check-input" />
+                                                        <input type="checkbox"
+                                                               class="form-check-input"
+                                                               name="RoleClaims[@i].Selected"
+                                                               value="true"
+                                                        @(sortedClaims[i].Selected ? "checked" : "") />
+                                                        <input type="hidden" name="RoleClaims[@i].Selected" value="false" />
                                                     </div>
                                                 </td>
                                             </tr>
@@ -51,8 +54,7 @@
 
                                 <div class="col-sm-12" style="padding: 20px 20px 0px 0px">
                                     <button type="submit" id="save" class="btn btn-success">
-                                        <i class="fa fa-check"></i>
-                                        Save
+                                        <i class="fa fa-check"></i> Save
                                     </button>
                                     <a href="@Url.Action("Index", "Roles")" class="btn btn-secondary ms-2">
                                         <i class="fa fa-times"></i> Cancel
@@ -60,10 +62,20 @@
                                 </div>
                             </div>
                         </div>
-
                     </form>
                 </div>
             </div>
         </div>
     </div>
 </section>
+
+@section Scripts {
+    <script>
+        document.getElementById('selectAll').addEventListener('change', function () {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = this.checked;
+            });
+        });
+    </script>
+}
