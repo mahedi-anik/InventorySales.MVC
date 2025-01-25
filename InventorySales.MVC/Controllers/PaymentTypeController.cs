@@ -30,6 +30,12 @@ namespace InventorySales.MVC.Controllers
         public IActionResult Index()
         {
             var paymentTypes = _repository.GetAll().ToList();
+
+            // Check if the current user has permission
+            ViewBag.canView = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.PaymentType.View");
+            ViewBag.CanCreate = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.PaymentType.Create");
+            ViewBag.CanEdit = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.PaymentType.Edit");
+
             return View(paymentTypes);
         }
 

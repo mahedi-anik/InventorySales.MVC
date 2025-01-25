@@ -39,6 +39,13 @@ namespace InventorySales.MVC.Controllers
         public async Task<IActionResult> Index()
         {
             var billTransaction = await _billTransactionRepository.GetAllWithRelatedDataAsync();
+
+            // Check if the current user has permission
+            ViewBag.canView = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.BillTransactions.View");
+            ViewBag.CanCreate = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.BillTransactions.Create");
+            ViewBag.CanEdit = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.BillTransactions.Edit");
+            ViewBag.BillReceiveReportByBillNo = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.Reports.BillReceiveReportByBillNo");
+
             return View(billTransaction);
         }
 

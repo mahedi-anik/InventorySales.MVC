@@ -12,7 +12,10 @@
                     <div class="card-header">
                         <h3 class="card-title">
                             Purchase Orders &nbsp;
+                            @if (ViewBag.CanCreate)
+                            {
                             <a asp-action="CreateOrUpdate" class="btn btn-info"><i class="fa fa-plus-circle" aria-hidden="true"></i></a>
+                            }
                         </h3>
                         @if (TempData["AlertMessage"] != null)
                         {
@@ -49,12 +52,19 @@
                                             <td>@order.PurchaseType</td>
                                             <td>@order.TotalAmount</td>
                                             <td>
-                                                <a asp-action="CreateOrUpdate" asp-route-id="@order.Id">
-                                                    <i class="fas fa-edit" aria-hidden="true"></i>
-                                                </a>&nbsp;                                                
-                                                <a href="@Url.Action("PurchaseReportByChallanNo", "Report", new { challanNo = order.ChallanNo })">
-                                                    <i class="fas fa-file-pdf"></i>
-                                                </a>
+                                                @if (ViewBag.CanEdit)
+                                                {
+                                                    <a asp-action="CreateOrUpdate" asp-route-id="@order.Id">
+                                                        <i class="fas fa-edit" aria-hidden="true"></i>
+                                                    </a>
+                                                }
+                                                &nbsp;
+                                                @if (ViewBag.PurchaseReportByChallanNo)
+                                                {
+                                                    <a href="@Url.Action("PurchaseReportByChallanNo", "Report", new { challanNo = order.ChallanNo })">
+                                                        <i class="fas fa-file-pdf"></i>
+                                                    </a>
+                                                }
                                             </td>
                                         </tr>
                                     }

@@ -42,6 +42,24 @@ namespace InventorySales.MVC.Controllers
                 ExpenseHeads = await _dropdownRepository.GetExpenseHeadsAsync()
             };
 
+            // Check if the current user has permission
+            ViewBag.PurchaseReportByChallanNo = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.Reports.PurchaseReportByChallanNo");
+            ViewBag.SalesReportByInvoiceNo = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.Reports.SalesReportByInvoiceNo");
+            ViewBag.StockRegisterReport = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.Reports.StockRegisterReport");
+            ViewBag.BillReceiveReportByBillNo = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.Reports.BillReceiveReportByBillNo");
+            ViewBag.DateWisePurchase = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.Reports.DateWisePurchase");
+            ViewBag.DateWiseSales = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.Reports.DateWiseSales");
+            ViewBag.DateWiseExpenses = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.Reports.DateWiseExpenses");
+            ViewBag.DateWiseIndividualTypeExpenses = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.Reports.DateWiseIndividualTypeExpenses");
+            ViewBag.DateWiseIndividualHeadExpenses = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.Reports.DateWiseIndividualHeadExpenses");
+            ViewBag.DateWiseReturnProducts = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.Reports.DateWiseReturnProducts");
+            ViewBag.DateQualityWiseReturnProducts = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.Reports.DateQualityWiseReturnProducts");
+            ViewBag.ReturnReportByReturnNo = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.Reports.ReturnReportByReturnNo");
+            ViewBag.ProductWiseStockHistory = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.Reports.ProductWiseStockHistory");
+            ViewBag.SalesmanWiseSalesHistory = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.Reports.SalesmanWiseSalesHistory");
+            ViewBag.ProfitLossSatement = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.Reports.ProfitLossSatement");
+            ViewBag.CashFlowSatement = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.Reports.CashFlowSatement");
+
             return View(viewModel);
         }
 

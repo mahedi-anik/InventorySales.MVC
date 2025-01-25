@@ -11,10 +11,12 @@
                     <div class="card-header d-flex justify-content-between align-items-center">
                         <h3 class="card-title mb-0">
                             Stock Register&nbsp;
-                            <a href="@Url.Action("StockRegisterReport", "Report")" class="ml-3">
-                                <i class="fas fa-file-pdf"></i>
-                            </a>
-
+                            @if (ViewBag.StockRegisterReport)
+                            {
+                                <a href="@Url.Action("StockRegisterReport", "Report")" class="ml-3">
+                                    <i class="fas fa-file-pdf"></i>
+                                </a>
+                            }
                         </h3>                       
                     </div>
                     <div class="card-body">

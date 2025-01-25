@@ -29,6 +29,12 @@ namespace InventorySales.MVC.Controllers
         public IActionResult Index()
         {
             var suppliers = _repository.GetAll().ToList();
+
+            // Check if the current user has permission
+            ViewBag.canView = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.Suppliers.View");
+            ViewBag.CanCreate = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.Suppliers.Create");
+            ViewBag.CanEdit = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.Suppliers.Edit");
+
             return View(suppliers);
         }
 

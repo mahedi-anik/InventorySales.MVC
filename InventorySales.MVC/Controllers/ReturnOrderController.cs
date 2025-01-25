@@ -52,6 +52,12 @@ namespace InventorySales.MVC.Controllers
         public async Task<IActionResult> Index()
         {
             var returnOrders = await _returnOrderRepository.GetAllWithRelatedDataAsync();
+
+            // Check if the current user has permission
+            ViewBag.canView = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.ReturnOrders.View");
+            ViewBag.CanCreate = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.ReturnOrders.Create");
+            ViewBag.CanEdit = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.ReturnOrders.Edit");
+
             return View(returnOrders);
         }
 

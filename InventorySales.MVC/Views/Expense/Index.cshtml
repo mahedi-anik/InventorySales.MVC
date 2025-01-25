@@ -12,7 +12,10 @@
                     <div class="card-header">
                         <h3 class="card-title">
                             Expenses &nbsp;
+                            @if (ViewBag.CanCreate)
+                            {
                             <a asp-action="CreateOrUpdate" class="btn btn-info"><i class="fa fa-plus-circle" aria-hidden="true"></i></a>
+                            }
                         </h3>
                         @if (TempData["AlertMessage"] != null)
                         {
@@ -49,9 +52,13 @@
                                             <td>@expense.PaymentType.TypeName</td>
                                             <td>@expense.Remarks</td>
                                             <td>
-                                                <a href="@Url.Action("CreateOrUpdate", new { id = expense.Id })">
-                                                    <i class="fas fa-edit" aria-hidden="true"></i>
-                                                </a> @*|
+                                                @if (ViewBag.CanEdit)
+                                                {
+                                                    <a href="@Url.Action("CreateOrUpdate", new { id = expense.Id })">
+                                                        <i class="fas fa-edit" aria-hidden="true"></i>
+                                                    </a>
+                                                }
+                                                @*|
                                             <form asp-action="Delete" asp-route-id="@category.Id" method="post" style="display:inline;">
                                             <button type="submit" class="btn btn-danger btn-sm">
                                             <i class="fas fa-trash" aria-hidden="true"></i>

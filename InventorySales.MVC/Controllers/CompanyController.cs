@@ -36,6 +36,11 @@ namespace InventorySales.MVC.Controllers
                 return RedirectToAction(nameof(CreateOrUpdate));
             }
 
+            // Check if the current user has permission
+            ViewBag.canView = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.Companies.View");
+            ViewBag.CanCreate = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.Companies.Create");
+            ViewBag.CanEdit = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.Companies.Edit");
+
             return View(company);
         }
 

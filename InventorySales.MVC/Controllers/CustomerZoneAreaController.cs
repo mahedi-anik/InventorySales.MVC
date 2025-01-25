@@ -30,6 +30,13 @@ namespace InventorySales.MVC.Controllers
         public IActionResult Index()
         {
             var customerZoneAreas = _repository.GetAll().ToList();
+
+            // Check if the current user has permission
+            ViewBag.canView = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.CustomerZoneAreas.View");
+            ViewBag.CanCreate = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.CustomerZoneAreas.Create");
+            ViewBag.CanEdit = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.CustomerZoneAreas.Edit");
+
+
             return View(customerZoneAreas);
         }
 

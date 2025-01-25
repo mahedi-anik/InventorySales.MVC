@@ -29,8 +29,13 @@ namespace InventorySales.MVC.Controllers
         #region Methods
         public async Task<IActionResult> Index()
         {
-            //var products = await _productRepository.GetAllAsync();
             var products = await _productRepository.GetAllWithRelatedDataAsync();
+
+            // Check if the current user has permission
+            ViewBag.canView = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.Products.View");
+            ViewBag.CanCreate = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.Products.Create");
+            ViewBag.CanEdit = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.Products.Edit");
+
             return View(products);
         }
 

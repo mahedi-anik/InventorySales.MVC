@@ -19,6 +19,9 @@ namespace InventorySales.MVC.Controllers
         {
             var result = await _stockRepository.ExecuteQueryViewAsync("StockRegister");
 
+            // Check if the current user has permission
+            ViewBag.StockRegisterReport = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.Reports.StockRegisterReport");
+
             if (result == null || !result.Any())
             {
                 return View(new List<StockRegisterViewModel>());

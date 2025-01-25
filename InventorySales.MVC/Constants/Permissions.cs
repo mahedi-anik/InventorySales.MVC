@@ -161,6 +161,7 @@ public static class Permissions
         public const string DateWiseSales = "Permissions.Reports.DateWiseSales";
         public const string DateWiseExpenses = "Permissions.Reports.DateWiseExpenses";
         public const string DateWiseIndividualTypeExpenses = "Permissions.Reports.DateWiseIndividualTypeExpenses";
+        public const string DateWiseIndividualHeadExpenses = "Permissions.Reports.DateWiseIndividualHeadExpenses";
         public const string DateWiseReturnProducts = "Permissions.Reports.DateWiseReturnProducts";
         public const string DateQualityWiseReturnProducts = "Permissions.Reports.DateQualityWiseReturnProducts";
         public const string ReturnReportByReturnNo = "Permissions.Reports.ReturnReportByReturnNo";

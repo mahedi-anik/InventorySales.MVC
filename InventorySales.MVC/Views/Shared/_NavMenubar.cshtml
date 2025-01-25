@@ -42,7 +42,7 @@
         </li>
         <li class="nav-item">
             <a class="nav-link" href="@Url.Action( "Logout","UserAuthentication")">
-                <i class="fas fa-power-off nav-icon"></i>         
+                <i class="fas fa-power-off nav-icon"></i>
             </a>
         </li>
     </ul>
@@ -111,12 +111,15 @@
                         </p>
                     </a>
                     <ul class="nav nav-treeview">
-                        <li class="nav-item">
-                            <a asp-controller="Company" asp-action="Index" class="nav-link @Url.MakeActiveClass("Company","Index")">
-                                <i class="far fa-circle nav-icon"></i>
-                                <p>Company Info</p>
-                            </a>
-                        </li>
+                        @if (User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.Companies.View"))
+                        {
+                            <li class="nav-item">
+                                <a asp-controller="Company" asp-action="Index" class="nav-link @Url.MakeActiveClass("Company","Index")">
+                                    <i class="far fa-circle nav-icon"></i>
+                                    <p>Company Info</p>
+                                </a>
+                            </li>
+                        }
                     </ul>
                 </li>
                 <li class="nav-item">
@@ -128,30 +131,42 @@
                         </p>
                     </a>
                     <ul class="nav nav-treeview">
-                        <li class="nav-item">
-                            <a asp-controller="UnitOfMeasurements" asp-action="Index" class="nav-link @Url.MakeActiveClass("UnitOfMeasurements","Index")">
-                                <i class="far fa-circle nav-icon"></i>
-                                <p>Unit Of Measurements</p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a asp-controller="ProductCategories" asp-action="Index" class="nav-link @Url.MakeActiveClass("ProductCategory","Index")">
-                                <i class="far fa-circle nav-icon"></i>
-                                <p>Product Categories</p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a asp-controller="ProductBrands" asp-action="Index" class="nav-link @Url.MakeActiveClass("ProductBrands","Index")">
-                                <i class="far fa-circle nav-icon"></i>
-                                <p>Product Brands</p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a asp-controller="Products" asp-action="Index" class="nav-link @Url.MakeActiveClass("Products","Index")">
-                                <i class="far fa-circle nav-icon"></i>
-                                <p>Products</p>
-                            </a>
-                        </li>
+                        @if (User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.UnitOfMeasurements.View"))
+                        {
+                            <li class="nav-item">
+                                <a asp-controller="UnitOfMeasurements" asp-action="Index" class="nav-link @Url.MakeActiveClass("UnitOfMeasurements","Index")">
+                                    <i class="far fa-circle nav-icon"></i>
+                                    <p>Unit Of Measurements</p>
+                                </a>
+                            </li>
+                        }
+                        @if (User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.ProductCategories.View"))
+                        {
+                            <li class="nav-item">
+                                <a asp-controller="ProductCategories" asp-action="Index" class="nav-link @Url.MakeActiveClass("ProductCategory","Index")">
+                                    <i class="far fa-circle nav-icon"></i>
+                                    <p>Product Categories</p>
+                                </a>
+                            </li>
+                        }
+                        @if (User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.ProductBrands.View"))
+                        {
+                            <li class="nav-item">
+                                <a asp-controller="ProductBrands" asp-action="Index" class="nav-link @Url.MakeActiveClass("ProductBrands","Index")">
+                                    <i class="far fa-circle nav-icon"></i>
+                                    <p>Product Brands</p>
+                                </a>
+                            </li>
+                        }
+                        @if (User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.Products.View"))
+                        {
+                            <li class="nav-item">
+                                <a asp-controller="Products" asp-action="Index" class="nav-link @Url.MakeActiveClass("Products","Index")">
+                                    <i class="far fa-circle nav-icon"></i>
+                                    <p>Products</p>
+                                </a>
+                            </li>
+                        }
                     </ul>
                 </li>
                 <li class="nav-item">
@@ -163,24 +178,33 @@
                         </p>
                     </a>
                     <ul class="nav nav-treeview">
-                        <li class="nav-item">
-                            <a asp-controller="CustomerCategories" asp-action="Index" class="nav-link @Url.MakeActiveClass("CustomerCategories","Index")">
-                                <i class="far fa-circle nav-icon"></i>
-                                <p>Customer Categories</p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a asp-controller="CustomerZoneArea" asp-action="Index" class="nav-link @Url.MakeActiveClass("CustomerZoneArea","Index")">
-                                <i class="far fa-circle nav-icon"></i>
-                                <p>Customer Zone Area</p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a asp-controller="Customers" asp-action="Index" class="nav-link @Url.MakeActiveClass("Customers","Index")">
-                                <i class="far fa-circle nav-icon"></i>
-                                <p>Customers</p>
-                            </a>
-                        </li>
+                        @if (User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.CustomerCategories.View"))
+                        {
+                            <li class="nav-item">
+                                <a asp-controller="CustomerCategories" asp-action="Index" class="nav-link @Url.MakeActiveClass("CustomerCategories","Index")">
+                                    <i class="far fa-circle nav-icon"></i>
+                                    <p>Customer Categories</p>
+                                </a>
+                            </li>
+                        }
+                        @if (User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.CustomerZoneAreas.View"))
+                        {
+                            <li class="nav-item">
+                                <a asp-controller="CustomerZoneArea" asp-action="Index" class="nav-link @Url.MakeActiveClass("CustomerZoneArea","Index")">
+                                    <i class="far fa-circle nav-icon"></i>
+                                    <p>Customer Zone Area</p>
+                                </a>
+                            </li>
+                        }
+                        @if (User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.Customers.View"))
+                        {
+                            <li class="nav-item">
+                                <a asp-controller="Customers" asp-action="Index" class="nav-link @Url.MakeActiveClass("Customers","Index")">
+                                    <i class="far fa-circle nav-icon"></i>
+                                    <p>Customers</p>
+                                </a>
+                            </li>
+                        }
                     </ul>
                 </li>
                 <li class="nav-item">
@@ -192,28 +216,37 @@
                         </p>
                     </a>
                     <ul class="nav nav-treeview">
-                        <li class="nav-item">
-                            <a asp-controller="Suppliers" asp-action="Index" class="nav-link @Url.MakeActiveClass("Suppliers","Index")">
-                                <i class="far fa-circle nav-icon"></i>
-                                <p>Supplier</p>
-                            </a>
-                        </li>
+                        @if (User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.Supliers.View"))
+                        {
+                            <li class="nav-item">
+                                <a asp-controller="Suppliers" asp-action="Index" class="nav-link @Url.MakeActiveClass("Suppliers","Index")">
+                                    <i class="far fa-circle nav-icon"></i>
+                                    <p>Supplier</p>
+                                </a>
+                            </li>
+                        }
                     </ul>
                     <ul class="nav nav-treeview">
-                        <li class="nav-item">
-                            <a asp-controller="Warehouse" asp-action="Index" class="nav-link @Url.MakeActiveClass("Warehouse","Index")">
-                                <i class="far fa-circle nav-icon"></i>
-                                <p>Warehouses</p>
-                            </a>
-                        </li>
+                        @if (User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.Warehouses.View"))
+                        {
+                            <li class="nav-item">
+                                <a asp-controller="Warehouse" asp-action="Index" class="nav-link @Url.MakeActiveClass("Warehouse","Index")">
+                                    <i class="far fa-circle nav-icon"></i>
+                                    <p>Warehouses</p>
+                                </a>
+                            </li>
+                        }
                     </ul>
                     <ul class="nav nav-treeview">
-                        <li class="nav-item">
-                            <a asp-controller="PurchaseOrder" asp-action="Index" class="nav-link @Url.MakeActiveClass("PurchaseOrder","Index")">
-                                <i class="far fa-circle nav-icon"></i>
-                                <p>Product Purchase</p>
-                            </a>
-                        </li>
+                        @if (User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.PurchaseOrders.View"))
+                        {
+                            <li class="nav-item">
+                                <a asp-controller="PurchaseOrder" asp-action="Index" class="nav-link @Url.MakeActiveClass("PurchaseOrder","Index")">
+                                    <i class="far fa-circle nav-icon"></i>
+                                    <p>Product Purchase</p>
+                                </a>
+                            </li>
+                        }
                     </ul>
                 </li>
                 <li class="nav-item">
@@ -225,30 +258,43 @@
                         </p>
                     </a>
                     <ul class="nav nav-treeview">
-                        <li class="nav-item">
-                            <a asp-controller="Salesman" asp-action="Index" class="nav-link @Url.MakeActiveClass("Salesman","Index")">
-                                <i class="far fa-circle nav-icon"></i>
-                                <p>Salesman</p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a asp-controller="PaymentType" asp-action="Index" class="nav-link @Url.MakeActiveClass("PaymentType","Index")">
-                                <i class="far fa-circle nav-icon"></i>
-                                <p>Payment Type</p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a asp-controller="SalesOrder" asp-action="Index" class="nav-link @Url.MakeActiveClass("SalesOrder","Index")">
-                                <i class="far fa-circle nav-icon"></i>
-                                <p>Sales Order</p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a asp-controller="BillTransaction" asp-action="Index" class="nav-link @Url.MakeActiveClass("BillTransaction","Index")">
-                                <i class="far fa-circle nav-icon"></i>
-                                <p>Bill Transaction</p>
-                            </a>
-                        </li>
+                        @if (User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.Salesmen.View"))
+                        {
+                            <li class="nav-item">
+                                <a asp-controller="Salesman" asp-action="Index" class="nav-link @Url.MakeActiveClass("Salesman","Index")">
+                                    <i class="far fa-circle nav-icon"></i>
+                                    <p>Salesman</p>
+                                </a>
+                            </li>
+                        }
+                        @if (User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.PaymentTypes.View"))
+                        {
+                            <li class="nav-item">
+                                <a asp-controller="PaymentType" asp-action="Index" class="nav-link @Url.MakeActiveClass("PaymentType","Index")">
+                                    <i class="far fa-circle nav-icon"></i>
+                                    <p>Payment Type</p>
+                                </a>
+                            </li>
+                        }
+                        @if (User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.SalesOrders.View"))
+                        {
+                            <li class="nav-item">
+                                <a asp-controller="SalesOrder" asp-action="Index" class="nav-link @Url.MakeActiveClass("SalesOrder","Index")">
+                                    <i class="far fa-circle nav-icon"></i>
+                                    <p>Sales Order</p>
+                                </a>
+                            </li>
+                        }
+                        @if (User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.BillTransactions.View"))
+                        {
+                            <li class="nav-item">
+                                <a asp-controller="BillTransaction" asp-action="Index" class="nav-link @Url.MakeActiveClass("BillTransaction","Index")">
+                                    <i class="far fa-circle nav-icon"></i>
+                                    <p>Bill Transaction</p>
+                                </a>
+                            </li>
+                        }
+
                         <li class="nav-item">
                             <a asp-controller="StockRegister" asp-action="Index" class="nav-link @Url.MakeActiveClass("StockRegister","Index")">
                                 <i class="far fa-circle nav-icon"></i>
@@ -266,18 +312,24 @@
                         </p>
                     </a>
                     <ul class="nav nav-treeview">
-                        <li class="nav-item">
-                            <a asp-controller="ReturnProductQuality" asp-action="Index" class="nav-link @Url.MakeActiveClass("ReturnProductQuality","Index")">
-                                <i class="far fa-circle nav-icon"></i>
-                                <p>Return Prodcut Quality</p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a asp-controller="ReturnOrder" asp-action="Index" class="nav-link @Url.MakeActiveClass("ReturnOrder","Index")">
-                                <i class="far fa-circle nav-icon"></i>
-                                <p>Product Return</p>
-                            </a>
-                        </li>
+                        @if (User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.ReturnProductQualities.View"))
+                        {
+                            <li class="nav-item">
+                                <a asp-controller="ReturnProductQuality" asp-action="Index" class="nav-link @Url.MakeActiveClass("ReturnProductQuality","Index")">
+                                    <i class="far fa-circle nav-icon"></i>
+                                    <p>Return Prodcut Quality</p>
+                                </a>
+                            </li>
+                        }
+                        @if (User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.ReturnOrders.View"))
+                        {
+                            <li class="nav-item">
+                                <a asp-controller="ReturnOrder" asp-action="Index" class="nav-link @Url.MakeActiveClass("ReturnOrder","Index")">
+                                    <i class="far fa-circle nav-icon"></i>
+                                    <p>Product Return</p>
+                                </a>
+                            </li>
+                        }
                     </ul>
                 </li>
                 <li class="nav-item">
@@ -289,28 +341,37 @@
                         </p>
                     </a>
                     <ul class="nav nav-treeview">
-                        <li class="nav-item">
-                            <a asp-controller="ExpenseType" asp-action="Index" class="nav-link @Url.MakeActiveClass("Users","Index")">
-                                <i class="far fa-circle nav-icon"></i>
-                                <p>Expenxe Type</p>
-                            </a>
-                        </li>
+                        @if (User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.ExpensTypes.View"))
+                        {
+                            <li class="nav-item">
+                                <a asp-controller="ExpenseType" asp-action="Index" class="nav-link @Url.MakeActiveClass("ExpenseType","Index")">
+                                    <i class="far fa-circle nav-icon"></i>
+                                    <p>Expenxe Type</p>
+                                </a>
+                            </li>
+                        }
                     </ul>
                     <ul class="nav nav-treeview">
-                        <li class="nav-item">
-                            <a asp-controller="ExpenseHead" asp-action="Index" class="nav-link @Url.MakeActiveClass("Roles","Index")">
-                                <i class="far fa-circle nav-icon"></i>
-                                <p>Expense Head</p>
-                            </a>
-                        </li>
+                        @if (User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.ExpenseHeads.View"))
+                        {
+                            <li class="nav-item">
+                                <a asp-controller="ExpenseHead" asp-action="Index" class="nav-link @Url.MakeActiveClass("ExpenseHead","Index")">
+                                    <i class="far fa-circle nav-icon"></i>
+                                    <p>Expense Head</p>
+                                </a>
+                            </li>
+                        }
                     </ul>
                     <ul class="nav nav-treeview">
-                        <li class="nav-item">
-                            <a asp-controller="Expense" asp-action="Index" class="nav-link @Url.MakeActiveClass("Roles","Index")">
-                                <i class="far fa-circle nav-icon"></i>
-                                <p>Expenses</p>
-                            </a>
-                        </li>
+                        @if (User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.Expenses.View"))
+                        {
+                            <li class="nav-item">
+                                <a asp-controller="Expense" asp-action="Index" class="nav-link @Url.MakeActiveClass("Expense","Index")">
+                                    <i class="far fa-circle nav-icon"></i>
+                                    <p>Expenses</p>
+                                </a>
+                            </li>
+                        }
                     </ul>
                 </li>
                 <li class="nav-item">
@@ -334,7 +395,7 @@
                                 <p>Users</p>
                             </a>
                         </li>
-                    </ul>                   
+                    </ul>
                     <ul class="nav nav-treeview">
                         <li class="nav-item">
                             <a asp-controller="Roles" asp-action="Index" class="nav-link @Url.MakeActiveClass("Roles","Index")">

@@ -20,9 +20,12 @@
                                         <img class="profile-user-img img-fluid img-circle" src="@(Model.LogoURL ?? "../../dist/img/default-company-logo.png")" alt="company logo">
                                         <span class="username">
                                             <a href="#">@Model.CompanyName</a>
-                                            <a href="@Url.Action("CreateOrUpdate", new { id = Model.Id })" class="float-right btn-tool">
-                                                <i class="fas fa-edit"></i>
-                                            </a>
+                                            @if (ViewBag.CanEdit)
+                                            {
+                                                <a href="@Url.Action("CreateOrUpdate", new { id = Model.Id })" class="float-right btn-tool">
+                                                    <i class="fas fa-edit"></i>
+                                                </a>
+                                            }
                                         </span>
                                         <span class="description">Updated @Model.ModifiedDate</span>
                                     </div>
