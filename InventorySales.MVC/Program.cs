@@ -101,7 +101,7 @@ using (var scope = app.Services.CreateScope())
     await DefaultUsers.SeedSuperAdminAsync(userManager, roleManager);
     await DefaultUsers.SeedBasicUserAsync(userManager, roleManager);
     // Seed stored procedures
-    await SqlSeeder.ExecuteSqlScriptsFromEmbeddedResources(services, "InventorySales.MVC.Models.StoredProcedure");
+    //await SqlSeeder.ExecuteSqlScriptsFromEmbeddedResources(services, "InventorySales.MVC.Models.StoredProcedure");
 
 }
 

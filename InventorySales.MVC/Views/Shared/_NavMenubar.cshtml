@@ -216,7 +216,7 @@
                         </p>
                     </a>
                     <ul class="nav nav-treeview">
-                        @if (User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.Supliers.View"))
+                        @if (User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.Suppliers.View"))
                         {
                             <li class="nav-item">
                                 <a asp-controller="Suppliers" asp-action="Index" class="nav-link @Url.MakeActiveClass("Suppliers","Index")">
