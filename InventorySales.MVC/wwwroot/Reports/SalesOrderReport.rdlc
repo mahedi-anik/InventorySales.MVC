@@ -184,43 +184,6 @@
     <ReportSection>
       <Body>
         <ReportItems>
-          <Textbox Name="prm1">
-            <CanGrow>true</CanGrow>
-            <KeepTogether>true</KeepTogether>
-            <Paragraphs>
-              <Paragraph>
-                <TextRuns>
-                  <TextRun>
-                    <Value>=Parameters!prm1.Value</Value>
-                    <Style>
-                      <FontFamily>calibri</FontFamily>
-                      <FontSize>12pt</FontSize>
-                      <FontWeight>Bold</FontWeight>
-                      <TextDecoration>Underline</TextDecoration>
-                    </Style>
-                  </TextRun>
-                </TextRuns>
-                <Style>
-                  <TextAlign>Center</TextAlign>
-                </Style>
-              </Paragraph>
-            </Paragraphs>
-            <rd:DefaultName>prm1</rd:DefaultName>
-            <Top>0.125in</Top>
-            <Left>0.00562in</Left>
-            <Height>0.25in</Height>
-            <Width>7.27349in</Width>
-            <Style>
-              <Border>
-                <Style>None</Style>
-              </Border>
-              <BackgroundColor>Silver</BackgroundColor>
-              <PaddingLeft>2pt</PaddingLeft>
-              <PaddingRight>2pt</PaddingRight>
-              <PaddingTop>2pt</PaddingTop>
-              <PaddingBottom>2pt</PaddingBottom>
-            </Style>
-          </Textbox>
           <Textbox Name="Textbox13">
             <CanGrow>true</CanGrow>
             <KeepTogether>true</KeepTogether>
@@ -250,7 +213,6 @@
             <Left>0.16812in</Left>
             <Height>0.25in</Height>
             <Width>3.05208in</Width>
-            <ZIndex>1</ZIndex>
             <Style>
               <Border>
                 <Style>None</Style>
@@ -292,7 +254,7 @@
             <Left>4.77861in</Left>
             <Height>0.25in</Height>
             <Width>2.5005in</Width>
-            <ZIndex>2</ZIndex>
+            <ZIndex>1</ZIndex>
             <Style>
               <Border>
                 <Style>None</Style>
@@ -328,11 +290,11 @@
               </Paragraph>
             </Paragraphs>
             <rd:DefaultName>Textbox13</rd:DefaultName>
-            <Top>0.88195in</Top>
-            <Left>0.16812in</Left>
+            <Top>0.86805in</Top>
+            <Left>0.17916in</Left>
             <Height>0.25in</Height>
             <Width>3.05208in</Width>
-            <ZIndex>3</ZIndex>
+            <ZIndex>2</ZIndex>
             <Style>
               <Border>
                 <Style>None</Style>
@@ -372,7 +334,7 @@
             <Left>0.16812in</Left>
             <Height>0.25in</Height>
             <Width>3.05208in</Width>
-            <ZIndex>4</ZIndex>
+            <ZIndex>3</ZIndex>
             <Style>
               <Border>
                 <Style>None</Style>
@@ -415,7 +377,7 @@
             <Left>4.77861in</Left>
             <Height>0.25in</Height>
             <Width>2.5005in</Width>
-            <ZIndex>5</ZIndex>
+            <ZIndex>4</ZIndex>
             <Style>
               <Border>
                 <Style>None</Style>
@@ -457,7 +419,7 @@
             <Left>4.77861in</Left>
             <Height>0.25in</Height>
             <Width>2.5005in</Width>
-            <ZIndex>6</ZIndex>
+            <ZIndex>5</ZIndex>
             <Style>
               <Border>
                 <Style>None</Style>
@@ -497,7 +459,7 @@
             <Left>0.16812in</Left>
             <Height>0.25in</Height>
             <Width>3.05208in</Width>
-            <ZIndex>7</ZIndex>
+            <ZIndex>6</ZIndex>
             <Style>
               <Border>
                 <Style>None</Style>
@@ -539,7 +501,7 @@
             <Left>4.77861in</Left>
             <Height>0.25in</Height>
             <Width>2.5005in</Width>
-            <ZIndex>8</ZIndex>
+            <ZIndex>7</ZIndex>
             <Style>
               <Border>
                 <Style>None</Style>
@@ -1033,7 +995,7 @@
             <Left>0.16813in</Left>
             <Height>0.5in</Height>
             <Width>7.11098in</Width>
-            <ZIndex>9</ZIndex>
+            <ZIndex>8</ZIndex>
             <Style>
               <Border>
                 <Style>None</Style>
@@ -1295,7 +1257,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!TotalAmount.Value - Fields!TotalDiscount.Value</Value>
+                                  <Value>=CDec(Fields!TotalAmount.Value) - CDec(Fields!TotalDiscount.Value)</Value>
                                   <Style>
                                     <FontFamily>calibri</FontFamily>
                                     <FontWeight>Bold</FontWeight>
@@ -1501,7 +1463,7 @@
             <Left>8.90095cm</Left>
             <Height>3cm</Height>
             <Width>9.58798cm</Width>
-            <ZIndex>10</ZIndex>
+            <ZIndex>9</ZIndex>
             <Style>
               <Border>
                 <Style>None</Style>
@@ -1531,7 +1493,7 @@
             <Left>6.40095cm</Left>
             <Height>0.6cm</Height>
             <Width>2.5cm</Width>
-            <ZIndex>11</ZIndex>
+            <ZIndex>10</ZIndex>
             <Style>
               <Border>
                 <Style>None</Style>
@@ -1566,7 +1528,7 @@
             <Left>14.42903cm</Left>
             <Height>0.6cm</Height>
             <Width>2.72225cm</Width>
-            <ZIndex>12</ZIndex>
+            <ZIndex>11</ZIndex>
             <Style>
               <Border>
                 <Style>None</Style>
@@ -1604,7 +1566,7 @@
             <Left>1.39685cm</Left>
             <Height>0.6cm</Height>
             <Width>2.72225cm</Width>
-            <ZIndex>13</ZIndex>
+            <ZIndex>12</ZIndex>
             <Style>
               <Border>
                 <Style>None</Style>
@@ -1612,6 +1574,39 @@
               <TopBorder>
                 <Style>Solid</Style>
               </TopBorder>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="prmInv">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Parameters!prmInv.Value</Value>
+                    <Style />
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Center</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <rd:DefaultName>prmInv</rd:DefaultName>
+            <Top>0.30551cm</Top>
+            <Left>0.45508cm</Left>
+            <Height>0.6cm</Height>
+            <Width>18.03386cm</Width>
+            <ZIndex>13</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <BackgroundColor>Gray</BackgroundColor>
               <PaddingLeft>2pt</PaddingLeft>
               <PaddingRight>2pt</PaddingRight>
               <PaddingTop>2pt</PaddingTop>
@@ -1900,7 +1895,7 @@
     </ReportSection>
   </ReportSections>
   <ReportParameters>
-    <ReportParameter Name="prm1">
+    <ReportParameter Name="prmInv">
       <DataType>String</DataType>
       <Prompt>ReportParameter1</Prompt>
     </ReportParameter>
@@ -1913,7 +1908,7 @@
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>0</RowIndex>
-          <ParameterName>prm1</ParameterName>
+          <ParameterName>prmInv</ParameterName>
         </CellDefinition>
       </CellDefinitions>
     </GridLayoutDefinition>

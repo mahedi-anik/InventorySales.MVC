@@ -38,6 +38,10 @@ namespace InventorySales.MVC.Controllers
         {
             var viewModel = new ReportIndexViewModel
             {
+                Products = await _dropdownRepository.GetProductsAsync(),
+                Suppliers = await _dropdownRepository.GetSuppliersAsync(),
+                Salesmen = await _dropdownRepository.GetSalesmenAsync(),
+                Customers = await _dropdownRepository.GetCustomersAsync(),
                 ExpenseTypes = await _dropdownRepository.GetExpenseTypesAsync(),
                 ExpenseHeads = await _dropdownRepository.GetExpenseHeadsAsync()
             };
@@ -98,7 +102,7 @@ namespace InventorySales.MVC.Controllers
 
             Dictionary<string, string> parameters = new Dictionary<string, string>
             {
-                { "prm1", "Invoice" }
+                { "prmInv", "Invoice" }
             };
 
             LocalReport localReport = new LocalReport(path);
@@ -108,7 +112,11 @@ namespace InventorySales.MVC.Controllers
 
             string fileName = $"{invoiceNo}_SalesReport.pdf";
             return File(res.MainStream, mimeType, fileName);
+
+
         }
+
+
 
         public IActionResult StockRegisterReport()
         {
@@ -179,7 +187,7 @@ namespace InventorySales.MVC.Controllers
 
             Dictionary<string, string> parameters = new Dictionary<string, string>
             {
-                { "prm1", $"Purchase List from {formattedStartDate} to {formattedEndDate}" }
+                { "purchaseParam", $"Purchase List from {formattedStartDate} to {formattedEndDate}" }
             };
 
             LocalReport localReport = new LocalReport(path);
@@ -263,7 +271,7 @@ namespace InventorySales.MVC.Controllers
         public IActionResult DateWiseIndividualTypeExpenses(int expenseTypeId, string startDate, string endDate, string expenseTypeName)
         {
             var dt = new DataTable();
-            dt = _expenseReportService.GetDateWiseIndividualExpenseTypeExpenses(expenseTypeId,startDate, endDate);
+            dt = _expenseReportService.GetDateWiseIndividualExpenseTypeExpenses(expenseTypeId, startDate, endDate);
 
             string mimeType = "application/pdf"; // Specify the MIME type for PDF
             int extension = 1; // File extension type for the report
