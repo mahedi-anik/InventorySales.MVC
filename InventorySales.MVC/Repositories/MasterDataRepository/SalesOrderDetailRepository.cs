@@ -1,4 +1,5 @@
 ﻿using InventorySales.MVC.Models.Domain;
+using InventorySales.MVC.Models.DTO;
 using InventorySales.MVC.Models.MasterData;
 using InventorySales.MVC.Repositories.IMasterDataRepository;
 using Microsoft.Data.SqlClient;
@@ -49,6 +50,38 @@ namespace InventorySales.MVC.Repositories.MasterDataRepository
                 var result = await command.ExecuteScalarAsync();
                 return result != null ? $"{result}" : "0";
             }
+        }
+        public async Task<List<StockInfo>> GetAvailableStocksAsync(int productId)
+        {
+            var connection = _context.Database.GetDbConnection();
+            var availableStocks = new List<StockInfo>();
+
+            await using (var command = connection.CreateCommand())
+            {
+                command.CommandText = "SELECT AvailableStock,SupplierId,WareHouseId FROM StockRegister WHERE ProductId = @ProductId";
+                command.Parameters.Add(new SqlParameter("@ProductId", productId));
+                command.CommandType = System.Data.CommandType.Text;
+
+                if (connection.State != System.Data.ConnectionState.Open)
+                {
+                    await connection.OpenAsync();
+                }
+
+                await using (var reader = await command.ExecuteReaderAsync())
+                {
+                    while (await reader.ReadAsync())
+                    {
+                        availableStocks.Add(new StockInfo
+                        {
+                            AvailableStock = reader.GetString(0),
+                            SupplierId = reader.GetInt32(1),
+                            WareHouseId = reader.GetInt32(2),
+                        });
+                    }
+                }
+            }
+
+            return availableStocks.Count > 0 ? availableStocks : new List<StockInfo> { new StockInfo { AvailableStock = "0", SupplierId = 0, WareHouseId = 0 } };
         }
 
     }

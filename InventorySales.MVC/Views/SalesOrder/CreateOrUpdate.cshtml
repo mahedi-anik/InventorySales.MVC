@@ -74,9 +74,14 @@
                                                 <button type="button" id="addDetailBtn" class="btn btn-primary">
                                                     <i class="fa fa-plus-circle" aria-hidden="true"></i> Add Item
                                                 </button>
-                                                <span id="availableStockContainer">
-                                                    <span style="font-weight:bold" class="available-stock-label">Available Stock: N/A</span>
+                                                
+                                                <span class="float-right font-weight-bold">
+                                                   Available Stock:
+                                                    <select id="availableStockDropdown" name="SupplierId">
+                                                    <option value=""></option>
+                                                </select>
                                                 </span>
+                                               
 
                                                 <span id="totalAmountDisplay" class="float-right font-weight-bold">
                                                     Total Amount: <b>৳</b>
@@ -347,10 +352,16 @@
                         type: 'GET',
                         data: { productId: productId },
                         success: function (response) {
-                            if (response && response.stock) {
-                                $('#availableStockContainer .available-stock-label').text('Available Stock: ' + response.stock);
+                            const dropdown = $('#availableStockDropdown');
+                            dropdown.empty(); 
+
+                            if (response && response.stock && response.stock.$values) {
+                                // Iterate through the stock values and create option elements
+                                response.stock.$values.forEach(function (stockItem) {
+                                    dropdown.append('<option value="' + stockItem.supplierId + '">' + stockItem.availableStock + '</option>');
+                                });
                             } else {
-                                $('#availableStockContainer .available-stock-label').text('Available Stock: N/A');
+                                dropdown.append('<option value="">No Stock Available</option>');
                             }
                         },
                         error: function () {

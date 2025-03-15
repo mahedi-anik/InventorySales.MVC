@@ -655,14 +655,14 @@ namespace InventorySales.MVC.Migrations
                     b.Property<decimal>("TotalAmount")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<int>("WarehouseId")
+                    b.Property<int>("WareHouseId")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
 
                     b.HasIndex("SupplierId");
 
-                    b.HasIndex("WarehouseId");
+                    b.HasIndex("WareHouseId");
 
                     b.ToTable("PurchaseOrders");
                 });
@@ -1001,17 +1001,27 @@ namespace InventorySales.MVC.Migrations
                     b.Property<int>("SalesOrderId")
                         .HasColumnType("int");
 
+                    b.Property<int>("SupplierId")
+                        .HasColumnType("int");
+
                     b.Property<decimal>("TotalPrice")
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<decimal>("UnitPrice")
                         .HasColumnType("decimal(18,2)");
 
+                    b.Property<int>("WareHouseId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.HasIndex("ProductId");
 
                     b.HasIndex("SalesOrderId");
+
+                    b.HasIndex("SupplierId");
+
+                    b.HasIndex("WareHouseId");
 
                     b.ToTable("SalesOrderDetails");
                 });
@@ -1410,7 +1420,7 @@ namespace InventorySales.MVC.Migrations
 
                     b.HasOne("InventorySales.MVC.Models.MasterData.Warehouse", "Warehouse")
                         .WithMany("PurchaseOrders")
-                        .HasForeignKey("WarehouseId")
+                        .HasForeignKey("WareHouseId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -1548,9 +1558,25 @@ namespace InventorySales.MVC.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("InventorySales.MVC.Models.MasterData.Supplier", "Supplier")
+                        .WithMany()
+                        .HasForeignKey("SupplierId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("InventorySales.MVC.Models.MasterData.Warehouse", "Warehouse")
+                        .WithMany()
+                        .HasForeignKey("WareHouseId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.Navigation("Product");
 
                     b.Navigation("SalesOrder");
+
+                    b.Navigation("Supplier");
+
+                    b.Navigation("Warehouse");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>

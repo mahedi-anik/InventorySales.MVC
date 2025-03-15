@@ -8,6 +8,12 @@ namespace InventorySales.MVC.Models.MasterData
         public int SalesOrderId { get; set; }
         [ForeignKey(nameof(SalesOrderId))]
         public virtual SalesOrder? SalesOrder { get; set; }
+        public int SupplierId { get; set; }
+        [ForeignKey(nameof(SupplierId))]
+        public virtual Supplier? Supplier { get; set; }
+        public int WareHouseId { get; set; }
+        [ForeignKey(nameof(WareHouseId))]
+        public virtual Warehouse? Warehouse { get; set; }
         public int ProductId { get; set; }
         [ForeignKey(nameof(ProductId))]
         public virtual Product? Product { get; set; }

@@ -259,7 +259,7 @@ namespace InventorySales.MVC.Controllers
         {
             try
             {
-                var stock = await _salesOrderDetailsRepository.GetAvailableStockAsync(productId);
+                var stock = await _salesOrderDetailsRepository.GetAvailableStocksAsync(productId);
                 return Json(new { success = true, stock });
             }
             catch (Exception ex)

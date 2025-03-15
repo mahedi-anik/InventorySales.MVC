@@ -4,7 +4,9 @@ SELECT
     PR.ProductName,
     Q.ProductId,
     Q.SupplierName,
+	Q.SupplierId,
     Q.WarehouseName,
+	Q.WareHouseId,
     CONCAT(SUM(Q.TotalPurchased), ' ', PR.MeasurementName) AS TotalPurchased,
     CONCAT(SUM(Q.TotalSold), ' ', PR.MeasurementName) AS TotalSold,
     CONCAT(SUM(Q.AvailableStock), ' ', PR.MeasurementName) AS AvailableStock,
@@ -14,7 +16,9 @@ FROM
     (
         SELECT
             P.SupplierName,
+			P.SupplierId,
             P.WarehouseName,
+			P.WarehouseId,
             P.ProductId,
             ISNULL(SUM(P.Quantity), 0) AS TotalPurchased,
             P.UnitPrice,
@@ -24,7 +28,9 @@ FROM
             (
                 SELECT
                     S.SupplierName,
+					S.Id as SupplierId,
                     W.WarehouseName,
+					W.Id as WareHouseId,
                     PO.ProductId,
                     PO.Quantity,
                     PO.UnitPrice
@@ -51,7 +57,9 @@ FROM
         GROUP BY
             P.ProductId,
             P.SupplierName,
+			P.SupplierId,
             P.WarehouseName,
+			P.WareHouseId,
             P.UnitPrice
     ) AS Q
 LEFT JOIN
@@ -73,6 +81,8 @@ GROUP BY
     PR.ProductName,
     Q.ProductId,
     Q.SupplierName,
+	Q.SupplierId,
     Q.WarehouseName,
+	Q.WareHouseId,
     PR.MeasurementName;
 
