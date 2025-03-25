@@ -121,7 +121,7 @@
                                                             <span asp-validation-for="SalesOrderDetails[i].UnitPrice" class="text-danger"></span>
                                                         </div>
                                                     </div>
-                                                    <div class="col-md-6 col-lg-2 mb-3">
+                                                    <div class="col-md-6 col-lg-1 mb-3">
                                                         <div class="form-group">
                                                             <label asp-for="SalesOrderDetails[i].Discount" class="control-label">Discount</label>
                                                             <input asp-for="SalesOrderDetails[i].Discount" class="form-control" type="number" step="0.01"  />
@@ -213,6 +213,47 @@
             $('.select2bs4').select2({
                 theme: 'bootstrap4'
             });
+
+            // Function to fetch available stock for the selected product
+            function fetchAvailableStockForSelectedProducts() {
+                $('#detailsContainer .detail-row').each(function () {
+                    var $row = $(this);
+                    var productId = $row.find('select[name$=".ProductId"]').val();
+                    var selectedSupplierId = $row.find('.supplier-id').val();
+                    var selectedWarehouseId = $row.find('.warehouse-id').val();
+
+                    if (productId) {
+                        $.ajax({
+                            url: '/SalesOrder/GetAvailableStock',
+                            type: 'GET',
+                            data: { productId: productId },
+                            success: function (data) {
+                                var $availableStockDropdown = $row.find('.available-stock');
+                                $availableStockDropdown.empty().append('<option value="">Select Stock</option>');
+                                if (data.stock && data.stock.$values) {
+                                    data.stock.$values.forEach(function (stock) {
+                                        $availableStockDropdown.append(
+                                            `<option value="${stock.supplierId},${stock.wareHouseId}">${stock.availableStock}</option>`
+                                        );
+                                    });
+                                }
+                                // Set the selected value based on existing data
+                                if (selectedSupplierId && selectedWarehouseId) {
+                                    $availableStockDropdown.val(`${selectedSupplierId},${selectedWarehouseId}`);
+                                }
+                            },
+                            error: function () {
+                                console.log('Error fetching available stock.');
+                            }
+                        });
+                    }
+                });
+            }
+
+            // Call the function on page load to fetch available stock for existing products
+            fetchAvailableStockForSelectedProducts();
+
+
             // Fetch SellingPrice on product selection and auto-fill Unit Price
             $(document).on('change', 'select[name$=".ProductId"]', function () {
                 var $row = $(this).closest('.row');
