@@ -60,7 +60,7 @@ namespace InventorySales.MVC.Repositories.MasterDataRepository
 
             await using (var command = connection.CreateCommand())
             {
-                command.CommandText = "SELECT AvailableStock,SupplierId,WareHouseId FROM StockRegister WHERE ProductId = @ProductId";
+                command.CommandText = "SELECT AvailableStock,SupplierId,SupplierName,WareHouseId,WarehouseName FROM StockRegister WHERE ProductId = @ProductId";
                 command.Parameters.Add(new SqlParameter("@ProductId", productId));
                 command.CommandType = System.Data.CommandType.Text;
 
@@ -77,8 +77,10 @@ namespace InventorySales.MVC.Repositories.MasterDataRepository
                         {
                             AvailableStock = reader.GetString(0),
                             SupplierId = reader.GetInt32(1),
-                            WareHouseId = reader.GetInt32(2),
-                        });
+							SupplierName= reader.GetString(2),
+							WareHouseId = reader.GetInt32(3),
+							WarehouseName = reader.GetString(4),
+						});
                     }
                 }
             }

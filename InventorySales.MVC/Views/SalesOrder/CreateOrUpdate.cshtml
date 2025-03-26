@@ -94,7 +94,7 @@
                                                             <span asp-validation-for="SalesOrderDetails[i].ProductId" class="text-danger"></span>
                                                         </div>
                                                     </div>
-                                                    <div class="col-md-6 col-lg-2 mb-3">
+                                                    <div class="col-md-6 col-lg-3 mb-3">
                                                         <div class="form-group">
                                                             <label class="control-label">Available Stock</label>
                                                             <select class="form-control available-stock"
@@ -114,9 +114,9 @@
                                                             <span asp-validation-for="SalesOrderDetails[i].Quantity" class="text-danger"></span>
                                                         </div>
                                                     </div>
-                                                    <div class="col-md-6 col-lg-2 mb-3">
+                                                    <div class="col-md-6 col-lg-1 mb-3">
                                                         <div class="form-group">
-                                                            <label asp-for="SalesOrderDetails[i].UnitPrice" class="control-label">Unit Price</label>
+                                                            <label asp-for="SalesOrderDetails[i].UnitPrice" class="control-label">U. Price</label>
                                                             <input asp-for="SalesOrderDetails[i].UnitPrice" class="form-control" type="number" step="0.01" required />
                                                             <span asp-validation-for="SalesOrderDetails[i].UnitPrice" class="text-danger"></span>
                                                         </div>
@@ -128,9 +128,9 @@
                                                             <span asp-validation-for="SalesOrderDetails[i].Discount" class="text-danger"></span>
                                                         </div>
                                                     </div>
-                                                    <div class="col-md-6 col-lg-2 mb-3">
+                                                    <div class="col-md-6 col-lg-1 mb-3">
                                                         <div class="form-group">
-                                                            <label asp-for="SalesOrderDetails[i].TotalPrice" class="control-label">Total Price</label>
+                                                            <label asp-for="SalesOrderDetails[i].TotalPrice" class="control-label">Total</label>
                                                             <input asp-for="SalesOrderDetails[i].TotalPrice" class="form-control" type="number" step="0.01" readonly />
                                                             <span asp-validation-for="SalesOrderDetails[i].TotalPrice" class="text-danger"></span>
                                                         </div>
@@ -233,7 +233,9 @@
                                 if (data.stock && data.stock.$values) {
                                     data.stock.$values.forEach(function (stock) {
                                         $availableStockDropdown.append(
-                                            `<option value="${stock.supplierId},${stock.wareHouseId}">${stock.availableStock}</option>`
+                                            `<option value="${stock.supplierId},${stock.wareHouseId}">
+                                                     ${stock.availableStock} - ${stock.supplierName} - ${stock.warehouseName}
+                                            </option>`
                                         );
                                     });
                                 }
@@ -295,7 +297,7 @@
                                     <span class="text-danger"></span>
                                 </div>
                             </div>
-                                    <div class="col-md-6 col-lg-2 mb-3">
+                                    <div class="col-md-6 col-lg-3 mb-3">
             <div class="form-group">
                 <label class="control-label">Available Stock</label>
                 <select class="form-control available-stock" data-row-index="${index}">
@@ -312,9 +314,9 @@
                                     <span class="text-danger"></span>
                                 </div>
                             </div>
-                            <div class="col-md-2">
+                            <div class="col-md-1">
                                 <div class="form-group">
-                                    <label for="SalesOrderDetails_${index}__UnitPrice" class="control-label">Unit Price</label>
+                                    <label for="SalesOrderDetails_${index}__UnitPrice" class="control-label">U. Price</label>
                                     <input id="SalesOrderDetails_${index}__UnitPrice" name="SalesOrderDetails[${index}].UnitPrice" type="number" step="0.01" class="form-control" required />
                                     <span class="text-danger"></span>
                                 </div>
@@ -326,14 +328,14 @@
                                     <span class="text-danger"></span>
                                 </div>
                             </div>
-                            <div class="col-md-2">
+                            <div class="col-md-1">
                                 <div class="form-group">
-                                    <label for="SalesOrderDetails_${index}__TotalPrice" class="control-label">Total Price</label>
+                                    <label for="SalesOrderDetails_${index}__TotalPrice" class="control-label">Total</label>
                                     <input id="SalesOrderDetails_${index}__TotalPrice" name="SalesOrderDetails[${index}].TotalPrice" type="number" step="0.01" class="form-control" readonly />
                                     <span class="text-danger"></span>
                                 </div>
                             </div>
-                            <div class="col-md-1 d-flex align-items-end">
+                                    <div class="col-md-6 col-lg-1 mb-3 d-flex align-items-end">
                                 <div class="form-group">
                                     <button type="button" class="btn btn-danger remove-detail-btn">
                                         <i class="fas fa-trash" aria-hidden="true"></i>
@@ -415,7 +417,9 @@
                             if (response.stock && response.stock.$values) {
                                 response.stock.$values.forEach(function (stock) {
                                     $availableStockDropdown.append(
-                                        `<option value="${stock.supplierId},${stock.wareHouseId}">${stock.availableStock}</option>`
+                                        `<option value="${stock.supplierId},${stock.wareHouseId}">
+                                         ${stock.availableStock} - ${stock.supplierName} - ${stock.warehouseName}
+                                        </option>`
                                     );
                                 });
                             }
