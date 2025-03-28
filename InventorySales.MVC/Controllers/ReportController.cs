@@ -210,7 +210,7 @@ namespace InventorySales.MVC.Controllers
 
             string mimeType = "application/pdf"; // Specify the MIME type for PDF
             int extension = 1; // File extension type for the report
-            var path = $"{_webHostEnvironment.WebRootPath}\\Reports\\DateWiseSales.rdlc";
+            var path = $"{_webHostEnvironment.WebRootPath}\\Reports\\DateWiseSalesReport.rdlc";
 
             // Format the startDate and endDate 
             DateTime start = DateTime.Parse(startDate);
