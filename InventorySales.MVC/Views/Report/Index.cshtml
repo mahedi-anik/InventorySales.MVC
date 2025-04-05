@@ -29,12 +29,15 @@
             <div class="form-group row">
                 <label class="col-sm-2 col-form-label">Product</label>
                 <div class="input-group col-sm-4">
-                    <select asp-items="@(new SelectList(Model.Products, "Id", "ProductName"))" class="form-control select2bs4" style="width: 100%;">
+                    <select id="productId" asp-items="@(new SelectList(Model.Products, "Id", "ProductName"))" class="form-control select2bs4" style="width: 100%;">
                     </select>
                 </div>
                 <div class="input-group col-sm-6">
-                    <button type="button" class="btn btn-success" id="dateWiseIndividualTypeExpenseBtn">
-                        Product Wise Ledger
+                    <button type="button" class="btn btn-success" id="dateProductWisePurchaseBtn">
+                        Product Purchase
+                    </button>&nbsp;
+                    <button type="button" class="btn btn-success" id="dateProductWiseSalesBtn">
+                        Product Sales
                     </button>&nbsp;
                 </div>
             </div>
@@ -162,6 +165,42 @@
                 var startDate = dateRange[0];
                 var endDate = dateRange[1];
                 window.location.href = '@Url.Action("DateWiseSales", "Report")?startDate=' + encodeURIComponent(startDate) + '&endDate=' + encodeURIComponent(endDate);
+            } else {
+                alert('Please select a valid date range.');
+            }
+        });
+
+        // Date Wise Individual Product Purchase
+        document.getElementById('dateProductWisePurchaseBtn').addEventListener('click', function () {
+            var dateRange = document.getElementById('inventoryDateRange').value.split(' - ');
+            var productId = document.getElementById('productId').value;
+            if (dateRange.length === 2) {
+                var startDate = dateRange[0];
+                var endDate = dateRange[1];
+                window.location.href = '@Url.Action("ProductWisePurchase", "Report")?startDate='
+                    + encodeURIComponent(startDate)
+                    + '&endDate='
+                    + encodeURIComponent(endDate)
+                    + '&productId='
+                    + encodeURIComponent(productId);
+            } else {
+                alert('Please select a valid date range.');
+            }
+        });
+
+        // Date Wise Individual Product Sales
+        document.getElementById('dateProductWiseSalesBtn').addEventListener('click', function () {
+            var dateRange = document.getElementById('inventoryDateRange').value.split(' - ');
+            var productId = document.getElementById('productId').value;
+            if (dateRange.length === 2) {
+                var startDate = dateRange[0];
+                var endDate = dateRange[1];
+                window.location.href = '@Url.Action("ProductWiseSales", "Report")?startDate='
+                    + encodeURIComponent(startDate)
+                    + '&endDate='
+                    + encodeURIComponent(endDate)
+                    + '&productId='
+                    + encodeURIComponent(productId);
             } else {
                 alert('Please select a valid date range.');
             }

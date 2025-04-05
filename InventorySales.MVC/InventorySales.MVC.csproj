@@ -119,10 +119,20 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>ExpenseDataSet.xsd</DependentUpon>
     </Compile>
+    <Compile Update="Models\ReportsDataSet\ProductPurchaseOrderDataSet.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>ProductPurchaseOrderDataSet.xsd</DependentUpon>
+    </Compile>
     <Compile Update="Models\ReportsDataSet\PurchaseOrderDataSet.Designer.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
       <DependentUpon>PurchaseOrderDataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="Models\ReportsDataSet\SalesOrderDataSet.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>SalesOrderDataSet.xsd</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup>
@@ -132,6 +142,12 @@
     <Content Update="wwwroot\Reports\DateWiseIndividualTypeExpenseReport.rdlc">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <Content Update="wwwroot\Reports\ProductWiseSalesReport.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Update="wwwroot\Reports\ProductWisePurchaseReport.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
   <ItemGroup>
     <None Update="Models\ReportsDataSet\ExpenseDataSet.xsd">
@@ -139,9 +155,19 @@
       <LastGenOutput>ExpenseDataSet.Designer.cs</LastGenOutput>
       <Generator>MSDataSetGenerator</Generator>
     </None>
+    <None Update="Models\ReportsDataSet\ProductPurchaseOrderDataSet.xsd">
+      <SubType>Designer</SubType>
+      <LastGenOutput>ProductPurchaseOrderDataSet.Designer.cs</LastGenOutput>
+      <Generator>MSDataSetGenerator</Generator>
+    </None>
     <None Update="Models\ReportsDataSet\PurchaseOrderDataSet.xsd">
       <SubType>Designer</SubType>
       <LastGenOutput>PurchaseOrderDataSet.Designer.cs</LastGenOutput>
+      <Generator>MSDataSetGenerator</Generator>
+    </None>
+    <None Update="Models\ReportsDataSet\SalesOrderDataSet.xsd">
+      <SubType>Designer</SubType>
+      <LastGenOutput>SalesOrderDataSet.Designer.cs</LastGenOutput>
       <Generator>MSDataSetGenerator</Generator>
     </None>
   </ItemGroup>

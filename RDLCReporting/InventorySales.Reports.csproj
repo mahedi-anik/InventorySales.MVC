@@ -51,10 +51,20 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>ExpenseDataSet.xsd</DependentUpon>
     </Compile>
+    <Compile Include="DataSet\ProductPurchaseOrderDataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ProductPurchaseOrderDataSet.xsd</DependentUpon>
+    </Compile>
     <Compile Include="DataSet\PurchaseOrderDataSet.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>PurchaseOrderDataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="DataSet\SalesOrderDataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SalesOrderDataSet.xsd</DependentUpon>
     </Compile>
     <Compile Include="Form1.cs">
       <SubType>Form</SubType>
@@ -91,6 +101,17 @@
     <None Include="DataSet\ExpenseDataSet.xss">
       <DependentUpon>ExpenseDataSet.xsd</DependentUpon>
     </None>
+    <None Include="DataSet\ProductPurchaseOrderDataSet.xsc">
+      <DependentUpon>ProductPurchaseOrderDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="DataSet\ProductPurchaseOrderDataSet.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>ProductPurchaseOrderDataSet.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="DataSet\ProductPurchaseOrderDataSet.xss">
+      <DependentUpon>ProductPurchaseOrderDataSet.xsd</DependentUpon>
+    </None>
     <None Include="DataSet\PurchaseOrderDataSet.xsc">
       <DependentUpon>PurchaseOrderDataSet.xsd</DependentUpon>
     </None>
@@ -101,6 +122,17 @@
     </None>
     <None Include="DataSet\PurchaseOrderDataSet.xss">
       <DependentUpon>PurchaseOrderDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="DataSet\SalesOrderDataSet.xsc">
+      <DependentUpon>SalesOrderDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="DataSet\SalesOrderDataSet.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>SalesOrderDataSet.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="DataSet\SalesOrderDataSet.xss">
+      <DependentUpon>SalesOrderDataSet.xsd</DependentUpon>
     </None>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>

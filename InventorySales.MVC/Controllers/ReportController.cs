@@ -234,6 +234,68 @@ namespace InventorySales.MVC.Controllers
             return File(res.MainStream, mimeType, fileName);
         }
 
+        public IActionResult ProductWisePurchase(string startDate, string endDate, int productId)
+        {
+            var dt = new DataTable();
+            dt = _inventoryReportServices.GetProductWisePurchase(startDate, endDate, productId);
+
+            string mimeType = "application/pdf"; // Specify the MIME type for PDF
+            int extension = 1; // File extension type for the report
+            var path = $"{_webHostEnvironment.WebRootPath}\\Reports\\ProductWisePurchaseReport.rdlc";
+
+            // Format the startDate and endDate 
+            DateTime start = DateTime.Parse(startDate);
+            DateTime end = DateTime.Parse(endDate);
+            string formattedStartDate = start.ToString("yyyy-MM-dd");
+            string formattedEndDate = end.ToString("yyyy-MM-dd");
+
+            Dictionary<string, string> parameters = new Dictionary<string, string>
+            {
+                { "purchaseParam", $"Purchase List from {formattedStartDate} to {formattedEndDate}" }
+            };
+
+            LocalReport localReport = new LocalReport(path);
+            localReport.AddDataSource("ProductPurchaseOrderDataSet", dt);
+
+            var res = localReport.Execute(RenderType.Pdf, extension, parameters, mimeType);
+
+            // Create the filename with dates
+            string fileName = $"PurchaseReport_{formattedStartDate} to {formattedEndDate}.pdf";
+
+            return File(res.MainStream, mimeType, fileName);
+        }
+
+        public IActionResult ProductWiseSales(string startDate, string endDate, int productId)
+        {
+            var dt = new DataTable();
+            dt = _inventoryReportServices.GetProductWiseSales(startDate, endDate, productId);
+
+            string mimeType = "application/pdf"; // Specify the MIME type for PDF
+            int extension = 1; // File extension type for the report
+            var path = $"{_webHostEnvironment.WebRootPath}\\Reports\\ProductWiseSalesReport.rdlc";
+
+            // Format the startDate and endDate 
+            DateTime start = DateTime.Parse(startDate);
+            DateTime end = DateTime.Parse(endDate);
+            string formattedStartDate = start.ToString("yyyy-MM-dd");
+            string formattedEndDate = end.ToString("yyyy-MM-dd");
+
+            Dictionary<string, string> parameters = new Dictionary<string, string>
+            {
+                { "prm1", $"Sales List from {formattedStartDate} to {formattedEndDate}" }
+            };
+
+            LocalReport localReport = new LocalReport(path);
+            localReport.AddDataSource("SalesOrderDataSet", dt);
+
+            var res = localReport.Execute(RenderType.Pdf, extension, parameters, mimeType);
+
+            // Create the filename with dates
+            string fileName = $"SalesReport_{formattedStartDate} to {formattedEndDate}.pdf";
+
+            return File(res.MainStream, mimeType, fileName);
+        }
+
         #endregion
 
         #region Expense Reports Methods

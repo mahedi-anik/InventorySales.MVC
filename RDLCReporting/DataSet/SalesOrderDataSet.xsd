@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="SalesOrderDataSet" targetNamespace="http://tempuri.org/SalesOrderDataSet.xsd" xmlns:mstns="http://tempuri.org/SalesOrderDataSet.xsd" xmlns="http://tempuri.org/SalesOrderDataSet.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="SalesOrderDataSet" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_UserDSName="SalesOrderDataSet" msprop:Generator_DataSetName="SalesOrderDataSet">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="SalesOrderDataSet" msprop:Generator_RowEvHandlerName="SalesOrderDataSetRowChangeEventHandler" msprop:Generator_RowDeletedName="SalesOrderDataSetRowDeleted" msprop:Generator_RowDeletingName="SalesOrderDataSetRowDeleting" msprop:Generator_RowEvArgName="SalesOrderDataSetRowChangeEvent" msprop:Generator_TablePropName="_SalesOrderDataSet" msprop:Generator_RowChangedName="SalesOrderDataSetRowChanged" msprop:Generator_RowChangingName="SalesOrderDataSetRowChanging" msprop:Generator_TableClassName="SalesOrderDataSetDataTable" msprop:Generator_RowClassName="SalesOrderDataSetRow" msprop:Generator_TableVarName="tableSalesOrderDataSet" msprop:Generator_UserTableName="SalesOrderDataSet">
+          <xs:complexType>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

@@ -144,9 +144,51 @@ namespace InventorySales.MVC.Models.ReportServices
             return dt;
         }
 
+        public DataTable GetProductWisePurchase(string startDate, string endDate, int productId)
+        {
+            var dt = new DataTable();
 
+            using (var conn = new SqlConnection(_connectionString))
+            {
+                using (var cmd = new SqlCommand("ProductWisePurchase", conn))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@StartDate", startDate);
+                    cmd.Parameters.AddWithValue("@EndDate", endDate);
+                    cmd.Parameters.AddWithValue("@ProductId", productId);
 
+                    using (var da = new SqlDataAdapter(cmd))
+                    {
+                        da.Fill(dt);
+                    }
+                }
+            }
 
+            return dt;
+        }
+
+        public DataTable GetProductWiseSales(string startDate, string endDate, int productId)
+        {
+            var dt = new DataTable();
+
+            using (var conn = new SqlConnection(_connectionString))
+            {
+                using (var cmd = new SqlCommand("ProductWiseSales", conn))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@StartDate", startDate);
+                    cmd.Parameters.AddWithValue("@EndDate", endDate);
+                    cmd.Parameters.AddWithValue("@ProductId", productId);
+
+                    using (var da = new SqlDataAdapter(cmd))
+                    {
+                        da.Fill(dt);
+                    }
+                }
+            }
+
+            return dt;
+        }
 
 
 
