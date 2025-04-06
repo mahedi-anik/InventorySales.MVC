@@ -134,12 +134,28 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>SalesOrderDataSet.xsd</DependentUpon>
     </Compile>
+    <Compile Update="Models\ReportsDataSet\SupplierPurchaseOrderDataSet.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>SupplierPurchaseOrderDataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="Models\ReportsDataSet\SupplierSalesOrderDataSet.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>SupplierSalesOrderDataSet.xsd</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <Content Update="wwwroot\Reports\DateWiseIndividualHeadExpenseReport.rdlc">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Update="wwwroot\Reports\DateWiseIndividualTypeExpenseReport.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Update="wwwroot\Reports\SupplierWiseSalesReport.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Update="wwwroot\Reports\SupplierWisePurchaseReport.rdlc">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Update="wwwroot\Reports\ProductWiseSalesReport.rdlc">
@@ -168,6 +184,16 @@
     <None Update="Models\ReportsDataSet\SalesOrderDataSet.xsd">
       <SubType>Designer</SubType>
       <LastGenOutput>SalesOrderDataSet.Designer.cs</LastGenOutput>
+      <Generator>MSDataSetGenerator</Generator>
+    </None>
+    <None Update="Models\ReportsDataSet\SupplierPurchaseOrderDataSet.xsd">
+      <SubType>Designer</SubType>
+      <LastGenOutput>SupplierPurchaseOrderDataSet.Designer.cs</LastGenOutput>
+      <Generator>MSDataSetGenerator</Generator>
+    </None>
+    <None Update="Models\ReportsDataSet\SupplierSalesOrderDataSet.xsd">
+      <SubType>Designer</SubType>
+      <LastGenOutput>SupplierSalesOrderDataSet.Designer.cs</LastGenOutput>
       <Generator>MSDataSetGenerator</Generator>
     </None>
   </ItemGroup>

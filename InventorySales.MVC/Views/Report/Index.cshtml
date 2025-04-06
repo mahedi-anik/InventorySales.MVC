@@ -6,7 +6,7 @@
         <div class="card-body">
             <div class="form-group row">
                 <label class="col-sm-2 col-form-label">Date range:</label>
-                <div class="input-group col-sm-4">
+                <div class="input-group col-sm-3">
                     <div class="input-group-prepend">
                         <span class="input-group-text">
                             <i class="far fa-calendar-alt"></i>
@@ -14,67 +14,118 @@
                     </div>
                     <input type="text" class="form-control float-right" id="inventoryDateRange" name="inventoryDateRange">
                 </div>
-                <div class="input-group col-sm-6">
-                    <button type="button" class="btn btn-success" id="dateWisePurchaseBtn">
-                        Date Wise Purchase
-                    </button>&nbsp;
-                    <button type="button" class="btn btn-success" id="dateWiseSalesBtn">
-                        Date Wise Sales
-                    </button>&nbsp;
-                    <a href="@Url.Action("StockRegisterReport", "Report")" class="btn btn-success">
-                        Stock Register
-                    </a>
+                <div class="col-sm-7">
+                    <div class="row g-2">
+                        <div class="col">
+                            <button type="button" class="btn btn-outline-primary w-100" id="dateWisePurchaseBtn">
+                                Daily Purchases
+                            </button>
+                        </div>
+                        <div class="col">
+                            <button type="button" class="btn btn-outline-primary w-100" id="dateWiseSalesBtn">
+                                Daily Sales
+                            </button>
+                        </div>
+                        <div class="col">
+                            <a href="@Url.Action("StockRegisterReport", "Report")" class="btn btn-outline-primary w-100">
+                                Stock Register
+                            </a>
+                        </div>
+                        <div class="col">
+                            <a href="@Url.Action("StockRegisterReport", "Report")" class="btn btn-outline-primary w-100">
+                                P&L Statement
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="form-group row">
                 <label class="col-sm-2 col-form-label">Product</label>
-                <div class="input-group col-sm-4">
+                <div class="input-group col-sm-3">
                     <select id="productId" asp-items="@(new SelectList(Model.Products, "Id", "ProductName"))" class="form-control select2bs4" style="width: 100%;">
                     </select>
                 </div>
-                <div class="input-group col-sm-6">
-                    <button type="button" class="btn btn-success" id="dateProductWisePurchaseBtn">
-                        Product Purchase
-                    </button>&nbsp;
-                    <button type="button" class="btn btn-success" id="dateProductWiseSalesBtn">
-                        Product Sales
-                    </button>&nbsp;
+                <div class="col-sm-7">
+                    <div class="row g-2">
+                        <div class="col">
+                            <button type="button" class="btn btn-outline-primary w-100" id="dateProductWisePurchaseBtn">
+                                Product Purchase
+                            </button>
+                        </div>
+                        <div class="col">
+                            <button type="button" class="btn btn-outline-primary w-100" id="dateProductWiseSalesBtn">
+                                Product Sales
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="form-group row">
                 <label class="col-sm-2 col-form-label">Supplier</label>
-                <div class="input-group col-sm-4">
-                    <select asp-items="@(new SelectList(Model.Suppliers, "Id", "SupplierName"))" class="form-control select2bs4" style="width: 100%;">
+                <div class="input-group col-sm-3">
+                    <select id="supplierId" asp-items="@(new SelectList(Model.Suppliers, "Id", "SupplierName"))" class="form-control select2bs4" style="width: 100%;">
                     </select>
                 </div>
-                <div class="input-group col-sm-6">
-                    <button type="button" class="btn btn-success" id="dateWiseIndividualTypeExpenseBtn">
-                        Type Wise Expense
-                    </button>&nbsp;
+                <div class="col-sm-7">
+                    <div class="row g-2">
+                        <div class="col">
+                            <button type="button" class="btn btn-outline-primary w-100" id="supplierWisePurchaseBtn">
+                                Supplier Wise Purchase
+                            </button>
+                        </div>
+                        <div class="col">
+                            <button type="button" class="btn btn-outline-primary w-100" id="supplierWiseSalesBtn">
+                                Supplier Wise Sales
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="form-group row">
                 <label class="col-sm-2 col-form-label">Customer</label>
-                <div class="input-group col-sm-4">
+                <div class="input-group col-sm-3">
                     <select asp-items="@(new SelectList(Model.Customers, "Id", "CustomerName"))" class="form-control select2bs4" style="width: 100%;">
                     </select>
                 </div>
-                <div class="input-group col-sm-6">
-                    <button type="button" class="btn btn-success" id="dateWiseIndividualTypeExpenseBtn">
-                        Type Wise Expense
-                    </button>&nbsp;
+                <div class="col-sm-7">
+                    <div class="row g-2">
+                        <div class="col">
+                            <button type="button" class="btn btn-outline-primary w-100" id="customerWiseSalesBtn">
+                                Customer Sales
+                            </button>
+                        </div>
+                        <div class="col">
+                            <button type="button" class="btn btn-outline-primary w-100" id="customerWiseDueBtn">
+                                Customer Due
+                            </button>
+                        </div>
+                        <div class="col">
+                            <button type="button" class="btn btn-outline-primary w-100" id="dueListBtn">
+                                Due List
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="form-group row">
                 <label class="col-sm-2 col-form-label">Salesmen</label>
-                <div class="input-group col-sm-4">
+                <div class="input-group col-sm-3">
                     <select asp-items="@(new SelectList(Model.Salesmen, "Id", "SalesmanName"))" class="form-control select2bs4" style="width: 100%;">
                     </select>
                 </div>
-                <div class="input-group col-sm-6">
-                    <button type="button" class="btn btn-success" id="dateWiseIndividualTypeExpenseBtn">
-                        Type Wise Expense
-                    </button>&nbsp;
+                <div class="col-sm-7">
+                    <div class="row g-2">
+                        <div class="col">
+                            <button type="button" class="btn btn-outline-primary w-100" id="salesmanWiseSalesBtn">
+                                Salesman Wise Sales
+                            </button>
+                        </div>
+                        <div class="col">
+                            <button type="button" class="btn btn-outline-primary w-100" id="salesmanWiseReceiveBtn">
+                                Salesman Wise Receive
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -86,7 +137,7 @@
         <div class="card-body">
             <div class="form-group row">
                 <label class="col-sm-2 col-form-label">Date range:</label>
-                <div class="input-group col-sm-4">
+                <div class="input-group col-sm-3">
                     <div class="input-group-prepend">
                         <span class="input-group-text">
                             <i class="far fa-calendar-alt"></i>
@@ -94,33 +145,33 @@
                     </div>
                     <input type="text" class="form-control float-right" id="expenseDateRange" name="expenseDateRange">
                 </div>
-                <div class="input-group col-sm-6">
-                    <button type="button" class="btn btn-success" id="dateWiseExpenseBtn">
+                <div class="input-group col-sm-7">
+                    <button type="button" class="btn btn-outline-primary" id="dateWiseExpenseBtn">
                         Date Wise Expense
                     </button>&nbsp;
                 </div>
             </div>
             <div class="form-group row">
                 <label class="col-sm-2 col-form-label">Expense Type</label>
-                <div class="input-group col-sm-4">
+                <div class="input-group col-sm-3">
                     <select id="ExpenseHead_ExpenseTypeId" asp-items="@(new SelectList(Model.ExpenseTypes, "Id", "ExpenseTypeName"))" class="form-control select2bs4" style="width: 100%;">
                     </select>
                 </div>
-                <div class="input-group col-sm-6">
-                    <button type="button" class="btn btn-success" id="dateWiseIndividualTypeExpenseBtn">
+                <div class="input-group col-sm-7">
+                    <button type="button" class="btn btn-outline-primary" id="dateWiseIndividualTypeExpenseBtn">
                         Type Wise Expense
                     </button>&nbsp;
                 </div>
             </div>
             <div class="form-group row">
                 <label class="col-sm-2 col-form-label">Expense Head</label>
-                <div class="input-group col-sm-4">
+                <div class="input-group col-sm-3">
                     <select id="Expense_ExpenseHeadId"  asp-items="@(new SelectList(Model.ExpenseHeads, "Id", "ExpenseHeadName"))" class="form-control select2bs4" style="width: 100%;">
                         <option value="">Select Expense Head</option>
                     </select>
                 </div>
-                <div class="input-group col-sm-6">
-                    <button type="button" class="btn btn-success" id="dateWiseIndividualHeadExpenseBtn">
+                <div class="input-group col-sm-7">
+                    <button type="button" class="btn btn-outline-primary" id="dateWiseIndividualHeadExpenseBtn">
                         Head Wise Expense
                     </button>&nbsp;
                 </div>
@@ -201,6 +252,42 @@
                     + encodeURIComponent(endDate)
                     + '&productId='
                     + encodeURIComponent(productId);
+            } else {
+                alert('Please select a valid date range.');
+            }
+        });
+
+        // Date Wise Individual Supplier Purchase
+        document.getElementById('supplierWisePurchaseBtn').addEventListener('click', function () {
+            var dateRange = document.getElementById('inventoryDateRange').value.split(' - ');
+            var supplierId = document.getElementById('supplierId').value;
+            if (dateRange.length === 2) {
+                var startDate = dateRange[0];
+                var endDate = dateRange[1];
+                window.location.href = '@Url.Action("SupplierWisePurchase", "Report")?startDate='
+                    + encodeURIComponent(startDate)
+                    + '&endDate='
+                    + encodeURIComponent(endDate)
+                    + '&supplierId='
+                    + encodeURIComponent(supplierId);
+            } else {
+                alert('Please select a valid date range.');
+            }
+        });
+
+        // Date Wise Individual Supplier Sales
+        document.getElementById('supplierWiseSalesBtn').addEventListener('click', function () {
+            var dateRange = document.getElementById('inventoryDateRange').value.split(' - ');
+            var supplierId = document.getElementById('supplierId').value;
+            if (dateRange.length === 2) {
+                var startDate = dateRange[0];
+                var endDate = dateRange[1];
+                window.location.href = '@Url.Action("SupplierWiseSales", "Report")?startDate='
+                    + encodeURIComponent(startDate)
+                    + '&endDate='
+                    + encodeURIComponent(endDate)
+                    + '&supplierId='
+                    + encodeURIComponent(supplierId);
             } else {
                 alert('Please select a valid date range.');
             }

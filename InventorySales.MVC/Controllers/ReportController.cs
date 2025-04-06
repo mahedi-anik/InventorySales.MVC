@@ -260,7 +260,7 @@ namespace InventorySales.MVC.Controllers
             var res = localReport.Execute(RenderType.Pdf, extension, parameters, mimeType);
 
             // Create the filename with dates
-            string fileName = $"PurchaseReport_{formattedStartDate} to {formattedEndDate}.pdf";
+            string fileName = $"ProductPurchaseReport_{formattedStartDate} to {formattedEndDate}.pdf";
 
             return File(res.MainStream, mimeType, fileName);
         }
@@ -291,7 +291,69 @@ namespace InventorySales.MVC.Controllers
             var res = localReport.Execute(RenderType.Pdf, extension, parameters, mimeType);
 
             // Create the filename with dates
-            string fileName = $"SalesReport_{formattedStartDate} to {formattedEndDate}.pdf";
+            string fileName = $"ProductSalesReport_{formattedStartDate} to {formattedEndDate}.pdf";
+
+            return File(res.MainStream, mimeType, fileName);
+        }
+
+        public IActionResult SupplierWisePurchase(string startDate, string endDate, int supplierId)
+        {
+            var dt = new DataTable();
+            dt = _inventoryReportServices.GetSupplierWisePurchase(startDate, endDate, supplierId);
+
+            string mimeType = "application/pdf"; // Specify the MIME type for PDF
+            int extension = 1; // File extension type for the report
+            var path = $"{_webHostEnvironment.WebRootPath}\\Reports\\SupplierWisePurchaseReport.rdlc";
+
+            // Format the startDate and endDate 
+            DateTime start = DateTime.Parse(startDate);
+            DateTime end = DateTime.Parse(endDate);
+            string formattedStartDate = start.ToString("yyyy-MM-dd");
+            string formattedEndDate = end.ToString("yyyy-MM-dd");
+
+            Dictionary<string, string> parameters = new Dictionary<string, string>
+            {
+                { "purchaseParam", $"Purchase List from {formattedStartDate} to {formattedEndDate}" }
+            };
+
+            LocalReport localReport = new LocalReport(path);
+            localReport.AddDataSource("SupplierPurchaseOrderDataSet", dt);
+
+            var res = localReport.Execute(RenderType.Pdf, extension, parameters, mimeType);
+
+            // Create the filename with dates
+            string fileName = $"SupplierPurchaseReport_{formattedStartDate} to {formattedEndDate}.pdf";
+
+            return File(res.MainStream, mimeType, fileName);
+        }
+
+        public IActionResult SupplierWiseSales(string startDate, string endDate, int supplierId)
+        {
+            var dt = new DataTable();
+            dt = _inventoryReportServices.GetSupplierWiseSales(startDate, endDate, supplierId);
+
+            string mimeType = "application/pdf"; // Specify the MIME type for PDF
+            int extension = 1; // File extension type for the report
+            var path = $"{_webHostEnvironment.WebRootPath}\\Reports\\SupplierWiseSalesReport.rdlc";
+
+            // Format the startDate and endDate 
+            DateTime start = DateTime.Parse(startDate);
+            DateTime end = DateTime.Parse(endDate);
+            string formattedStartDate = start.ToString("yyyy-MM-dd");
+            string formattedEndDate = end.ToString("yyyy-MM-dd");
+
+            Dictionary<string, string> parameters = new Dictionary<string, string>
+            {
+                { "prm1", $"Sales List from {formattedStartDate} to {formattedEndDate}" }
+            };
+
+            LocalReport localReport = new LocalReport(path);
+            localReport.AddDataSource("SupplierSalesOrderDataSet", dt);
+
+            var res = localReport.Execute(RenderType.Pdf, extension, parameters, mimeType);
+
+            // Create the filename with dates
+            string fileName = $"SupplierSalesReport_{formattedStartDate} to {formattedEndDate}.pdf";
 
             return File(res.MainStream, mimeType, fileName);
         }

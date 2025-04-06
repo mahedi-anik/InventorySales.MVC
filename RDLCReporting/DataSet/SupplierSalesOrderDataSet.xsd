@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="SupplierSalesOrderDataSet" targetNamespace="http://tempuri.org/SupplierSalesOrderDataSet.xsd" xmlns:mstns="http://tempuri.org/SupplierSalesOrderDataSet.xsd" xmlns="http://tempuri.org/SupplierSalesOrderDataSet.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="SupplierSalesOrderDataSet" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_UserDSName="SupplierSalesOrderDataSet" msprop:Generator_DataSetName="SupplierSalesOrderDataSet">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="SupplierSalesOrderDataSet" msprop:Generator_RowEvHandlerName="SupplierSalesOrderDataSetRowChangeEventHandler" msprop:Generator_RowDeletedName="SupplierSalesOrderDataSetRowDeleted" msprop:Generator_RowDeletingName="SupplierSalesOrderDataSetRowDeleting" msprop:Generator_RowEvArgName="SupplierSalesOrderDataSetRowChangeEvent" msprop:Generator_TablePropName="_SupplierSalesOrderDataSet" msprop:Generator_RowChangedName="SupplierSalesOrderDataSetRowChanged" msprop:Generator_RowChangingName="SupplierSalesOrderDataSetRowChanging" msprop:Generator_TableClassName="SupplierSalesOrderDataSetDataTable" msprop:Generator_RowClassName="SupplierSalesOrderDataSetRow" msprop:Generator_TableVarName="tableSupplierSalesOrderDataSet" msprop:Generator_UserTableName="SupplierSalesOrderDataSet">
+          <xs:complexType>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

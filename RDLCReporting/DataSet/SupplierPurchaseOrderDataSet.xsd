@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="SupplierPurchaseOrderDataSet" targetNamespace="http://tempuri.org/SupplierPurchaseOrderDataSet.xsd" xmlns:mstns="http://tempuri.org/SupplierPurchaseOrderDataSet.xsd" xmlns="http://tempuri.org/SupplierPurchaseOrderDataSet.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="SupplierPurchaseOrderDataSet" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_UserDSName="SupplierPurchaseOrderDataSet" msprop:Generator_DataSetName="SupplierPurchaseOrderDataSet">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="SupplierPurchaseOrderDataSet" msprop:Generator_RowEvHandlerName="SupplierPurchaseOrderDataSetRowChangeEventHandler" msprop:Generator_RowDeletedName="SupplierPurchaseOrderDataSetRowDeleted" msprop:Generator_RowDeletingName="SupplierPurchaseOrderDataSetRowDeleting" msprop:Generator_RowEvArgName="SupplierPurchaseOrderDataSetRowChangeEvent" msprop:Generator_TablePropName="_SupplierPurchaseOrderDataSet" msprop:Generator_RowChangedName="SupplierPurchaseOrderDataSetRowChanged" msprop:Generator_RowChangingName="SupplierPurchaseOrderDataSetRowChanging" msprop:Generator_TableClassName="SupplierPurchaseOrderDataSetDataTable" msprop:Generator_RowClassName="SupplierPurchaseOrderDataSetRow" msprop:Generator_TableVarName="tableSupplierPurchaseOrderDataSet" msprop:Generator_UserTableName="SupplierPurchaseOrderDataSet">
+          <xs:complexType>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>
