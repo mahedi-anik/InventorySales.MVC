@@ -1,4 +1,5 @@
-﻿@{
+﻿@using Newtonsoft.Json
+@{
     string username = User.Identity.Name;
 }
 
@@ -91,40 +92,192 @@
 </div>
 <!-- /.row -->
 <!-- Main row -->
+<div class="app-content">
+    <!--begin::Container-->
+    <div class="container-fluid">
+        <!--begin::Row-->
+        <div class="row">
+            <div class="col-lg-6">
+                <!-- Sales Chart -->
+                <div class="card mb-4">
+    <div class="card-header">
+        <h5 class="card-title">Weekly Sales Comparison</h5>
+    </div>
+    <div class="card-body">
+        <canvas id="salesChart" style="height: 400px; width: 100%;"></canvas>
+    </div>
+</div>
+               
+            </div>
+            <!-- /.col-md-6 -->
+            <div class="col-lg-6">
+                <div class="card mb-4">
+                    <div class="card-header border-0">
+                        <div class="d-flex justify-content-between">
+                            <h3 class="card-title">Sales</h3>
+                            <a href="javascript:void(0);"
+                               class="link-primary link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">View Report</a>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex">
+                            <p class="d-flex flex-column">
+                                <span class="fw-bold fs-5">$18,230.00</span> <span>Sales Over Time</span>
+                            </p>
+                            <p class="ms-auto d-flex flex-column text-end">
+                                <span class="text-success"> <i class="bi bi-arrow-up"></i> 33.1% </span>
+                                <span class="text-secondary">Since Past Year</span>
+                            </p>
+                        </div>
+                        <!-- /.d-flex -->
+                        <div class="position-relative mb-4"><div id="sales-chart"></div></div>
+                        <div class="d-flex flex-row justify-content-end">
+                            <span class="me-2">
+                                <i class="bi bi-square-fill text-primary"></i> This year
+                            </span>
+                            <span> <i class="bi bi-square-fill text-secondary"></i> Last year </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- /.col-md-6 -->
+        </div>
+        <!--end::Row-->
+    </div>
+    <!--end::Container-->
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="card-title">Monthly Recap Report</h5>
+                <div class="card-tools">
+                    <button type="button" class="btn btn-tool" data-lte-toggle="card-collapse">
+                        <i data-lte-icon="expand" class="bi bi-plus-lg"></i>
+                        <i data-lte-icon="collapse" class="bi bi-dash-lg"></i>
+                    </button>
+                    <div class="btn-group">
+                        <button type="button"
+                                class="btn btn-tool dropdown-toggle"
+                                data-bs-toggle="dropdown">
+                            <i class="bi bi-wrench"></i>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-end" role="menu">
+                            <a href="#" class="dropdown-item">Action</a>
+                            <a href="#" class="dropdown-item">Another action</a>
+                            <a href="#" class="dropdown-item"> Something else here </a>
+                            <a class="dropdown-divider"></a>
+                            <a href="#" class="dropdown-item">Separated link</a>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-tool" data-lte-toggle="card-remove">
+                        <i class="bi bi-x-lg"></i>
+                    </button>
+                </div>
+            </div>
+            <!-- /.card-header -->
+            <div class="card-body">
+                <!--begin::Row-->
+                <div class="row">
+                    <div class="col-md-8">
+                        <p class="text-center">
+                            <strong>Sales: 1 Jan, 2023 - 30 Jul, 2023</strong>
+                        </p>
+                        <div id="monthly-recap-chart"></div>
+                    </div>
+                    <!-- /.col -->
+                    <div class="col-md-4">
+                        <p class="text-center"><strong>Goal Completion</strong></p>
+                        <div class="progress-group">
+                            Add Products to Cart
+                            <span class="float-end"><b>160</b>/200</span>
+                            <div class="progress progress-sm">
+                                <div class="progress-bar text-bg-primary" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        <!-- /.progress-group -->
+                        <div class="progress-group">
+                            Complete Purchase
+                            <span class="float-end"><b>310</b>/400</span>
+                            <div class="progress progress-sm">
+                                <div class="progress-bar text-bg-danger" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        <!-- /.progress-group -->
+                        <div class="progress-group">
+                            <span class="progress-text">Visit Premium Page</span>
+                            <span class="float-end"><b>480</b>/800</span>
+                            <div class="progress progress-sm">
+                                <div class="progress-bar text-bg-success" style="width: 60%"></div>
+                            </div>
+                        </div>
+                        <!-- /.progress-group -->
+                        <div class="progress-group">
+                            Send Inquiries
+                            <span class="float-end"><b>250</b>/500</span>
+                            <div class="progress progress-sm">
+                                <div class="progress-bar text-bg-warning" style="width: 50%"></div>
+                            </div>
+                        </div>
+                        <!-- /.progress-group -->
+                    </div>
+                    <!-- /.col -->
+                </div>
+                <!--end::Row-->
+            </div>
+            <!-- ./card-body -->
+            <div class="card-footer">
+                <!--begin::Row-->
+                <div class="row">
+                    <div class="col-md-3 col-6">
+                        <div class="text-center border-end">
+                            <span class="text-success">
+                                <i class="bi bi-caret-up-fill"></i> 17%
+                            </span>
+                            <h5 class="fw-bold mb-0">$35,210.43</h5>
+                            <span class="text-uppercase">TOTAL REVENUE</span>
+                        </div>
+                    </div>
+                    <!-- /.col -->
+                    <div class="col-md-3 col-6">
+                        <div class="text-center border-end">
+                            <span class="text-info"> <i class="bi bi-caret-left-fill"></i> 0% </span>
+                            <h5 class="fw-bold mb-0">$10,390.90</h5>
+                            <span class="text-uppercase">TOTAL COST</span>
+                        </div>
+                    </div>
+                    <!-- /.col -->
+                    <div class="col-md-3 col-6">
+                        <div class="text-center border-end">
+                            <span class="text-success">
+                                <i class="bi bi-caret-up-fill"></i> 20%
+                            </span>
+                            <h5 class="fw-bold mb-0">$24,813.53</h5>
+                            <span class="text-uppercase">TOTAL PROFIT</span>
+                        </div>
+                    </div>
+                    <!-- /.col -->
+                    <div class="col-md-3 col-6">
+                        <div class="text-center">
+                            <span class="text-danger">
+                                <i class="bi bi-caret-down-fill"></i> 18%
+                            </span>
+                            <h5 class="fw-bold mb-0">1200</h5>
+                            <span class="text-uppercase">GOAL COMPLETIONS</span>
+                        </div>
+                    </div>
+                </div>
+                <!--end::Row-->
+            </div>
+            <!-- /.card-footer -->
+        </div>
+        <!-- /.card -->
+    </div>
+    <!-- /.col -->
+</div>
 <div class="row">
     <!-- Left col -->
-    <section class="col-lg-7 connectedSortable">
-        <!-- Custom tabs (Charts with tabs)-->
-        <div class="card">
-            <div class="card-header">
-                <h3 class="card-title">
-                    <i class="fas fa-chart-pie mr-1"></i>
-                    Sales
-                </h3>
-                <div class="card-tools">
-                    <ul class="nav nav-pills ml-auto">
-                        <li class="nav-item">
-                            <a class="nav-link active" href="#revenue-chart" data-toggle="tab">Area</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#sales-chart" data-toggle="tab">Donut</a>
-                        </li>
-                    </ul>
-                </div>
-            </div><!-- /.card-header -->
-            <div class="card-body">
-                <div class="tab-content p-0">
-                    <!-- Morris chart - Sales -->
-                    <div class="chart tab-pane active" id="revenue-chart"
-                         style="position: relative; height: 300px;">
-                        <canvas id="revenue-chart-canvas" height="300" style="height: 300px;"></canvas>
-                    </div>
-                    <div class="chart tab-pane" id="sales-chart" style="position: relative; height: 300px;">
-                        <canvas id="sales-chart-canvas" height="300" style="height: 300px;"></canvas>
-                    </div>
-                </div>
-            </div><!-- /.card-body -->
-        </div>
+    <section class="col-lg-12 connectedSortable">
         <!-- /.card -->
         <!-- Stock List -->
         <div class="card direct-chat direct-chat-primary">
@@ -177,278 +330,8 @@
             </div>
             <!-- /.card-footer-->
         </div>
-
-        <!--/.Stock-List -->
-        <!-- TO DO List -->
-        <div class="card">
-            <div class="card-header">
-                <h3 class="card-title">
-                    <i class="ion ion-clipboard mr-1"></i>
-                    To Do List
-                </h3>
-
-                <div class="card-tools">
-                    <ul class="pagination pagination-sm">
-                        <li class="page-item"><a href="#" class="page-link">&laquo;</a></li>
-                        <li class="page-item"><a href="#" class="page-link">1</a></li>
-                        <li class="page-item"><a href="#" class="page-link">2</a></li>
-                        <li class="page-item"><a href="#" class="page-link">3</a></li>
-                        <li class="page-item"><a href="#" class="page-link">&raquo;</a></li>
-                    </ul>
-                </div>
-            </div>
-            <!-- /.card-header -->
-            <div class="card-body">
-                <ul class="todo-list" data-widget="todo-list">
-                    <li>
-                        <!-- drag handle -->
-                        <span class="handle">
-                            <i class="fas fa-ellipsis-v"></i>
-                            <i class="fas fa-ellipsis-v"></i>
-                        </span>
-                        <!-- checkbox -->
-                        <div class="icheck-primary d-inline ml-2">
-                            <input type="checkbox" value="" name="todo1" id="todoCheck1">
-                            <label for="todoCheck1"></label>
-                        </div>
-                        <!-- todo text -->
-                        <span class="text">Design a nice theme</span>
-                        <!-- Emphasis label -->
-                        <small class="badge badge-danger"><i class="far fa-clock"></i> 2 mins</small>
-                        <!-- General tools such as edit or delete-->
-                        <div class="tools">
-                            <i class="fas fa-edit"></i>
-                            <i class="fas fa-trash-o"></i>
-                        </div>
-                    </li>
-                    <li>
-                        <span class="handle">
-                            <i class="fas fa-ellipsis-v"></i>
-                            <i class="fas fa-ellipsis-v"></i>
-                        </span>
-                        <div class="icheck-primary d-inline ml-2">
-                            <input type="checkbox" value="" name="todo2" id="todoCheck2" checked>
-                            <label for="todoCheck2"></label>
-                        </div>
-                        <span class="text">Make the theme responsive</span>
-                        <small class="badge badge-info"><i class="far fa-clock"></i> 4 hours</small>
-                        <div class="tools">
-                            <i class="fas fa-edit"></i>
-                            <i class="fas fa-trash-o"></i>
-                        </div>
-                    </li>
-                    <li>
-                        <span class="handle">
-                            <i class="fas fa-ellipsis-v"></i>
-                            <i class="fas fa-ellipsis-v"></i>
-                        </span>
-                        <div class="icheck-primary d-inline ml-2">
-                            <input type="checkbox" value="" name="todo3" id="todoCheck3">
-                            <label for="todoCheck3"></label>
-                        </div>
-                        <span class="text">Let theme shine like a star</span>
-                        <small class="badge badge-warning"><i class="far fa-clock"></i> 1 day</small>
-                        <div class="tools">
-                            <i class="fas fa-edit"></i>
-                            <i class="fas fa-trash-o"></i>
-                        </div>
-                    </li>
-                    <li>
-                        <span class="handle">
-                            <i class="fas fa-ellipsis-v"></i>
-                            <i class="fas fa-ellipsis-v"></i>
-                        </span>
-                        <div class="icheck-primary d-inline ml-2">
-                            <input type="checkbox" value="" name="todo4" id="todoCheck4">
-                            <label for="todoCheck4"></label>
-                        </div>
-                        <span class="text">Let theme shine like a star</span>
-                        <small class="badge badge-success"><i class="far fa-clock"></i> 3 days</small>
-                        <div class="tools">
-                            <i class="fas fa-edit"></i>
-                            <i class="fas fa-trash-o"></i>
-                        </div>
-                    </li>
-                    <li>
-                        <span class="handle">
-                            <i class="fas fa-ellipsis-v"></i>
-                            <i class="fas fa-ellipsis-v"></i>
-                        </span>
-                        <div class="icheck-primary d-inline ml-2">
-                            <input type="checkbox" value="" name="todo5" id="todoCheck5">
-                            <label for="todoCheck5"></label>
-                        </div>
-                        <span class="text">Check your messages and notifications</span>
-                        <small class="badge badge-primary"><i class="far fa-clock"></i> 1 week</small>
-                        <div class="tools">
-                            <i class="fas fa-edit"></i>
-                            <i class="fas fa-trash-o"></i>
-                        </div>
-                    </li>
-                    <li>
-                        <span class="handle">
-                            <i class="fas fa-ellipsis-v"></i>
-                            <i class="fas fa-ellipsis-v"></i>
-                        </span>
-                        <div class="icheck-primary d-inline ml-2">
-                            <input type="checkbox" value="" name="todo6" id="todoCheck6">
-                            <label for="todoCheck6"></label>
-                        </div>
-                        <span class="text">Let theme shine like a star</span>
-                        <small class="badge badge-secondary"><i class="far fa-clock"></i> 1 month</small>
-                        <div class="tools">
-                            <i class="fas fa-edit"></i>
-                            <i class="fas fa-trash-o"></i>
-                        </div>
-                    </li>
-                </ul>
-            </div>
-            <!-- /.card-body -->
-            <div class="card-footer clearfix">
-                <button type="button" class="btn btn-primary float-right"><i class="fas fa-plus"></i> Add item</button>
-            </div>
-        </div>
-        <!-- /.card -->
     </section>
-    <!-- /.Left col -->
-    <!-- right col (We are only adding the ID to make the widgets sortable)-->
-    <section class="col-lg-5 connectedSortable">
 
-        <!-- Map card -->
-        <div class="card bg-gradient-primary">
-            <div class="card-header border-0">
-                <h3 class="card-title">
-                    <i class="fas fa-map-marker-alt mr-1"></i>
-                    Visitors
-                </h3>
-                <!-- card tools -->
-                <div class="card-tools">
-                    <button type="button" class="btn btn-primary btn-sm daterange" title="Date range">
-                        <i class="far fa-calendar-alt"></i>
-                    </button>
-                    <button type="button" class="btn btn-primary btn-sm" data-card-widget="collapse" title="Collapse">
-                        <i class="fas fa-minus"></i>
-                    </button>
-                </div>
-                <!-- /.card-tools -->
-            </div>
-            <div class="card-body">
-                <div id="world-map" style="height: 250px; width: 100%;"></div>
-            </div>
-            <!-- /.card-body-->
-            <div class="card-footer bg-transparent">
-                <div class="row">
-                    <div class="col-4 text-center">
-                        <div id="sparkline-1"></div>
-                        <div class="text-white">Visitors</div>
-                    </div>
-                    <!-- ./col -->
-                    <div class="col-4 text-center">
-                        <div id="sparkline-2"></div>
-                        <div class="text-white">Online</div>
-                    </div>
-                    <!-- ./col -->
-                    <div class="col-4 text-center">
-                        <div id="sparkline-3"></div>
-                        <div class="text-white">Sales</div>
-                    </div>
-                    <!-- ./col -->
-                </div>
-                <!-- /.row -->
-            </div>
-        </div>
-        <!-- /.card -->
-        <!-- solid sales graph -->
-        <div class="card bg-gradient-info">
-            <div class="card-header border-0">
-                <h3 class="card-title">
-                    <i class="fas fa-th mr-1"></i>
-                    Sales Graph
-                </h3>
-
-                <div class="card-tools">
-                    <button type="button" class="btn bg-info btn-sm" data-card-widget="collapse">
-                        <i class="fas fa-minus"></i>
-                    </button>
-                    <button type="button" class="btn bg-info btn-sm" data-card-widget="remove">
-                        <i class="fas fa-times"></i>
-                    </button>
-                </div>
-            </div>
-            <div class="card-body">
-                <canvas class="chart" id="line-chart" style="min-height: 250px; height: 250px; max-height: 250px; max-width: 100%;"></canvas>
-            </div>
-            <!-- /.card-body -->
-            <div class="card-footer bg-transparent">
-                <div class="row">
-                    <div class="col-4 text-center">
-                        <input type="text" class="knob" data-readonly="true" value="20" data-width="60" data-height="60"
-                               data-fgColor="#39CCCC">
-
-                        <div class="text-white">Mail-Orders</div>
-                    </div>
-                    <!-- ./col -->
-                    <div class="col-4 text-center">
-                        <input type="text" class="knob" data-readonly="true" value="50" data-width="60" data-height="60"
-                               data-fgColor="#39CCCC">
-
-                        <div class="text-white">Online</div>
-                    </div>
-                    <!-- ./col -->
-                    <div class="col-4 text-center">
-                        <input type="text" class="knob" data-readonly="true" value="30" data-width="60" data-height="60"
-                               data-fgColor="#39CCCC">
-
-                        <div class="text-white">In-Store</div>
-                    </div>
-                    <!-- ./col -->
-                </div>
-                <!-- /.row -->
-            </div>
-            <!-- /.card-footer -->
-        </div>
-        <!-- /.card -->
-        <!-- Calendar -->
-        <div class="card bg-gradient-success">
-            <div class="card-header border-0">
-
-                <h3 class="card-title">
-                    <i class="far fa-calendar-alt"></i>
-                    Calendar
-                </h3>
-                <!-- tools card -->
-                <div class="card-tools">
-                    <!-- button with a dropdown -->
-                    <div class="btn-group">
-                        <button type="button" class="btn btn-success btn-sm dropdown-toggle" data-toggle="dropdown" data-offset="-52">
-                            <i class="fas fa-bars"></i>
-                        </button>
-                        <div class="dropdown-menu" role="menu">
-                            <a href="#" class="dropdown-item">Add new event</a>
-                            <a href="#" class="dropdown-item">Clear events</a>
-                            <div class="dropdown-divider"></div>
-                            <a href="#" class="dropdown-item">View calendar</a>
-                        </div>
-                    </div>
-                    <button type="button" class="btn btn-success btn-sm" data-card-widget="collapse">
-                        <i class="fas fa-minus"></i>
-                    </button>
-                    <button type="button" class="btn btn-success btn-sm" data-card-widget="remove">
-                        <i class="fas fa-times"></i>
-                    </button>
-                </div>
-                <!-- /. tools -->
-            </div>
-            <!-- /.card-header -->
-            <div class="card-body pt-0">
-                <!--The calendar -->
-                <div id="calendar" style="width: 100%"></div>
-            </div>
-            <!-- /.card-body -->
-        </div>
-        <!-- /.card -->
-    </section>
-    <!-- right col -->
 </div>
 <!-- /.row (main row) -->
 @section Scripts {
@@ -458,7 +341,227 @@
                 "paging": true,
                 "searching": true,
                 "ordering": false
-            });
+            }); 
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Weekly Comparison Chart
+        var salesData = @Html.Raw(JsonConvert.SerializeObject(ViewBag.WeeklySalesSummary));
+        
+        var dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        var currentWeek = salesData.map(x => x.CurrentWeekSales);
+        var previousWeek = salesData.map(x => x.PreviousWeekSales);
+
+        var ctx = document.getElementById('salesChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: dayNames,
+                datasets: [{
+                    label: 'Current Week',
+                    data: currentWeek,
+                    borderColor: '#4bc0c0',
+                    backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                    tension: 0.4,
+                    fill: true
+                },
+                {
+                    label: 'Previous Week',
+                    data: previousWeek,
+                    borderColor: '#ff6384',
+                    backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Sales Amount'
+                        },
+                        ticks: {
+                            callback: function(value) {
+                                return '$' + value.toLocaleString();
+                            }
+                        }
+                    },
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Day of Week'
+                        }
+                    }
+                },
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) label += ': ';
+                                if (context.parsed.y !== null) {
+                                    label += new Intl.NumberFormat('en-US', {
+                                        style: 'currency',
+                                        currency: 'USD'
+                                    }).format(context.parsed.y);
+                                }
+                                return label;
+                            }
+                        }
+                    },
+                    legend: {
+                        position: 'top'
+                    }
+                }
+            }
         });
+    });
+</script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts@3.37.1/dist/apexcharts.min.js"
+            integrity="sha256-+vh8GkaU7C9/wbSLIcwq82tQ2wTf44aOHA8HlBMwRI8="
+            crossorigin="anonymous"></script>
+
+    <script>
+
+
+        const monthly_recap_options = {
+          series: [
+            {
+              name: 'Digital Goods',
+              data: [28, 48, 40, 19, 86, 27, 90],
+            },
+            {
+              name: 'Electronics',
+              data: [65, 59, 80, 81, 56, 55, 40],
+            },
+          ],
+          chart: {
+            height: 180,
+            type: 'area',
+            toolbar: {
+              show: false,
+            },
+          },
+          legend: {
+            show: false,
+          },
+          colors: ['#0d6efd', '#20c997'],
+          dataLabels: {
+            enabled: false,
+          },
+          stroke: {
+            curve: 'smooth',
+          },
+          xaxis: {
+            type: 'datetime',
+            categories: [
+              '2023-01-01',
+              '2023-02-01',
+              '2023-03-01',
+              '2023-04-01',
+              '2023-05-01',
+              '2023-06-01',
+              '2023-07-01',
+            ],
+          },
+          tooltip: {
+            x: {
+              format: 'MMMM yyyy',
+            },
+          },
+        };
+
+               const monthly_recap_chart = new ApexCharts(
+            document.querySelector('#monthly-recap-chart'),
+            monthly_recap_options
+        );
+        monthly_recap_chart.render();
+
+        //---------------------------
+        // - END MONTHLY SALES CHART -
+        //---------------------------
+
+        function createSparklineChart(selector, data) {
+          const options = {
+            series: [{ data }],
+            chart: {
+              type: 'line',
+              width: 150,
+              height: 30,
+              sparkline: {
+                enabled: true,
+              },
+            },
+            colors: ['var(--bs-primary)'],
+            stroke: {
+              width: 2,
+            },
+            tooltip: {
+              fixed: {
+                enabled: false,
+              },
+              x: {
+                show: false,
+              },
+              y: {
+                title: {
+                  formatter: function (seriesName) {
+                    return '';
+                  },
+                },
+              },
+              marker: {
+                show: false,
+              },
+            },
+          };
+
+          const chart = new ApexCharts(document.querySelector(selector), options);
+          chart.render();
+        }
+
+        const table_sparkline_1_data = [25, 66, 41, 89, 63, 25, 44, 12, 36, 9, 54];
+        const table_sparkline_2_data = [12, 56, 21, 39, 73, 45, 64, 52, 36, 59, 44];
+        const table_sparkline_3_data = [15, 46, 21, 59, 33, 15, 34, 42, 56, 19, 64];
+        const table_sparkline_4_data = [30, 56, 31, 69, 43, 35, 24, 32, 46, 29, 64];
+        const table_sparkline_5_data = [20, 76, 51, 79, 53, 35, 54, 22, 36, 49, 64];
+        const table_sparkline_6_data = [5, 36, 11, 69, 23, 15, 14, 42, 26, 19, 44];
+        const table_sparkline_7_data = [12, 56, 21, 39, 73, 45, 64, 52, 36, 59, 74];
+
+        createSparklineChart('#table-sparkline-1', table_sparkline_1_data);
+        createSparklineChart('#table-sparkline-2', table_sparkline_2_data);
+        createSparklineChart('#table-sparkline-3', table_sparkline_3_data);
+        createSparklineChart('#table-sparkline-4', table_sparkline_4_data);
+        createSparklineChart('#table-sparkline-5', table_sparkline_5_data);
+        createSparklineChart('#table-sparkline-6', table_sparkline_6_data);
+        createSparklineChart('#table-sparkline-7', table_sparkline_7_data);
+
+        //-------------
+        // - PIE CHART -
+        //-------------
+
+        const pie_chart_options = {
+          series: [700, 500, 400, 600, 300, 100],
+          chart: {
+            type: 'donut',
+          },
+          labels: ['Chrome', 'Edge', 'FireFox', 'Safari', 'Opera', 'IE'],
+          dataLabels: {
+            enabled: false,
+          },
+          colors: ['#0d6efd', '#20c997', '#ffc107', '#d63384', '#6f42c1', '#adb5bd'],
+        };
+
+        const pie_chart = new ApexCharts(document.querySelector('#pie-chart'), pie_chart_options);
+        pie_chart.render();
+
+        //-----------------
+        // - END PIE CHART -
+        //-----------------
     </script>
 }

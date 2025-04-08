@@ -44,7 +44,59 @@ namespace InventorySales.MVC.Controllers
             ViewBag.ActiveSalesmanCount = activeSalesmanCount;
             ViewBag.StockViewModelList = stockViewModelList;
 
+            // Weekly Sales Summary
+            var weeklysalessummary = await GetWeeklySalesData();
+            ViewBag.weeklysalessummary = weeklysalessummary;
+
             return View();
         }
+
+        private async Task<List<WeeklySalesComparison>> GetWeeklySalesData()
+        {
+            var salesData = new List<WeeklySalesComparison>();
+
+            using (var command = _context.Database.GetDbConnection().CreateCommand())
+            {
+                command.CommandText = @"
+        DECLARE @CurrentDate DATE = GETDATE();
+        DECLARE @CurrentWeekStart DATE = DATEADD(DAY, 1 - DATEPART(WEEKDAY, @CurrentDate), @CurrentDate);
+        DECLARE @CurrentWeekEnd DATE = DATEADD(DAY, 6, @CurrentWeekStart);
+        DECLARE @PreviousWeekStart DATE = DATEADD(WEEK, -1, @CurrentWeekStart);
+        DECLARE @PreviousWeekEnd DATE = DATEADD(WEEK, -1, @CurrentWeekEnd);
+
+        WITH AllDays AS (
+            SELECT 0 AS DayOffset UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3 
+            UNION ALL SELECT 4 UNION ALL SELECT 5 UNION ALL SELECT 6
+        )
+        SELECT 
+            DayOffset,
+            COALESCE(SUM(CASE WHEN so.OrderDate BETWEEN @CurrentWeekStart AND @CurrentWeekEnd 
+                         THEN so.TotalAmount END), 0) AS CurrentWeekSales,
+            COALESCE(SUM(CASE WHEN so.OrderDate BETWEEN @PreviousWeekStart AND @PreviousWeekEnd 
+                         THEN so.TotalAmount END), 0) AS PreviousWeekSales
+        FROM AllDays
+        LEFT JOIN SalesOrders so ON DATEPART(WEEKDAY, so.OrderDate) = DayOffset + 1
+            AND (so.OrderDate BETWEEN @PreviousWeekStart AND @CurrentWeekEnd)
+        GROUP BY DayOffset
+        ORDER BY DayOffset;";
+
+                await _context.Database.OpenConnectionAsync();
+                using var reader = await command.ExecuteReaderAsync();
+                while (await reader.ReadAsync())
+                {
+                    salesData.Add(new WeeklySalesComparison
+                    {
+                        DayOfWeek = reader.GetInt32(0),
+                        CurrentWeekSales = reader.GetDecimal(1),
+                        PreviousWeekSales = reader.GetDecimal(2)
+                    });
+                }
+            }
+            return salesData;
+        }
+
+
+
+
     }
 }
