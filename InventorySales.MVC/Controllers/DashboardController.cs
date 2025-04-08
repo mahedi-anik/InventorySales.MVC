@@ -48,6 +48,10 @@ namespace InventorySales.MVC.Controllers
             var weeklysalessummary = await GetWeeklySalesData();
             ViewBag.weeklysalessummary = weeklysalessummary;
 
+            // Add Monthly Sales Data
+            var monthlySalesData = await GetMonthlySalesData();
+            ViewBag.MonthlySalesData = monthlySalesData;
+
             return View();
         }
 
@@ -95,7 +99,57 @@ namespace InventorySales.MVC.Controllers
             return salesData;
         }
 
+        private async Task<List<MonthlySalesData>> GetMonthlySalesData()
+        {
+            var monthlySales = new List<MonthlySalesData>();
 
+            using (var command = _context.Database.GetDbConnection().CreateCommand())
+            {
+                command.CommandText = @"
+                WITH Months AS (
+                SELECT 1 AS MonthNumber, 'January' AS MonthName UNION ALL
+                SELECT 2, 'February' UNION ALL
+                SELECT 3, 'March' UNION ALL
+                SELECT 4, 'April' UNION ALL
+                SELECT 5, 'May' UNION ALL
+                SELECT 6, 'June' UNION ALL
+                SELECT 7, 'July' UNION ALL
+                SELECT 8, 'August' UNION ALL
+                SELECT 9, 'September' UNION ALL
+                SELECT 10, 'October' UNION ALL
+                SELECT 11, 'November' UNION ALL
+                SELECT 12, 'December'
+                )
+
+                SELECT 
+                m.MonthNumber,
+                m.MonthName,
+                COALESCE(SUM(CASE WHEN YEAR(so.OrderDate) = YEAR(GETDATE()) THEN so.TotalAmount ELSE 0 END), 0) AS CurrentYearTotal,
+                COALESCE(SUM(CASE WHEN YEAR(so.OrderDate) = YEAR(GETDATE()) - 1 THEN so.TotalAmount ELSE 0 END), 0) AS PreviousYearTotal
+                FROM Months m
+                LEFT JOIN SalesOrders so ON m.MonthNumber = MONTH(so.OrderDate) AND so.IsActive = 1
+                WHERE YEAR(so.OrderDate) IN (YEAR(GETDATE()), YEAR(GETDATE()) - 1) OR so.OrderDate IS NULL
+                GROUP BY m.MonthNumber, m.MonthName
+                ORDER BY m.MonthNumber;
+                    
+                ";
+
+                await _context.Database.OpenConnectionAsync();
+                using var reader = await command.ExecuteReaderAsync();
+
+                while (await reader.ReadAsync())
+                {
+                    monthlySales.Add(new MonthlySalesData
+                    {
+                        MonthNumber = reader.GetInt32(0),
+                        MonthName = reader.GetString(1),
+                        CurrentYearTotal = reader.GetDecimal(2),
+                        PreviousYearTotal = reader.GetDecimal(3)
+                    });
+                }
+            }
+            return monthlySales;
+        }
 
 
     }
