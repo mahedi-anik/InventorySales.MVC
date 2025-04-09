@@ -48,9 +48,17 @@ namespace InventorySales.MVC.Controllers
             var weeklysalessummary = await GetWeeklySalesData();
             ViewBag.weeklysalessummary = weeklysalessummary;
 
-            // Add Monthly Sales Data
+            // Monthly Sales Data
             var monthlySalesData = await GetMonthlySalesData();
             ViewBag.MonthlySalesData = monthlySalesData;
+
+            // Salesmen Monthly KPI Data
+            var salesmanPerformance = await GetSalesmanPerformanceData();
+            ViewBag.SalesmanPerformance = salesmanPerformance;
+
+            // Fetch product sales data
+            var productSalesData = await GetProductSalesData();
+            ViewBag.ProductSalesData = productSalesData;
 
             return View();
         }
@@ -150,6 +158,118 @@ namespace InventorySales.MVC.Controllers
             }
             return monthlySales;
         }
+        private async Task<List<SalesmanPerformance>> GetSalesmanPerformanceData()
+        {
+            var salesmanPerformance = new List<SalesmanPerformance>();
+            using (var command = _context.Database.GetDbConnection().CreateCommand())
+            {
+                command.CommandText = @"
+            WITH MonthlySales AS (
+                SELECT 
+                    SalesmanId,
+                    SUM(TotalAmount) AS TotalAmount,
+                    MONTH(OrderDate) AS OrderMonth,
+                    YEAR(OrderDate) AS OrderYear
+                FROM 
+                    SalesOrders
+                WHERE 
+                    OrderDate >= DATEADD(MONTH, -1, GETDATE()) -- Last month
+                GROUP BY 
+                    SalesmanId, MONTH(OrderDate), YEAR(OrderDate)
+            )
+            SELECT 
+                s.Id AS SalesmanId,
+                s.SalesmanName,
+                COALESCE(CM.TotalAmount, 0) AS CurrentMonthSales,
+                COALESCE(PM.TotalAmount, 0) AS PreviousMonthSales
+            FROM 
+                Salesmen s
+            LEFT JOIN 
+                MonthlySales CM ON s.Id = CM.SalesmanId AND CM.OrderMonth = MONTH(GETDATE()) AND CM.OrderYear = YEAR(GETDATE())
+            LEFT JOIN 
+                MonthlySales PM ON s.Id = PM.SalesmanId AND PM.OrderMonth = MONTH(DATEADD(MONTH, -1, GETDATE())) AND PM.OrderYear = YEAR(DATEADD(MONTH, -1, GETDATE()))
+            WHERE 
+                s.IsActive = 1;";
+
+                await _context.Database.OpenConnectionAsync();
+                using var reader = await command.ExecuteReaderAsync();
+                while (await reader.ReadAsync())
+                {
+                    salesmanPerformance.Add(new SalesmanPerformance
+                    {
+                        SalesmanId = reader.GetInt32(0),
+                        SalesmanName = reader.GetString(1),
+                        CurrentMonthSales = reader.GetDecimal(2),
+                        PreviousMonthSales = reader.GetDecimal(3)
+                    });
+                }
+            }
+            return salesmanPerformance;
+        }
+
+        private async Task<List<ProductSalesData>> GetProductSalesData()
+        {
+            var productSalesData = new List<ProductSalesData>();
+            using (var command = _context.Database.GetDbConnection().CreateCommand())
+            {
+                command.CommandText = @"
+            WITH MonthlySales AS (
+                SELECT 
+                    p.ProductName,
+                    COALESCE(SUM(sod.Quantity), 0) AS TotalQuantity,
+                    COALESCE(SUM(sod.TotalPrice), 0) AS TotalAmount,
+                    ROW_NUMBER() OVER (ORDER BY COALESCE(SUM(sod.TotalPrice), 0) DESC) AS TopRank,
+                    ROW_NUMBER() OVER (ORDER BY COALESCE(SUM(sod.TotalPrice), 0) ASC) AS BottomRank
+                FROM Products p
+                LEFT JOIN SalesOrderDetails sod 
+                    ON p.Id = sod.ProductId
+                    AND MONTH(sod.CreatedDate) = MONTH(GETDATE())
+                    AND YEAR(sod.CreatedDate) = YEAR(GETDATE())
+                GROUP BY p.ProductName
+            )
+            SELECT * FROM (
+                SELECT 
+                    'Popular' AS Type,
+                    ProductName,
+                    TotalQuantity,
+                    TotalAmount
+                FROM MonthlySales
+                WHERE TopRank <= 5
+
+                UNION ALL
+
+                SELECT 
+                    'Obscure' AS Type,
+                    ProductName,
+                    TotalQuantity,
+                    TotalAmount
+                FROM MonthlySales
+                WHERE BottomRank <= 5
+            ) AS CombinedResults
+            ORDER BY 
+                Type DESC,
+                CASE 
+                    WHEN Type = 'Popular' THEN TotalAmount
+                    ELSE -TotalAmount
+                END DESC;";
+
+                await _context.Database.OpenConnectionAsync();
+                using var reader = await command.ExecuteReaderAsync();
+                while (await reader.ReadAsync())
+                {
+                    productSalesData.Add(new ProductSalesData
+                    {
+                        Type = reader.GetString(0),
+                        ProductName = reader.GetString(1),
+                        TotalQuantity = reader.GetInt32(2),
+                        TotalAmount = reader.GetDecimal(3)
+                    });
+                }
+            }
+            return productSalesData;
+        }
+
+
 
 
     }

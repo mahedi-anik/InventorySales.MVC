@@ -51,6 +51,7 @@ namespace InventorySales.MVC.Controllers
             allPermissions.GetPermissions(typeof(Permissions.ExpenseTypes), roleId);
             allPermissions.GetPermissions(typeof(Permissions.ExpenseHeads), roleId);
             allPermissions.GetPermissions(typeof(Permissions.Expenses), roleId);
+            allPermissions.GetPermissions(typeof(Permissions.CashFlowCategories), roleId);
             allPermissions.GetPermissions(typeof(Permissions.Reports), roleId);
             model.RoleClaims = allPermissions.OrderBy(p => p.Module).ToList();
             var role = await _roleManager.FindByIdAsync(roleId);

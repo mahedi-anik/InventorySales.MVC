@@ -151,6 +151,13 @@ public static class Permissions
         public const string Create = "Permissions.Expenses.Create";
         public const string Edit = "Permissions.Expenses.Edit";
     }
+    public static class CashFlowCategories
+    {
+        public const string View = "Permissions.CashFlowCategories.View";
+        public const string Create = "Permissions.CashFlowCategories.Create";
+        public const string Edit = "Permissions.CashFlowCategories.Edit";
+    }
+    
     public static class Reports
     {
         public const string PurchaseReportByChallanNo = "Permissions.Reports.PurchaseReportByChallanNo";

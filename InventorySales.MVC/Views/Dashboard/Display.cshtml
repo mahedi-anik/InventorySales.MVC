@@ -105,43 +105,23 @@
             <div class="col-lg-6">
                 <!-- Sales Chart -->
                 <div class="card mb-4">
-    <div class="card-header">
-        <h5 class="card-title">Weekly Sales Comparison</h5>
-    </div>
-    <div class="card-body">
-        <canvas id="salesChart" style="height: 400px; width: 100%;"></canvas>
-    </div>
-</div>
-               
+                    <div class="card-header">
+                        <h5 class="card-title">Weekly Sales Comparison</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="salesChart" style="height: 400px; width: 100%;"></canvas>
+                    </div>
+                </div>
+
             </div>
             <!-- /.col-md-6 -->
             <div class="col-lg-6">
                 <div class="card mb-4">
-                    <div class="card-header border-0">
-                        <div class="d-flex justify-content-between">
-                            <h3 class="card-title">Sales</h3>
-                            <a href="javascript:void(0);"
-                               class="link-primary link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">View Report</a>
-                        </div>
+                    <div class="card-header">
+                        <h5 class="card-title">Salesman KPI (Current vs Previous Month)</h5>
                     </div>
                     <div class="card-body">
-                        <div class="d-flex">
-                            <p class="d-flex flex-column">
-                                <span class="fw-bold fs-5">$18,230.00</span> <span>Sales Over Time</span>
-                            </p>
-                            <p class="ms-auto d-flex flex-column text-end">
-                                <span class="text-success"> <i class="bi bi-arrow-up"></i> 33.1% </span>
-                                <span class="text-secondary">Since Past Year</span>
-                            </p>
-                        </div>
-                        <!-- /.d-flex -->
-                        <div class="position-relative mb-4"><div id="sales-chart"></div></div>
-                        <div class="d-flex flex-row justify-content-end">
-                            <span class="me-2">
-                                <i class="bi bi-square-fill text-primary"></i> This year
-                            </span>
-                            <span> <i class="bi bi-square-fill text-secondary"></i> Last year </span>
-                        </div>
+                        <canvas id="salesmanChart" style="height: 400px; width: 100%;"></canvas>
                     </div>
                 </div>
             </div>
@@ -150,6 +130,23 @@
         <!--end::Row-->
     </div>
     <!--end::Container-->
+</div>
+<div class="row">
+    <div class="col-lg-12">
+        <!-- Sales Chart -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="card-title">Product Sales Trends</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="productTrendChart" style="height: 400px;"></canvas>
+            </div>
+        </div>
+
+    </div>
+    <!-- /.col-md-6 -->
+   
+    <!-- /.col-md-6 -->
 </div>
 <div class="row">
     <div class="col-md-12">
@@ -311,97 +308,97 @@
 </div>
 <!-- /.row (main row) -->
 @section Scripts {
-    <script>
-        $(document).ready(function () {
-            $('#stocklistTable').DataTable({
-                "paging": true,              
-                "searching": true,
-                "ordering": false
-            }); 
-        });
-    </script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script>
-    document.addEventListener('DOMContentLoaded', function () {
-        // Weekly Comparison Chart
-        var salesData = @Html.Raw(JsonConvert.SerializeObject(ViewBag.WeeklySalesSummary));
-        
-        var dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-        var currentWeek = salesData.map(x => x.CurrentWeekSales);
-        var previousWeek = salesData.map(x => x.PreviousWeekSales);
-
-        var ctx = document.getElementById('salesChart').getContext('2d');
-        new Chart(ctx, {
-            type: 'line',
-            data: {
-                labels: dayNames,
-                datasets: [{
-                    label: 'Current Week',
-                    data: currentWeek,
-                    borderColor: '#4bc0c0',
-                    backgroundColor: 'rgba(75, 192, 192, 0.2)',
-                    tension: 0.4,
-                    fill: true
-                },
-                {
-                    label: 'Previous Week',
-                    data: previousWeek,
-                    borderColor: '#ff6384',
-                    backgroundColor: 'rgba(255, 99, 132, 0.2)',
-                    tension: 0.4,
-                    fill: true
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        title: {
-                            display: true,
-                            text: 'Sales Amount'
-                        },
-                        ticks: {
-                            callback: function(value) {
-                                return '$' + value.toLocaleString();
-                            }
-                        }
-                    },
-                    x: {
-                        title: {
-                            display: true,
-                            text: 'Day of Week'
-                        }
-                    }
-                },
-                plugins: {
-                    tooltip: {
-                        callbacks: {
-                            label: function(context) {
-                                let label = context.dataset.label || '';
-                                if (label) label += ': ';
-                                if (context.parsed.y !== null) {
-                                    label += new Intl.NumberFormat('en-US', {
-                                        style: 'currency',
-                                        currency: 'USD'
-                                    }).format(context.parsed.y);
-                                }
-                                return label;
-                            }
-                        }
-                    },
-                    legend: {
-                        position: 'top'
-                    }
-                }
-            }
-        });
-    });
-</script>
     <script src="https://cdn.jsdelivr.net/npm/apexcharts@3.37.1/dist/apexcharts.min.js"
             integrity="sha256-+vh8GkaU7C9/wbSLIcwq82tQ2wTf44aOHA8HlBMwRI8="
             crossorigin="anonymous">
+    </script>
+    <script>
+        $(document).ready(function () {
+            $('#stocklistTable').DataTable({
+                "paging": true,
+                "searching": true,
+                "ordering": false
+            });
+        });
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Weekly Comparison Chart
+            var salesData = @Html.Raw(JsonConvert.SerializeObject(ViewBag.WeeklySalesSummary));
+
+            var dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            var currentWeek = salesData.map(x => x.CurrentWeekSales);
+            var previousWeek = salesData.map(x => x.PreviousWeekSales);
+
+            var ctx = document.getElementById('salesChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: dayNames,
+                    datasets: [{
+                        label: 'Current Week',
+                        data: currentWeek,
+                        borderColor: '#4bc0c0',
+                        backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                        tension: 0.4,
+                        fill: true
+                    },
+                    {
+                        label: 'Previous Week',
+                        data: previousWeek,
+                        borderColor: '#ff6384',
+                        backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Sales Amount'
+                            },
+                            ticks: {
+                                callback: function (value) {
+                                    return '$' + value.toLocaleString();
+                                }
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Day of Week'
+                            }
+                        }
+                    },
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: function (context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) label += ': ';
+                                    if (context.parsed.y !== null) {
+                                        label += new Intl.NumberFormat('en-US', {
+                                            style: 'currency',
+                                            currency: 'USD'
+                                        }).format(context.parsed.y);
+                                    }
+                                    return label;
+                                }
+                            }
+                        },
+                        legend: {
+                            position: 'top'
+                        }
+                    }
+                }
+            });
+        });
     </script>
 
     <script>
@@ -413,13 +410,13 @@
                     data: @Html.Raw(JsonConvert.SerializeObject(
                monthlySales.Select(x => x.CurrentYearTotal)
                ))
-            },
+                    },
                 {
                     name: '@previousYear',
                     data: @Html.Raw(JsonConvert.SerializeObject(
                monthlySales.Select(x => x.PreviousYearTotal)
                ))
-            }
+                    }
             ],
 
 
@@ -442,7 +439,7 @@
                 categories: @Html.Raw(JsonConvert.SerializeObject(
          monthlySales.Select(x => x.MonthName)
          ))
-        },
+                },
             yaxis: { title: { text: 'Sales Amount ($)' } },
             fill: { opacity: 1 },
             tooltip: {
@@ -546,6 +543,149 @@
             });
         });
     </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var salesmanData = @Html.Raw(JsonConvert.SerializeObject(ViewBag.SalesmanPerformance));
 
+            // Extract unique months from data
+            const months = ['Previous Month', 'Current Month'];
 
+            // Create dataset for each salesman
+            const datasets = salesmanData.map((salesman, index) => {
+                const colors = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444'];
+                return {
+                    label: salesman.SalesmanName,
+                    data: [salesman.PreviousMonthSales, salesman.CurrentMonthSales],
+                    borderColor: colors[index % colors.length],
+                    backgroundColor: 'transparent',
+                    borderWidth: 3,
+                    tension: 0.4,
+                    pointRadius: 5,
+                    pointHoverRadius: 8,
+                    pointBackgroundColor: '#fff'
+                };
+            });
+
+            var ctx = document.getElementById('salesmanChart').getContext('2d');
+
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: months,
+                    datasets: datasets
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Sales Amount ($)'
+                            },
+                            ticks: {
+                                callback: function (value) {
+                                    return '$' + value.toLocaleString();
+                                }
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Month'
+                            }
+                        }
+                    },
+                    plugins: {
+                        tooltip: {
+                            mode: 'index',
+                            intersect: false,
+                            callbacks: {
+                                label: function (context) {
+                                    return `${context.dataset.label}: $${context.parsed.y.toLocaleString()}`;
+                                }
+                            }
+                        },
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                usePointStyle: true
+                            }
+                        }
+                    },
+                    elements: {
+                        line: {
+                            borderCapStyle: 'round',
+                            borderJoinStyle: 'round'
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var productData = @Html.Raw(JsonConvert.SerializeObject(ViewBag.ProductSalesData));
+
+            // Separate data into two distinct datasets
+            const popular = productData.filter(p => p.Type === 'Popular');
+            const obscure = productData.filter(p => p.Type === 'Obscure');
+
+            // Create line chart with two datasets
+            const ctx = document.getElementById('productTrendChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: [...popular.map(p => p.ProductName), ...obscure.map(p => p.ProductName)],
+                    datasets: [
+                        {
+                            label: 'Popular Products',
+                            data: [...popular.map(p => p.TotalAmount), ...Array(obscure.length).fill(null)],
+                            borderColor: '#4bc0c0',
+                            borderWidth: 3,
+                            tension: 0.4,
+                            pointRadius: 5
+                        },
+                        {
+                            label: 'Obscure Products',
+                            data: [...Array(popular.length).fill(null), ...obscure.map(p => p.TotalAmount)],
+                            borderColor: '#ff6384',
+                            borderWidth: 3,
+                            tension: 0.4,
+                            pointRadius: 5
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: { display: true, text: 'Sales Amount ($)' },
+                            ticks: { callback: value => '$' + value.toLocaleString() }
+                        },
+                        x: {
+                            title: { display: true, text: 'Products' },
+                            ticks: { autoSkip: false, maxRotation: 45, minRotation: 35 }
+                        }
+                    },
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: function (context) {
+                                    const product = context.datasetIndex === 0
+                                        ? popular[context.dataIndex]
+                                        : obscure[context.dataIndex - popular.length];
+                                    return `${product.ProductName}: $${product.TotalAmount.toLocaleString()}`;
+                                }
+                            }
+                        },
+                        legend: { position: 'top' }
+                    }
+                }
+            });
+        });
+    </script>
 }

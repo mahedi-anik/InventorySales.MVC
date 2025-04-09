@@ -336,11 +336,12 @@
                     <a href="#" class="nav-link">
                         <i class="nav-icon fas fa-hand-holding-usd"></i>
                         <p>
-                            Expense Tracker
+                            @* Expense Tracker *@
+                            CashFlow Tracker
                             <i class="fas fa-angle-left right"></i>
                         </p>
                     </a>
-                    <ul class="nav nav-treeview">
+                   @*  <ul class="nav nav-treeview">
                         @if (User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.ExpensTypes.View"))
                         {
                             <li class="nav-item">
@@ -369,6 +370,17 @@
                                 <a asp-controller="Expense" asp-action="Index" class="nav-link @Url.MakeActiveClass("Expense","Index")">
                                     <i class="far fa-circle nav-icon"></i>
                                     <p>Expenses</p>
+                                </a>
+                            </li>
+                        }
+                    </ul> *@
+                    <ul class="nav nav-treeview">
+                        @if (User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.CashFlowCategory.View"))
+                        {
+                            <li class="nav-item">
+                                <a asp-controller="CashFlowCategory" asp-action="Index" class="nav-link @Url.MakeActiveClass("CashFlowCategory","Index")">
+                                    <i class="far fa-circle nav-icon"></i>
+                                    <p>CashFlow Category</p>
                                 </a>
                             </li>
                         }
