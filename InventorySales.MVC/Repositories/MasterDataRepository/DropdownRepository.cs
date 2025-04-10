@@ -1,4 +1,5 @@
 ﻿using InventorySales.MVC.Models.Domain;
+using InventorySales.MVC.Models.Enums;
 using InventorySales.MVC.Models.MasterData;
 using InventorySales.MVC.Repositories.IMasterDataRepository;
 using Microsoft.EntityFrameworkCore;
@@ -16,6 +17,19 @@ namespace InventorySales.MVC.Repositories.MasterDataRepository
         {
             return await _context.Set<ProductBrand>().
                 Where(c => c.IsActive).OrderBy(c => c.BarandName).ToListAsync();
+        }
+
+        public async Task<List<CashFlowCategory>> GetCashFlowCategoriesAsync()
+        {
+            return await _context.Set<CashFlowCategory>().
+                Where(c => c.IsActive).OrderBy(c => c.CashFlowCategoryName).ToListAsync();
+        }
+
+        public async Task<List<Enums.CashFlowType>> GetCashFlowTypesAsync()
+        {
+            return Enum.GetValues(typeof(Enums.CashFlowType))
+               .Cast<Enums.CashFlowType>()
+               .ToList();
         }
 
         public async Task<List<ProductCategory>> GetCategoriesAsync()

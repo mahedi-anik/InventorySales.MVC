@@ -1,4 +1,5 @@
 ﻿using InventorySales.MVC.Models.MasterData;
+using static InventorySales.MVC.Models.Enums.Enums;
 
 namespace InventorySales.MVC.Repositories.IMasterDataRepository
 {
@@ -19,5 +20,7 @@ namespace InventorySales.MVC.Repositories.IMasterDataRepository
         Task<List<ExpenseHead>> GetExpenseHeadsAsync();
         Task<List<ExpenseHead>> GetExpenseHeadsByExpenseTypeAsync(int expenseTypeId);
         Task<List<ReturnProductQuality>> GetReturnProductQualitiesAsync();
+        Task<List<CashFlowCategory>> GetCashFlowCategoriesAsync();
+        Task<List<CashFlowType>> GetCashFlowTypesAsync();
     }
 }

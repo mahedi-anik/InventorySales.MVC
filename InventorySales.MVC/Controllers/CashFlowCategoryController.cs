@@ -33,9 +33,9 @@ namespace InventorySales.MVC.Controllers
             var cashFlowCategory = _repository.GetAll().ToList();
 
             // Check if the current user has permission
-            ViewBag.canView = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.CashFlowCategory.View");
-            ViewBag.CanCreate = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.CashFlowCategory.Create");
-            ViewBag.CanEdit = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.CashFlowCategory.Edit");
+            ViewBag.canView = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.CashFlowCategories.View");
+            ViewBag.CanCreate = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.CashFlowCategories.Create");
+            ViewBag.CanEdit = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.CashFlowCategories.Edit");
 
             return View(cashFlowCategory);
         }
