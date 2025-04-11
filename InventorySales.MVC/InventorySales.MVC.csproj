@@ -14,6 +14,10 @@
     <Content Remove="wwwroot\Reports\StockRegisterReport.rdlc" />
     <Content Remove="wwwroot\Reports\DateWiseIndividualTypeExpenseReport.rdlc" />
     <Content Remove="wwwroot\Reports\DateWiseIndividualHeadExpenseReport.rdlc" />
+	  <Content Remove="wwwroot\Reports\SupplierWisePurchaseReport.rdlc" />
+	  <Content Remove="wwwroot\Reports\SupplierWiseSalesReport.rdlc" />
+	  <Content Remove="wwwroot\Reports\ProductWisePurchaseReport.rdlc" />
+	  <Content Remove="wwwroot\Reports\ProductWiseSalesReport.rdlc" />
   </ItemGroup>
   <ItemGroup>
     <None Remove="Models\StoredProcedure\CustomersDue.sql" />
@@ -43,6 +47,10 @@
     <Content Include="wwwroot\Reports\DateWiseExpenseReport.rdlc" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="wwwroot\Reports\DateWiseIndividualTypeExpenseReport.rdlc" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="wwwroot\Reports\DateWiseIndividualHeadExpenseReport.rdlc" CopyToOutputDirectory="PreserveNewest" />
+	  <Content Include="wwwroot\Reports\SupplierWisePurchaseReport.rdlc" CopyToOutputDirectory="PreserveNewest" />
+	  <Content Include="wwwroot\Reports\SupplierWiseSalesReport.rdlc" CopyToOutputDirectory="PreserveNewest" />
+	  <Content Include="wwwroot\Reports\ProductWisePurchaseReport.rdlc" CopyToOutputDirectory="PreserveNewest" />
+	  <Content Include="wwwroot\Reports\ProductWiseSalesReport.rdlc" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Models\StoredProcedure\CustomersDue.sql">

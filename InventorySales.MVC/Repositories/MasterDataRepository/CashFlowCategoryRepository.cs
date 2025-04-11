@@ -2,6 +2,7 @@
 using InventorySales.MVC.Models.MasterData;
 using InventorySales.MVC.Repositories.IMasterDataRepository;
 using Microsoft.EntityFrameworkCore;
+using static InventorySales.MVC.Models.Enums.Enums;
 
 namespace InventorySales.MVC.Repositories.MasterDataRepository
 {
@@ -14,11 +15,13 @@ namespace InventorySales.MVC.Repositories.MasterDataRepository
             _context = ctx;
         }
 
-        public async Task<bool> CashFlowCategoryExistsAsync(string cashFlowCategoryName)
+        public async Task<bool> CashFlowCategoryExistsAsync(string cashFlowCategoryName, CashFlowType type)
         {
             return await _context.CashFlowCategories
-                   .AnyAsync(cza => cza.CashFlowCategoryName == cashFlowCategoryName);
+                   .AnyAsync(cza => cza.CashFlowCategoryName == cashFlowCategoryName && cza.Type == type);
         }
+
+
     }
     
 }

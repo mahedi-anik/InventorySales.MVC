@@ -24,7 +24,7 @@
                             </div>
                             <div class="form-group">
                                 <label asp-for="Type" class="control-label">Cash Flow Type</label>
-                                <select asp-for="Type" asp-items="Html.GetEnumSelectList<Enums.CashFlowType>()" class="form-control"></select>
+                                <select asp-for="Type" id="Type" asp-items="Html.GetEnumSelectList<Enums.CashFlowType>()" class="form-control"></select>
                                 <span asp-validation-for="Type" class="text-danger"></span>
                             </div>
                             <div class="form-group  custom-control custom-switch custom-switch-off-danger custom-switch-on-success">
@@ -47,28 +47,25 @@
     <script>
         $(document).ready(function () {
             $('#TypeNameInput').on('input', function () {
-                var expenseType = $(this).val();
+                var cashFlowCategory = $(this).val();
+                var selectedType = $('#Type').val(); // Get the selected enum value
                 var $errorElement = $('#TypeNameError');
 
                 $.ajax({
-                    url: '@Url.Action("CheckExpenseType", "ExpenseType")',
+                    url: '@Url.Action("CheckCashFlowCategory", "CashFlowCategory")',
                     type: 'POST',
-                    data: { expenseType: expenseType },
+                    data: {
+                        cashFlowCategoryName: cashFlowCategory,
+                        type: selectedType // Include the selected type
+                    },
                     success: function (response) {
                         if (!response) {
-                            $errorElement.text('Expense Type already exists. Please try another one.');
+                            $errorElement.text('CashFlow Category already exists for this type.');
                         } else {
                             $errorElement.text('');
                         }
                     }
                 });
-            });
-
-            $('#formCreateOrUpdate').on('submit', function (event) {
-                var $errorElement = $('#TypeNameError');
-                if ($errorElement.text().length > 0) {
-                    event.preventDefault();
-                }
             });
         });
     </script>

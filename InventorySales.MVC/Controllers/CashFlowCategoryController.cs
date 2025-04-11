@@ -2,6 +2,7 @@
 using InventorySales.MVC.Repositories.IMasterDataRepository;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using static InventorySales.MVC.Models.Enums.Enums;
 
 namespace InventorySales.MVC.Controllers
 {
@@ -151,14 +152,14 @@ namespace InventorySales.MVC.Controllers
         }
 
         [HttpPost]
-        public async Task<JsonResult> CheckCashFlowCategory(string cashFlowCategoryName)
+        public async Task<JsonResult> CheckCashFlowCategory(string cashFlowCategoryName, CashFlowType type)
         {
             if (string.IsNullOrEmpty(cashFlowCategoryName))
             {
                 return Json(false);
             }
 
-            var exists = await _repository.CashFlowCategoryExistsAsync(cashFlowCategoryName);
+            var exists = await _repository.CashFlowCategoryExistsAsync(cashFlowCategoryName,type);
             return Json(!exists);
         }
 

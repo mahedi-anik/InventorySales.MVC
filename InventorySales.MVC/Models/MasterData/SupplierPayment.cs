@@ -9,7 +9,6 @@ namespace InventorySales.MVC.Models.MasterData
         public decimal Amount { get; set; }
         public DateTime PaymentDate { get; set; }
         public int PaymentTypeId { get; set; }
-        [ForeignKey(nameof(PaymentTypeId))]
         public string? Description { get; set; }
 
         // Link to related entities (optional)
@@ -17,6 +16,7 @@ namespace InventorySales.MVC.Models.MasterData
 
         // Navigation properties
         public virtual Supplier? Supplier { get; set; }
+        public virtual PaymentType? PaymentType { get; set; }
         public virtual ICollection<PurchaseOrderDetail>? PurchaseOrderDetails { get; set; }
     }
 
