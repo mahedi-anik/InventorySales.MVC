@@ -58,6 +58,7 @@ namespace InventorySales.MVC.Controllers
 
         // POST: CreateOrUpdate
         [HttpPost]
+        [HttpPost]
         public async Task<IActionResult> CreateOrUpdate(Salesman model, IFormFile? imageFile)
         {
             if (!ModelState.IsValid)
@@ -65,7 +66,14 @@ namespace InventorySales.MVC.Controllers
                 return View(model);
             }
 
-            // Check if an image was uploaded
+            // Retrieve the existing tracked entity (if updating)
+            Salesman existingSalesman = null;
+            if (model.Id != 0)
+            {
+                existingSalesman = _repository.FindById(model.Id); // Ensure this returns a tracked entity
+            }
+
+            // Handle image upload logic
             if (imageFile != null && imageFile.Length > 0)
             {
                 // Validate file size (must be under 500KB)
@@ -75,27 +83,21 @@ namespace InventorySales.MVC.Controllers
                     return View(model);
                 }
 
-                // Check if an image already exists and needs to be deleted
-                if (!string.IsNullOrEmpty(model.ImageURL))
+                // Delete old image if it exists
+                if (existingSalesman != null && !string.IsNullOrEmpty(existingSalesman.ImageURL))
                 {
-                    string oldImagePath = Path.Combine(_webHostEnvironment.WebRootPath, model.ImageURL.TrimStart('/'));
-
+                    string oldImagePath = Path.Combine(_webHostEnvironment.WebRootPath, existingSalesman.ImageURL.TrimStart('/'));
                     if (System.IO.File.Exists(oldImagePath))
                     {
                         System.IO.File.Delete(oldImagePath);
                     }
                 }
 
-                // Save the new image to the specific folder
+                // Save new image
                 string uploadsFolder = Path.Combine(_webHostEnvironment.WebRootPath, "images/salesman");
+                Directory.CreateDirectory(uploadsFolder); // Ensure directory exists
 
-                // Ensure the directory exists
-                if (!Directory.Exists(uploadsFolder))
-                {
-                    Directory.CreateDirectory(uploadsFolder);
-                }
-
-                string uniqueFileName = Guid.NewGuid().ToString() + "_" + Path.GetFileName(imageFile.FileName);
+                string uniqueFileName = $"{Guid.NewGuid()}_{imageFile.FileName}";
                 string filePath = Path.Combine(uploadsFolder, uniqueFileName);
 
                 using (var fileStream = new FileStream(filePath, FileMode.Create))
@@ -103,46 +105,51 @@ namespace InventorySales.MVC.Controllers
                     await imageFile.CopyToAsync(fileStream);
                 }
 
-                model.ImageURL = "/images/salesman/" + uniqueFileName; // Save the relative path to the database
+                model.ImageURL = $"/images/salesman/{uniqueFileName}";
             }
-            // If no image is uploaded, retain the existing ImageURL
-            else if (model.Id != 0)
+            else if (existingSalesman != null)
             {
-                var existingSalesman = _repository.FindById(model.Id);
-                if (existingSalesman != null)
-                {
-                    model.ImageURL = existingSalesman.ImageURL;
-                }
+                // Retain existing image URL if no new image is uploaded
+                model.ImageURL = existingSalesman.ImageURL;
             }
 
             try
             {
-                var createdBy = User.Identity.Name;
-                var currentDateTime = DateTime.UtcNow;
+                var currentUser = User.Identity.Name;
+                var currentTime = DateTime.UtcNow;
 
-                if (model.Id == 0)
+                if (existingSalesman != null)
                 {
-                    model.CreatedBy = createdBy;
-                    model.CreatedDate = currentDateTime;
-                    _repository.Create(model);
-                    TempData["AlertMessage"] = "Salesman created successfully";
-                    _logger.LogInformation("Salesman successfully created by {CreatedBy}", model.SalesmanName, createdBy);
+                    // Update tracked entity properties
+                    existingSalesman.SalesmanName = model.SalesmanName;
+                    existingSalesman.Mobile = model.Mobile;
+                    existingSalesman.EmergencyContactPersonName = model.EmergencyContactPersonName;
+                    existingSalesman.EmergencyContactPersonMobile = model.EmergencyContactPersonMobile;
+                    existingSalesman.Address = model.Address;
+                    existingSalesman.ImageURL = model.ImageURL;
+                    existingSalesman.ModifiedBy = currentUser;
+                    existingSalesman.ModifiedDate = currentTime;
+
+                    _repository.Update(existingSalesman); // Update tracked entity
+                    TempData["AlertMessage"] = "Salesman updated successfully";
+                    _logger.LogInformation("Salesman {SalesmanName} updated by {User}", model.SalesmanName, currentUser);
                 }
                 else
                 {
-                    model.ModifiedBy = createdBy;
-                    model.ModifiedDate = currentDateTime;
-                    _repository.Update(model);
-                    TempData["AlertMessage"] = "Salesman updated successfully";
-                    _logger.LogInformation("Salesman updated successfully by {ModifiedBy}", model.SalesmanName, createdBy);
+                    // Create new salesman
+                    model.CreatedBy = currentUser;
+                    model.CreatedDate = currentTime;
+                    _repository.Create(model);
+                    TempData["AlertMessage"] = "Salesman created successfully";
+                    _logger.LogInformation("Salesman {SalesmanName} created by {User}", model.SalesmanName, currentUser);
                 }
 
                 return RedirectToAction(nameof(Index));
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error occurred while saving the salesman");
-                ModelState.AddModelError("", "An error occurred while saving the salesman.");
+                _logger.LogError(ex, "Error saving salesman");
+                ModelState.AddModelError("", "An error occurred while saving.");
                 return View(model);
             }
         }

@@ -84,6 +84,9 @@ namespace InventorySales.MVC.Seeds
             await roleManager.AddPermissionClaim(adminRole, "ExpenseTypes");
             await roleManager.AddPermissionClaim(adminRole, "ExpenseHeads");
             await roleManager.AddPermissionClaim(adminRole, "Expenses");
+            await roleManager.AddPermissionClaim(adminRole, "CashFlowCategories");
+            await roleManager.AddPermissionClaim(adminRole, "SupplierPayments");
+            await roleManager.AddPermissionClaim(adminRole, "CashFlow");
 
             // Add report permissions directly without generating them
             var reports = new List<string>

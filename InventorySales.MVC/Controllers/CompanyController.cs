@@ -2,6 +2,11 @@
 using InventorySales.MVC.Repositories.IMasterDataRepository;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Logging;
+using System;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace InventorySales.MVC.Controllers
 {
@@ -21,7 +26,6 @@ namespace InventorySales.MVC.Controllers
             _logger = logger;
             _webHostEnvironment = webHostEnvironment;
         }
-
         #endregion
 
         #region Methods
@@ -73,7 +77,14 @@ namespace InventorySales.MVC.Controllers
                 return View(model);
             }
 
-            // Check if an image was uploaded
+            // Retrieve the existing tracked entity (if updating)
+            Company existingCompany = null;
+            if (model.Id != 0)
+            {
+                existingCompany = _repository.FindById(model.Id); // Ensure this returns a tracked entity
+            }
+
+            // Handle image upload logic here
             if (imageFile != null && imageFile.Length > 0)
             {
                 // Validate file size (must be under 500KB)
@@ -84,9 +95,9 @@ namespace InventorySales.MVC.Controllers
                 }
 
                 // Check if an image already exists and needs to be deleted
-                if (!string.IsNullOrEmpty(model.LogoURL))
+                if (existingCompany != null && !string.IsNullOrEmpty(existingCompany.LogoURL))
                 {
-                    string oldImagePath = Path.Combine(_webHostEnvironment.WebRootPath, model.LogoURL.TrimStart('/'));
+                    string oldImagePath = Path.Combine(_webHostEnvironment.WebRootPath, existingCompany.LogoURL.TrimStart('/'));
 
                     if (System.IO.File.Exists(oldImagePath))
                     {
@@ -113,36 +124,38 @@ namespace InventorySales.MVC.Controllers
 
                 model.LogoURL = "/images/company/" + uniqueFileName; // Save the relative path to the database
             }
-            // If no image is uploaded, retain the existing ImageURL
-            else if (model.Id != 0)
+            else if (existingCompany != null)
             {
-                var existingSalesman = _repository.FindById(model.Id);
-                if (existingSalesman != null)
-                {
-                    model.LogoURL = existingSalesman.LogoURL;
-                }
+                // Retain the existing logo URL if no new image is uploaded
+                model.LogoURL = existingCompany.LogoURL;
             }
 
             try
             {
-                var createdBy = User.Identity.Name;
-                var currentDateTime = DateTime.UtcNow;
-
-                if (model.Id == 0)
+                if (existingCompany != null)
                 {
-                    model.CreatedBy = createdBy;
-                    model.CreatedDate = currentDateTime;
-                    _repository.Create(model);
-                    TempData["AlertMessage"] = "Company created successfully";
-                    _logger.LogInformation("Company successfully created by {CreatedBy}", model.CompanyName, createdBy);
+                    // Update tracked entity properties
+                    existingCompany.CompanyName = model.CompanyName;
+                    existingCompany.MobileOne = model.MobileOne;
+                    existingCompany.MobileTwo = model.MobileTwo;
+                    existingCompany.Email = model.Email;
+                    existingCompany.Address = model.Address;
+                    existingCompany.LogoURL = model.LogoURL;
+                    existingCompany.ModifiedBy = User.Identity.Name;
+                    existingCompany.ModifiedDate = DateTime.UtcNow;
+
+                    _repository.Update(existingCompany); // Update the tracked entity
+                    TempData["AlertMessage"] = "Company updated successfully";
+                    _logger.LogInformation("Company updated successfully by {ModifiedBy}", existingCompany.CompanyName, User.Identity.Name);
                 }
                 else
                 {
-                    model.ModifiedBy = createdBy;
-                    model.ModifiedDate = currentDateTime;
-                    _repository.Update(model);
-                    TempData["AlertMessage"] = "Company updated successfully";
-                    _logger.LogInformation("Company updated successfully by {ModifiedBy}", model.CompanyName, createdBy);
+                    // Create new company
+                    model.CreatedBy = User.Identity.Name;
+                    model.CreatedDate = DateTime.UtcNow;
+                    _repository.Create(model);
+                    TempData["AlertMessage"] = "Company created successfully";
+                    _logger.LogInformation("Company successfully created by {CreatedBy}", model.CompanyName, User.Identity.Name);
                 }
 
                 return RedirectToAction(nameof(Index));
@@ -154,9 +167,6 @@ namespace InventorySales.MVC.Controllers
                 return View(model);
             }
         }
-
-
-
 
         #endregion
     }

@@ -86,6 +86,7 @@ builder.Services.AddScoped<IReturnOrderDetailRepository, ReturnOrderDetailReposi
 builder.Services.AddScoped<IRefundRepository, RefundRepository>();
 builder.Services.AddScoped<ICashFlowCategoryRepository, CashFlowCategoryRepository>();
 builder.Services.AddScoped<ISupplierPaymentRepository, SupplierPaymentRepository>();
+builder.Services.AddScoped<ICashFlowRepository, CashFlowRepository>();
 
 
 var app = builder.Build();
