@@ -166,6 +166,9 @@ namespace InventorySales.MVC.Migrations
                     b.Property<decimal>("Amount")
                         .HasColumnType("decimal(18,2)");
 
+                    b.Property<int>("CashFlowCategoryId")
+                        .HasColumnType("int");
+
                     b.Property<string>("CreatedBy")
                         .HasColumnType("nvarchar(max)");
 
@@ -185,6 +188,9 @@ namespace InventorySales.MVC.Migrations
                     b.Property<DateTime?>("ModifiedDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<int?>("PaymentTypeId")
+                        .HasColumnType("int");
+
                     b.Property<int?>("PurchaseOrderId")
                         .HasColumnType("int");
 
@@ -194,13 +200,14 @@ namespace InventorySales.MVC.Migrations
                     b.Property<int?>("SalesOrderId")
                         .HasColumnType("int");
 
-                    b.Property<DateTime>("TransactionDate")
+                    b.Property<DateTime?>("TransactionDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("Type")
-                        .HasColumnType("int");
-
                     b.HasKey("Id");
+
+                    b.HasIndex("CashFlowCategoryId");
+
+                    b.HasIndex("PaymentTypeId");
 
                     b.ToTable("CashFlows");
                 });
@@ -1265,6 +1272,8 @@ namespace InventorySales.MVC.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("PaymentTypeId");
+
                     b.HasIndex("SupplierId");
 
                     b.ToTable("SupplierPayments");
@@ -1492,6 +1501,23 @@ namespace InventorySales.MVC.Migrations
                         .IsRequired();
 
                     b.Navigation("Customer");
+
+                    b.Navigation("PaymentType");
+                });
+
+            modelBuilder.Entity("InventorySales.MVC.Models.MasterData.CashFlow", b =>
+                {
+                    b.HasOne("InventorySales.MVC.Models.MasterData.CashFlowCategory", "CashFlowCategory")
+                        .WithMany()
+                        .HasForeignKey("CashFlowCategoryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("InventorySales.MVC.Models.MasterData.PaymentType", "PaymentType")
+                        .WithMany()
+                        .HasForeignKey("PaymentTypeId");
+
+                    b.Navigation("CashFlowCategory");
 
                     b.Navigation("PaymentType");
                 });
@@ -1749,11 +1775,19 @@ namespace InventorySales.MVC.Migrations
 
             modelBuilder.Entity("InventorySales.MVC.Models.MasterData.SupplierPayment", b =>
                 {
+                    b.HasOne("InventorySales.MVC.Models.MasterData.PaymentType", "PaymentType")
+                        .WithMany()
+                        .HasForeignKey("PaymentTypeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("InventorySales.MVC.Models.MasterData.Supplier", "Supplier")
                         .WithMany()
                         .HasForeignKey("SupplierId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("PaymentType");
 
                     b.Navigation("Supplier");
                 });

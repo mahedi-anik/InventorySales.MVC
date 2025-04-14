@@ -1,7 +1,7 @@
-﻿@model InventorySales.MVC.Models.DTO.BillTransactionViewModel
+﻿@model InventorySales.MVC.Models.DTO.CashFlowViewModel
 
 @{
-    ViewData["Title"] = ViewBag.Title ?? (Model.BillTransaction.Id == 0 ? "Create New Bill Transaction" : "Update Bill Transaction");
+    ViewData["Title"] = ViewBag.Title ?? (Model.CashFlow.Id == 0 ? "Create New CashFlow" : "Update CashFlow");
 }
 
 <section class="content">
@@ -18,59 +18,44 @@
                     <form asp-action="CreateOrUpdate" method="post" id="formCreateOrUpdate">
                         <div class="card-body">
                             <div class="row">
-                                <input type="hidden" asp-for="BillTransaction.Id" />
-                                @if (Model.BillTransaction.Id != 0)
-                                {
-                                    <div class="col-md-6 col-lg-3 mb-3">
-                                        <div class="form-group">
-                                            <label asp-for="BillTransaction.BillNo" class="control-label">Bill No</label>
-                                            <input asp-for="BillTransaction.BillNo" class="form-control" readonly />
-                                        </div>
-                                    </div>
-                                }
+                                <input type="hidden" asp-for="CashFlow.Id" />              
                                 <div class="col-md-6 col-lg-3 mb-3">
                                     <div class="form-group">
-                                        <label asp-for="BillTransaction.Date" class="control-label">Date</label>
-                                        <input asp-for="BillTransaction.Date" class="form-control" type="date" />
-                                        <span asp-validation-for="BillTransaction.Date" class="text-danger"></span>
+                                        <label asp-for="CashFlow.TransactionDate" class="control-label">Date</label>
+                                        <input asp-for="CashFlow.TransactionDate" class="form-control" type="date" required />
+                                        <span asp-validation-for="CashFlow.TransactionDate" class="text-danger"></span>
                                     </div>
                                 </div>
                                 <div class="col-md-6 col-lg-3 mb-3">
                                     <div class="form-group">
-                                        <label asp-for="BillTransaction.CustomerId" class="control-label">Customer Name</label>
-                                        <select asp-for="BillTransaction.CustomerId" asp-items="@(new SelectList(Model.Customers, "Id", "CustomerName"))" class="form-control select2bs4" style="width: 100%;">
+                                        <label asp-for="CashFlow.CashFlowCategoryId" class="control-label">CashFlow Category</label>
+                                        <select asp-for="CashFlow.CashFlowCategoryId" asp-items="@(new SelectList(Model.CashFlowCategories, "Id", "CashFlowCategoryName"))" class="form-control select2bs4" style="width: 100%;">
                                         </select>
-                                        <span asp-validation-for="BillTransaction.CustomerId" class="text-danger"></span>
+                                        <span asp-validation-for="CashFlow.CashFlowCategoryId" class="text-danger"></span>
                                     </div>
                                 </div>
 
                                 <div class="col-md-6 col-lg-3 mb-3">
                                     <div class="form-group">
-                                        <label asp-for="BillTransaction.PaymentTypeId" class="control-label">Payment Type</label>
-                                        <select asp-for="BillTransaction.PaymentTypeId" asp-items="@(new SelectList(Model.PaymentTypes, "Id", "TypeName"))" class="form-control select2bs4" style="width: 100%;">
+                                        <label asp-for="CashFlow.PaymentTypeId" class="control-label">Payment Type</label>
+                                        <select asp-for="CashFlow.PaymentTypeId" asp-items="@(new SelectList(Model.PaymentTypes, "Id", "TypeName"))" class="form-control select2bs4" style="width: 100%;">
                                         </select>
-                                        <span asp-validation-for="BillTransaction.PaymentTypeId" class="text-danger"></span>
+                                        <span asp-validation-for="CashFlow.PaymentTypeId" class="text-danger"></span>
                                     </div>
                                 </div>
                             </div>
-                            <div class="row">
-                                <div class="col-md-6 col-lg-3 mb-3">
-                                    <span id="previousDue">
-                                        <span style="font-weight:bold" class="previousDue-label">Previous Due: N/A</span>
-                                    </span>
-                                </div>
-                            </div>
+                            
                             <div class="row">
                                 <div class="col-md-6 col-lg-3 mb-3">
                                     <div class="form-group">
-                                        <label class="control-label">Receive Amount</label>
-                                        <input asp-for="BillTransaction.BillAmount" type="number" class="form-control" id="receiveAmount" Required />
+                                        <label class="control-label">Amount</label>
+                                        <input asp-for="CashFlow.Amount" type="number" class="form-control"  Required />
                                     </div>
                                 </div>
                                 <div class="col-md-6 col-lg-9 mb-9">
                                     <div class="form-group">
-                                        <label class="control-label">Remarks</label>
-                                        <input asp-for="BillTransaction.Remarks" type="text" class="form-control" id="receiveAmount" />
+                                        <label class="control-label">Description</label>
+                                        <input asp-for="CashFlow.Description" type="text" class="form-control" />
                                     </div>
                                 </div>
 
@@ -87,36 +72,4 @@
     </div>
 </section>
 
-@section Scripts {
-    <script>
-        $(document).ready(function () {
 
-            // Previous Due select based on selection
-            $(document).on('change', '[name^="BillTransaction"][name$="CustomerId"]', function () {
-                const customerId = $(this).val(); // Get selected customer ID
-                if (customerId) {
-                    // Make AJAX request to fetch previous due if a customer is selected
-                    $.ajax({
-                        url: '@Url.Action("CustomerDue")',
-                        type: 'GET',
-                        data: { customerId: customerId },
-                        success: function (response) {
-                            if (response && response.due !== undefined) {
-                                $('#previousDue .previousDue-label').text('Previous Due: ' + response.due);
-                            } else {
-                                $('#previousDue .previousDue-label').text('Previous Due: N/A');
-                            }
-                        },
-                        error: function () {
-                            $('#previousDue .previousDue-label').text('Error fetching due');
-                        }
-                    });
-                } else {
-                    // If no customer is selected, show "N/A"
-                    $('#previousDue .previousDue-label').text('Previous Due: N/A');
-                }
-            });
-
-        });
-    </script>
-}

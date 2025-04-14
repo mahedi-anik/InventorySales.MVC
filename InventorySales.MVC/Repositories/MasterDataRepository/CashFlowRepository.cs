@@ -17,6 +17,7 @@ namespace InventorySales.MVC.Repositories.MasterDataRepository
         public async Task<List<CashFlow>> GetAllWithRelatedDataAsync()
         {
             return await _context.CashFlows
+                .Include(c => c.CashFlowCategory)
                 .Include(c => c.SalesOrderDetails)
                 .Include(c => c.PurchaseOrderDetails)
                 .Include(c => c.ReturnOrderDetails)

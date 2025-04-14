@@ -8,7 +8,6 @@ namespace InventorySales.MVC.Models.MasterData
         public DateTime? TransactionDate { get; set; }
         public int CashFlowCategoryId { get; set; }
         public decimal Amount { get; set; }
-        public CashFlowType Type { get; set; } 
         public string Description { get; set; }
 
         // Link to related entities (optional)

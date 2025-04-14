@@ -130,6 +130,7 @@ namespace InventorySales.MVC.Controllers
 
         private async Task PopulateDropdowns(CashFlowViewModel viewModel)
         {
+            viewModel.CashFlowCategories = await _dropdownRepository.GetCashFlowCategoriesAsync();
             viewModel.PaymentTypes = await _dropdownRepository.GetPaymentTypesAsync();
 
         }
