@@ -224,7 +224,7 @@
 
                     if (productId) {
                         $.ajax({
-                            url: '/SalesOrder/GetAvailableStock',
+                            url: '@Url.Action("GetAvailableStock", "SalesOrder")',
                             type: 'GET',
                             data: { productId: productId },
                             success: function (data) {
@@ -263,7 +263,7 @@
 
                 if (productId) {
                     $.ajax({
-                        url: '/SalesOrder/GetSellingPrice',
+                        url: '@Url.Action("GetSellingPrice", "SalesOrder")', // Dynamic URL
                         type: 'GET',
                         data: { productId: productId },
                         success: function (data) {
@@ -409,7 +409,7 @@
 
                 if (productId) {
                     $.ajax({
-                        url: '/SalesOrder/GetAvailableStock',
+                        url: '@Url.Action("GetAvailableStock", "SalesOrder")', // Dynamic URL
                         type: 'GET',
                         data: { productId: productId },
                         success: function (response) {
@@ -445,7 +445,7 @@
                 if (customerId) {
                     // Make AJAX request to fetch previous due if a customer is selected
                     $.ajax({
-                        url: '@Url.Action("CustomerDue")',
+                        url: '@Url.Action("CustomerDue", "SalesOrder")',
                         type: 'GET',
                         data: { customerId: customerId },
                         success: function (response) {
