@@ -18,6 +18,7 @@ namespace InventorySales.MVC.Repositories.MasterDataRepository
         {
             return await _context.CashFlows
                 .Include(c => c.CashFlowCategory)
+                .Include(c => c.PaymentType)
                 .Include(c => c.SalesOrderDetails)
                 .Include(c => c.PurchaseOrderDetails)
                 .Include(c => c.ReturnOrderDetails)

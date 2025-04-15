@@ -52,6 +52,7 @@ namespace InventorySales.MVC.Controllers
         {
             var viewmodel = new CashFlowViewModel
             {
+                CashFlowCategories = await _dropdownRepository.GetCashFlowCategoriesAsync(),
                 PaymentTypes = await _dropdownRepository.GetPaymentTypesAsync(),
             };
 
