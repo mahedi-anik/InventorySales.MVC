@@ -18,7 +18,7 @@ namespace InventorySales.MVC.Controllers
         private readonly ILogger<SupplierPaymentController> _logger;
         private readonly DatabaseContext _context;
         private readonly ISupplierRepository _supplierRepository;
-        private readonly IPurchaseOrderDetailRepository _purchaseOrderDetailRepository;
+        private readonly IPurchaseOrderRepository _purchaseOrderRepository;
 
         #endregion
 
@@ -29,7 +29,7 @@ namespace InventorySales.MVC.Controllers
             ILogger<SupplierPaymentController> logger,
             DatabaseContext context,
             ISupplierRepository supplierRepository,
-            IPurchaseOrderDetailRepository purchaseOrderDetailRepository
+           IPurchaseOrderRepository purchaseOrderRepository
             )
         {
             _supplierPaymentRepository = supplierPaymentRepository;
@@ -37,7 +37,7 @@ namespace InventorySales.MVC.Controllers
             _logger = logger;
             _context = context;
             _supplierRepository = supplierRepository;
-            _purchaseOrderDetailRepository = purchaseOrderDetailRepository;
+            _purchaseOrderRepository = purchaseOrderRepository;
         }
 
         #endregion
@@ -75,13 +75,11 @@ namespace InventorySales.MVC.Controllers
                     return NotFound();
                 }
 
-                viewmodel.SupplierPayment = supplerPayment;
-                viewmodel.PurchaseOrderDetails = await _purchaseOrderDetailRepository.GetAllAsync(p => p.PurchaseOrderId == supplerPayment.PurchaseOrderId);
+                viewmodel.SupplierPayment = supplerPayment;             
             }
             else
             {
                 viewmodel.SupplierPayment = new SupplierPayment();
-                viewmodel.PurchaseOrderDetails = new List<PurchaseOrderDetail>();
             }
 
             return View(viewmodel);
@@ -160,7 +158,31 @@ namespace InventorySales.MVC.Controllers
             viewModel.PaymentTypes = await _dropdownRepository.GetPaymentTypesAsync();
         }
 
+        // GET: SupplierPayment/GetPurchaseOrders
+        [HttpGet]
+        public async Task<IActionResult> GetPurchaseOrders(int supplierId)
+        {
+            var purchaseOrders = await _purchaseOrderRepository.GetAllAsync(s => s.SupplierId == supplierId) ?? new List<PurchaseOrder>();
+            var totalPurchaseOrderAmount = purchaseOrders.Sum(order => order.TotalAmount);
 
+            var supplierPayments = await _supplierPaymentRepository.GetAllAsync(sp => sp.SupplierId == supplierId) ?? new List<SupplierPayment>();
+            var totalSupplierPaymentAmount = supplierPayments.Sum(sp => sp.Amount);
+
+            var result = new
+            {
+                PurchaseOrders = purchaseOrders.Select(order => new
+                {
+                    challanNo = order.ChallanNo,
+                    orderDate = order.OrderDate.ToShortDateString(),
+                    totalAmount = order.TotalAmount
+                }).ToList(),
+                TotalPurchaseOrderAmount = totalPurchaseOrderAmount,
+                TotalSupplierPaymentAmount = totalSupplierPaymentAmount,
+                AmountDifference = totalPurchaseOrderAmount - totalSupplierPaymentAmount
+            };
+
+            return Json(result);
+        }
 
 
         #endregion

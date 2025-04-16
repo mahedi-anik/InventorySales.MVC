@@ -1,0 +1,84 @@
+﻿@model IEnumerable<InventorySales.MVC.Models.MasterData.SupplierPayment>
+
+@{
+    ViewData["Title"] = "Supplier Payments";
+}
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-xs-12 col-md-12">
+                <div class="card card-info">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            Supplier Payments &nbsp;
+                            @if (ViewBag.CanCreate)
+                            {
+                                <a asp-action="CreateOrUpdate" class="btn btn-info">
+                                    <i class="fa fa-plus-circle" aria-hidden="true"></i>
+                                </a>
+                            }
+                        </h3>
+                        @if (TempData["AlertMessage"] != null)
+                        {
+                            <div class="alert alert-success">
+                                @TempData["AlertMessage"]
+                                <button type="button" class="close" data-dismiss="alert">
+                                    <span>&times;</span>
+                                </button>
+                            </div>
+                        }
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table id="supplierPaymentsTable" class="table table-bordered table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Supplier Name</th>
+                                        <th>Payment Date</th>
+                                        <th>Amount</th>
+                                        <th>Payment By</th>
+                                        <th>Description</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model)
+                                    {
+                                        <tr>
+                                            <td>@item.Supplier.SupplierName</td>
+                                            <td>@item.PaymentDate.ToShortDateString()</td>
+                                            <td>@item.Amount</td>
+                                            <td>@item.PaymentType.TypeName</td>
+                                            <td>@item.Description</td>
+                                            <td>
+                                                @if (ViewBag.CanEdit)
+                                                {
+                                                    <a href="@Url.Action("CreateOrUpdate", new { id = item.Id })">
+                                                        <i class="fas fa-edit"></i> Edit
+                                                    </a>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        $(function () {
+            $('#supplierPaymentsTable').DataTable({
+                "paging": true,
+                "searching": true,
+                "ordering": true
+            });
+        });
+    </script>
+}
