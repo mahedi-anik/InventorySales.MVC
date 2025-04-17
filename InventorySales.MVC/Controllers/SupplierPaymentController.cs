@@ -2,10 +2,10 @@
 using InventorySales.MVC.Models.DTO;
 using InventorySales.MVC.Models.MasterData;
 using InventorySales.MVC.Repositories.IMasterDataRepository;
-using InventorySales.MVC.Repositories.MasterDataRepository;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using static InventorySales.MVC.Models.Enums.Enums;
 
 namespace InventorySales.MVC.Controllers
 {
@@ -95,42 +95,88 @@ namespace InventorySales.MVC.Controllers
                 await PopulateDropdowns(viewModel);
                 return View(viewModel);
             }
+
             var currentUserName = User.Identity.Name;
             try
             {
+                // Check for existing CashFlowCategory
+                var cashFlowCategoryName = "Supplier Payments";
+                var cashFlowCategory = await _context.CashFlowCategories
+                    .FirstOrDefaultAsync(c => c.CashFlowCategoryName == cashFlowCategoryName);
 
+                // If it doesn't exist, create a new CashFlowCategory
+                if (cashFlowCategory == null)
+                {
+                    cashFlowCategory = new CashFlowCategory
+                    {
+                        CashFlowCategoryName = cashFlowCategoryName,
+                        Type = CashFlowType.Expense 
+                    };
+                    _context.CashFlowCategories.Add(cashFlowCategory);
+                    await _context.SaveChangesAsync(); 
+                }
+
+                // Create a new SupplierPayment
                 if (viewModel.SupplierPayment.Id == 0)
                 {
-                    // Creating a new SupplierPayment 
                     viewModel.SupplierPayment.CreatedBy = currentUserName;
                     viewModel.SupplierPayment.CreatedDate = DateTime.UtcNow;
                     _context.SupplierPayments.Add(viewModel.SupplierPayment);
 
-                    // Save changes to get the newly generated Id
-                    await _context.SaveChangesAsync();
-                   
+                    // Create a new CashFlow entry
+                    var cashFlow = new CashFlow
+                    {
+                        TransactionDate = viewModel.SupplierPayment.PaymentDate,
+                        Amount = viewModel.SupplierPayment.Amount,
+                        Description = viewModel.SupplierPayment.Description,
+                        PaymentTypeId = viewModel.SupplierPayment.PaymentTypeId,
+                        SupplierId = viewModel.SupplierPayment.SupplierId,
+                        CashFlowCategoryId = cashFlowCategory.Id, 
+                        CreatedBy = currentUserName,
+                        CreatedDate = DateTime.UtcNow
+                    };
+                    _context.CashFlows.Add(cashFlow);
+                    await _context.SaveChangesAsync(); 
+
+                    // Assign the CashFlowId to the SupplierPayment
+                    viewModel.SupplierPayment.CashFlowId = cashFlow.Id; 
                 }
                 else
                 {
-                    // Updating an existing Return Order
+                    // Updating an existing SupplierPayment
                     var existingPayment = await _context.SupplierPayments.FirstOrDefaultAsync(p => p.Id == viewModel.SupplierPayment.Id);
-
                     if (existingPayment == null)
                     {
                         return NotFound();
                     }
 
-                    // Preserve CreatedBy and CreatedDate
+                    // Preserve CreatedBy, CreatedDate and CashFlowId
                     viewModel.SupplierPayment.CreatedBy = existingPayment.CreatedBy;
                     viewModel.SupplierPayment.CreatedDate = existingPayment.CreatedDate;
+                    viewModel.SupplierPayment.CashFlowId = existingPayment.CashFlowId;
 
                     // Update the ModifiedBy and ModifiedDate fields
                     viewModel.SupplierPayment.ModifiedBy = currentUserName;
                     viewModel.SupplierPayment.ModifiedDate = DateTime.UtcNow;
+                    viewModel.SupplierPayment.CashFlowId = existingPayment.CashFlowId;
                     _context.Entry(existingPayment).CurrentValues.SetValues(viewModel.SupplierPayment);
 
-                    
-                   
+                    // Update the corresponding CashFlow entry
+                    var cashFlow = await _context.CashFlows.FirstOrDefaultAsync(cf => cf.Id == existingPayment.CashFlowId &&
+                                                                                    cf.SupplierId == viewModel.SupplierPayment.SupplierId &&
+                                                                                    cf.Description == viewModel.SupplierPayment.Description);
+                    if (cashFlow != null)
+                    {
+                        cashFlow.TransactionDate = viewModel.SupplierPayment.PaymentDate;
+                        cashFlow.Amount = viewModel.SupplierPayment.Amount;
+                        cashFlow.PaymentTypeId = viewModel.SupplierPayment.PaymentTypeId;
+                        cashFlow.SupplierId = viewModel.SupplierPayment.SupplierId;
+                        cashFlow.Description = viewModel.SupplierPayment.Description;
+                        cashFlow.ModifiedBy = currentUserName;
+                        cashFlow.ModifiedDate = DateTime.UtcNow;
+                        cashFlow.CashFlowCategoryId = cashFlowCategory.Id; 
+
+                    }
                 }
 
                 // Save changes to the database
@@ -142,15 +188,13 @@ namespace InventorySales.MVC.Controllers
             catch (Exception ex)
             {
                 // Log the error
-                _logger.LogError(ex, "An error occurred while creating or updating the Return order.");
+                _logger.LogError(ex, "An error occurred while creating or updating the Supplier Payment.");
                 // Return view with error
                 await PopulateDropdowns(viewModel);
                 ModelState.AddModelError("", "An error occurred while processing your request.");
                 return View(viewModel);
             }
         }
-
-        
 
         private async Task PopulateDropdowns(SupplierPaymentViewModel viewModel)
         {

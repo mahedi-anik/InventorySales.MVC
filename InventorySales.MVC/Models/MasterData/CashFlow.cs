@@ -11,16 +11,18 @@ namespace InventorySales.MVC.Models.MasterData
         public string Description { get; set; }
 
         // Link to related entities (optional)
+        public int? SupplierId { get; set; }
         public int? SalesOrderId { get; set; }
         public int? PurchaseOrderId { get; set; }
         public int? ReturnOrderId { get; set; }
         public int? PaymentTypeId { get; set; }
 
         // Navigation properties
+        public virtual Supplier? Supplier { get; set; }
         public virtual PaymentType? PaymentType { get; set; }
         public virtual CashFlowCategory? CashFlowCategory { get; set; }
         public virtual ICollection<SalesOrderDetail>? SalesOrderDetails { get; set; }
-        public virtual ICollection<PurchaseOrderDetail>? PurchaseOrderDetails { get; set; }
+        public virtual ICollection<PurchaseOrder>? PurchaseOrders { get; set; }
         public virtual ICollection<ReturnOrderDetail>? ReturnOrderDetails { get; set; }
     }
 }

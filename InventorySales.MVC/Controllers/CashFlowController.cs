@@ -4,6 +4,7 @@ using InventorySales.MVC.Models.MasterData;
 using InventorySales.MVC.Repositories.IMasterDataRepository;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace InventorySales.MVC.Controllers
 {
@@ -37,14 +38,24 @@ namespace InventorySales.MVC.Controllers
         #region Methods
         public async Task<IActionResult> Index()
         {
-            var cashFlow = await _cashFlowRepository.GetAllWithRelatedDataAsync();
+            // Get all cash flows with related data
+            var cashFlows = await _cashFlowRepository.GetAllWithRelatedDataAsync();
+
+            // Get the CashFlowCategoryId for "Supplier Payments"
+            var supplierPaymentsCategoryId = (await _context.CashFlowCategories
+                .FirstOrDefaultAsync(c => c.CashFlowCategoryName == "Supplier Payments"))?.Id;
+
+            // Filter out cash flows that belong to "Supplier Payments"
+            var filteredCashFlows = cashFlows
+                .Where(cf => cf.CashFlowCategoryId != supplierPaymentsCategoryId)
+                .ToList();
 
             // Check if the current user has permission
             ViewBag.canView = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.CashFlow.View");
             ViewBag.CanCreate = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.CashFlow.Create");
             ViewBag.CanEdit = User.HasClaim(c => c.Type == "Permission" && c.Value == "Permissions.CashFlow.Edit");
 
-            return View(cashFlow);
+            return View(filteredCashFlows);
         }
 
         // GET: CreateOrUpdate

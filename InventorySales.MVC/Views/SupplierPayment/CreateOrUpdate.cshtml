@@ -6,81 +6,90 @@
 
 <section class="content">
     <div class="container-fluid">
+
         <div class="row">
-            <div class="form-group">
-    <label class="control-label">Total Purchase Amount :</label>
-    <input type="text" id="totalPurchaseOrderAmount" class="form-control" readonly />
-</div>
-<div class="form-group">
-    <label class="control-label">Total Payment :</label>
-    <input type="text" id="totalSupplierPaymentAmount" class="form-control" readonly />
-</div>
-<div class="form-group">
-    <label class="control-label">Due :</label>
-    <input type="text" id="amountDifference" class="form-control" readonly />
-</div>
+            <div class="form-group col-md-4">
+                <label class="control-label" for="totalPurchaseOrderAmount">Total Purchase Amount:</label>
+                <div class="input-group">
+                    <input type="text" id="totalPurchaseOrderAmount" class="form-control border-0" readonly />
+                </div>
+            </div>
+            <div class="form-group col-md-4">
+                <label class="control-label" for="totalSupplierPaymentAmount">Total Payment:</label>
+                <div class="input-group">
+                    <input type="text" id="totalSupplierPaymentAmount" class="form-control border-0" readonly />
+                </div>
+            </div>
+            <div class="form-group col-md-4">
+                <label class="control-label" for="amountDifference">Due:</label>
+                <div class="input-group">
+                    <input type="text" id="amountDifference" class="form-control border-0" readonly />
+                </div>
+            </div>
         </div>
         <div class="row">
             <div class="col-md-6">
-    <!-- Left Column for Input Fields -->
-    <div class="card card-info">
-        <div class="card-header">
-            <h3 class="card-title">@ViewData["Title"]</h3>
-        </div>
-        <form asp-action="CreateOrUpdate" method="post" id="formCreateOrUpdate">
-            <div class="card-body">
-                <input type="hidden" asp-for="SupplierPayment.Id" />
-                <div class="row">
-                    <div class="col-md-6 mb-3">
-                        <div class="form-group">
-                            <label asp-for="SupplierPayment.PaymentDate" class="control-label">Date</label>
-                            <input asp-for="SupplierPayment.PaymentDate" class="form-control" type="date" required />
-                            <span asp-validation-for="SupplierPayment.PaymentDate" class="text-danger"></span>
-                        </div>
+                <!-- Left Column for Input Fields -->
+                <div class="card card-info">
+                    <div class="card-header">
+                        <h3 class="card-title">@ViewData["Title"]</h3>
                     </div>
-                    <div class="col-md-6 mb-3">
-                        <div class="form-group">
-                            <label asp-for="SupplierPayment.SupplierId" class="control-label">Supplier</label>
-                            <select asp-for="SupplierPayment.SupplierId" asp-items="@(new SelectList(Model.Suppliers, "Id", "SupplierName"))" class="form-control select2bs4" style="width: 100%;"></select>
-                            <span asp-validation-for="SupplierPayment.SupplierId" class="text-danger"></span>
+                    <form asp-action="CreateOrUpdate" method="post" id="formCreateOrUpdate">
+                        <div class="card-body">
+                            <input type="hidden" asp-for="SupplierPayment.Id" />
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group">
+                                        <label asp-for="SupplierPayment.PaymentDate" class="control-label">Date</label>
+                                        <input asp-for="SupplierPayment.PaymentDate" class="form-control" type="date" required />
+                                        <span asp-validation-for="SupplierPayment.PaymentDate" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group">
+                                        <label asp-for="SupplierPayment.SupplierId" class="control-label">Supplier</label>
+                                        <select asp-for="SupplierPayment.SupplierId"
+                                                asp-items="@(new SelectList(Model.Suppliers, "Id", "SupplierName", Model.SupplierPayment.SupplierId))"
+                                                class="form-control select2bs4" style="width: 100%;"></select>
+                                        <span asp-validation-for="SupplierPayment.SupplierId" class="text-danger"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group">
+                                        <label asp-for="SupplierPayment.PaymentTypeId" class="control-label">Payment Type</label>
+                                        <select asp-for="SupplierPayment.PaymentTypeId" asp-items="@(new SelectList(Model.PaymentTypes, "Id", "TypeName"))" class="form-control select2bs4" style="width: 100%;"></select>
+                                        <span asp-validation-for="SupplierPayment.PaymentTypeId" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group">
+                                        <label class="control-label">Amount</label>
+                                        <input asp-for="SupplierPayment.Amount" type="number" class="form-control" required />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12 mb-3">
+                                    <div class="form-group">
+                                        <label class="control-label">Description</label>
+                                        <input asp-for="SupplierPayment.Description" type="text" class="form-control" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12 mb-3">
+                                    <div class="form-group">
+                                        <input type="submit" value="Save" class="btn btn-success" />
+                                        <a href="@Url.Action("Index")" class="btn btn-secondary">Cancel</a>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-md-6 mb-3">
-                        <div class="form-group">
-                            <label asp-for="SupplierPayment.PaymentTypeId" class="control-label">Payment Type</label>
-                            <select asp-for="SupplierPayment.PaymentTypeId" asp-items="@(new SelectList(Model.PaymentTypes, "Id", "TypeName"))" class="form-control select2bs4" style="width: 100%;"></select>
-                            <span asp-validation-for="SupplierPayment.PaymentTypeId" class="text-danger"></span>
-                        </div>
-                    </div>
-                    <div class="col-md-6 mb-3">
-                        <div class="form-group">
-                            <label class="control-label">Amount</label>
-                            <input asp-for="SupplierPayment.Amount" type="number" class="form-control" required />
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-md-12 mb-3">
-                        <div class="form-group">
-                            <label class="control-label">Description</label>
-                            <input asp-for="SupplierPayment.Description" type="text" class="form-control" />
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-md-12 mb-3">
-                        <div class="form-group">
-                            <input type="submit" value="Save" class="btn btn-success" />
-                            <a href="@Url.Action("Index")" class="btn btn-secondary">Cancel</a>
-                        </div>
-                    </div>
+                    </form>
                 </div>
             </div>
-        </form>
-    </div>
-</div>
             <div class="col-md-6">
                 <!-- Right Column for Purchase Orders -->
                 <div class="card">
@@ -89,30 +98,30 @@
                     </div>
                     <div class="card-body">
                         <div class="table-responsive">
-                        <table class="table table-bordered table-striped" id="purchaseOrdersTable">
-                            <thead>
-                                <tr>
-                                    <th>Challan No</th>
-                                    <th>Order Date</th>
-                                    <th>Total Amount</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @if (Model.PurchaseOrders != null && Model.PurchaseOrders.Any())
-                                {
-                                    var lastTenOrders = Model.PurchaseOrders.OrderByDescending(o => o.OrderDate).Take(10);
-                                    foreach (var order in lastTenOrders)
+                            <table class="table table-bordered table-striped" id="purchaseOrdersTable">
+                                <thead>
+                                    <tr>
+                                        <th>Challan No</th>
+                                        <th>Order Date</th>
+                                        <th>Total Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if (Model.PurchaseOrders != null && Model.PurchaseOrders.Any())
                                     {
-                                        <tr>
-                                            <td>@order.ChallanNo</td>
-                                            <td>@order.OrderDate.ToString("yyyy-MM-dd")</td>
-                                            <td>@order.TotalAmount.ToString("F2")</td>
-                                        </tr>
+                                        var lastTenOrders = Model.PurchaseOrders.OrderByDescending(o => o.OrderDate).Take(10);
+                                        foreach (var order in lastTenOrders)
+                                        {
+                                            <tr>
+                                                <td>@order.ChallanNo</td>
+                                                <td>@order.OrderDate.ToString("yyyy-MM-dd")</td>
+                                                <td>@order.TotalAmount.ToString("F2")</td>
+                                            </tr>
+                                        }
                                     }
-                                }
-                            </tbody>
-                        </table>
-                       </div>
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -123,45 +132,52 @@
 
 @section Scripts {
     <script>
-       $(document).ready(function () {
-    $('#SupplierPayment_SupplierId').change(function () {
-        var supplierId = $(this).val();
-        $.ajax({
-            url: '@Url.Action("GetPurchaseOrders", "SupplierPayment")',
-            type: 'GET',
-            data: { supplierId: supplierId },
-            success: function (data) {
-                var tableBody = $('#purchaseOrdersTable tbody');
-                tableBody.empty(); // Clear existing rows
+        $(document).ready(function () {
+            // Trigger AJAX call on supplier change
+            $('#SupplierPayment_SupplierId').change(function () {
+                var supplierId = $(this).val();
+                $.ajax({
+                    url: '@Url.Action("GetPurchaseOrders", "SupplierPayment")',
+                    type: 'GET',
+                    data: { supplierId: supplierId },
+                    success: function (data) {
+                        var tableBody = $('#purchaseOrdersTable tbody');
+                        tableBody.empty(); // Clear existing rows
 
-                // Populate purchase orders table
-                if (data.purchaseOrders && data.purchaseOrders.$values && Array.isArray(data.purchaseOrders.$values)) {
-                    $.each(data.purchaseOrders.$values, function (index, detail) {
-                        var totalAmount = parseFloat(detail.totalAmount);
-                        if (!isNaN(totalAmount)) {
-                            tableBody.append(
-                                '<tr>' +
-                                '<td>' + detail.challanNo + '</td>' +
-                                '<td>' + detail.orderDate + '</td>' +
-                                '<td>' + totalAmount.toFixed(2) + '</td>' +
-                                '</tr>'
-                            );
+                        // Populate purchase orders table
+                        if (data.purchaseOrders && data.purchaseOrders.$values && Array.isArray(data.purchaseOrders.$values)) {
+                            $.each(data.purchaseOrders.$values, function (index, detail) {
+                                var totalAmount = parseFloat(detail.totalAmount);
+                                if (!isNaN(totalAmount)) {
+                                    tableBody.append(
+                                        '<tr>' +
+                                        '<td>' + detail.challanNo + '</td>' +
+                                        '<td>' + detail.orderDate + '</td>' +
+                                        '<td>' + totalAmount.toFixed(2) + '</td>' +
+                                        '</tr>'
+                                    );
+                                }
+                            });
                         }
-                    });
-                }
 
-                // Update total amounts and difference
-                $('#totalPurchaseOrderAmount').val(data.totalPurchaseOrderAmount.toFixed(2));
-                $('#totalSupplierPaymentAmount').val(data.totalSupplierPaymentAmount.toFixed(2));
-                $('#amountDifference').val(data.amountDifference.toFixed(2));
-            },
-            error: function () {
-                alert('Error retrieving purchase order details.');
+                        // Update total amounts and difference
+                        $('#totalPurchaseOrderAmount').val(data.totalPurchaseOrderAmount.toFixed(2));
+                        $('#totalSupplierPaymentAmount').val(data.totalSupplierPaymentAmount.toFixed(2));
+                        $('#amountDifference').val(data.amountDifference.toFixed(2));
+                    },
+                    error: function () {
+                        alert('Error retrieving purchase order details.');
+                    }
+                });
+            });
+
+            // Trigger the AJAX call on page load if in edit mode
+            var supplierId = $('#SupplierPayment_SupplierId').val();
+            if (supplierId) {
+                $('#SupplierPayment_SupplierId').trigger('change');
             }
-        });
-    });
-});
-        $(function () {
+
+            // Initialize DataTable
             $('#purchaseOrdersTable').DataTable({
                 "paging": true,
                 "searching": true,

@@ -20,7 +20,7 @@ namespace InventorySales.MVC.Repositories.MasterDataRepository
                 .Include(c => c.CashFlowCategory)
                 .Include(c => c.PaymentType)
                 .Include(c => c.SalesOrderDetails)
-                .Include(c => c.PurchaseOrderDetails)
+                .Include(c => c.PurchaseOrders)
                 .Include(c => c.ReturnOrderDetails)
                 .OrderByDescending(c => c.TransactionDate)
                 .ToListAsync();

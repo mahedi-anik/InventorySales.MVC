@@ -13,11 +13,12 @@ namespace InventorySales.MVC.Models.MasterData
 
         // Link to related entities (optional)
         public int? PurchaseOrderId { get; set; }
+        public int? CashFlowId { get; set; }
 
         // Navigation properties
         public virtual Supplier? Supplier { get; set; }
         public virtual PaymentType? PaymentType { get; set; }
-        public virtual ICollection<PurchaseOrderDetail>? PurchaseOrderDetails { get; set; }
+        public virtual ICollection<PurchaseOrder>? PurchaseOrder { get; set; }
     }
 
 }
