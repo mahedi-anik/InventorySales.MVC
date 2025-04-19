@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="SupplierLedgerDataSet" targetNamespace="http://tempuri.org/CustomerLedgerDataSet.xsd" xmlns:mstns="http://tempuri.org/CustomerLedgerDataSet.xsd" xmlns="http://tempuri.org/CustomerLedgerDataSet.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="SupplierLedgerDataSet" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="SupplierLedgerDataSet" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="_SupplierLedgerDataSet">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="SupplierLedgerDataSet" msprop:Generator_RowEvHandlerName="SupplierLedgerDataSetRowChangeEventHandler" msprop:Generator_RowDeletedName="SupplierLedgerDataSetRowDeleted" msprop:Generator_RowDeletingName="SupplierLedgerDataSetRowDeleting" msprop:Generator_RowEvArgName="SupplierLedgerDataSetRowChangeEvent" msprop:Generator_TablePropName="SupplierLedgerDataSet" msprop:Generator_RowChangedName="SupplierLedgerDataSetRowChanged" msprop:Generator_UserTableName="SupplierLedgerDataSet" msprop:Generator_RowChangingName="SupplierLedgerDataSetRowChanging" msprop:Generator_RowClassName="SupplierLedgerDataSetRow" msprop:Generator_TableClassName="SupplierLedgerDataSetDataTable" msprop:Generator_TableVarName="tableSupplierLedgerDataSet">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="FormattedTransactionDate" msprop:Generator_ColumnPropNameInTable="FormattedTransactionDateColumn" msprop:Generator_ColumnPropNameInRow="FormattedTransactionDate" msprop:Generator_UserColumnName="FormattedTransactionDate" msprop:Generator_ColumnVarNameInTable="columnFormattedTransactionDate" type="xs:string" minOccurs="0" />
+              <xs:element name="TransactionType" msprop:Generator_ColumnPropNameInTable="TransactionTypeColumn" msprop:Generator_ColumnPropNameInRow="TransactionType" msprop:Generator_UserColumnName="TransactionType" msprop:Generator_ColumnVarNameInTable="columnTransactionType" type="xs:string" minOccurs="0" />
+              <xs:element name="TransactionDate" msprop:Generator_ColumnPropNameInTable="TransactionDateColumn" msprop:Generator_ColumnPropNameInRow="TransactionDate" msprop:Generator_UserColumnName="TransactionDate" msprop:Generator_ColumnVarNameInTable="columnTransactionDate" type="xs:string" minOccurs="0" />
+              <xs:element name="ChallanNo" msprop:Generator_ColumnPropNameInTable="ChallanNoColumn" msprop:Generator_ColumnPropNameInRow="ChallanNo" msprop:Generator_UserColumnName="ChallanNo" msprop:Generator_ColumnVarNameInTable="columnChallanNo" type="xs:string" minOccurs="0" />
+              <xs:element name="PaymentDescription" msprop:Generator_ColumnPropNameInTable="PaymentDescriptionColumn" msprop:Generator_ColumnPropNameInRow="PaymentDescription" msprop:Generator_UserColumnName="PaymentDescription" msprop:Generator_ColumnVarNameInTable="columnPaymentDescription" type="xs:string" minOccurs="0" />
+              <xs:element name="SupplierName" msprop:Generator_ColumnPropNameInTable="SupplierNameColumn" msprop:Generator_ColumnPropNameInRow="SupplierName" msprop:Generator_UserColumnName="SupplierName" msprop:Generator_ColumnVarNameInTable="columnSupplierName" type="xs:string" minOccurs="0" />
+              <xs:element name="WarehouseName" msprop:Generator_ColumnPropNameInTable="WarehouseNameColumn" msprop:Generator_ColumnPropNameInRow="WarehouseName" msprop:Generator_UserColumnName="WarehouseName" msprop:Generator_ColumnVarNameInTable="columnWarehouseName" type="xs:string" minOccurs="0" />
+              <xs:element name="Quantity" msprop:Generator_ColumnPropNameInTable="QuantityColumn" msprop:Generator_ColumnPropNameInRow="Quantity" msprop:Generator_UserColumnName="Quantity" msprop:Generator_ColumnVarNameInTable="columnQuantity" type="xs:string" minOccurs="0" />
+              <xs:element name="ProductName" msprop:Generator_ColumnPropNameInTable="ProductNameColumn" msprop:Generator_ColumnPropNameInRow="ProductName" msprop:Generator_UserColumnName="ProductName" msprop:Generator_ColumnVarNameInTable="columnProductName" type="xs:string" minOccurs="0" />
+              <xs:element name="UnitPrice" msprop:Generator_ColumnPropNameInTable="UnitPriceColumn" msprop:Generator_ColumnPropNameInRow="UnitPrice" msprop:Generator_UserColumnName="UnitPrice" msprop:Generator_ColumnVarNameInTable="columnUnitPrice" type="xs:string" minOccurs="0" />
+              <xs:element name="TotalPrice" msprop:Generator_ColumnPropNameInTable="TotalPriceColumn" msprop:Generator_ColumnPropNameInRow="TotalPrice" msprop:Generator_UserColumnName="TotalPrice" msprop:Generator_ColumnVarNameInTable="columnTotalPrice" type="xs:string" minOccurs="0" />
+              <xs:element name="SellingPrice" msprop:Generator_ColumnPropNameInTable="SellingPriceColumn" msprop:Generator_ColumnPropNameInRow="SellingPrice" msprop:Generator_UserColumnName="SellingPrice" msprop:Generator_ColumnVarNameInTable="columnSellingPrice" type="xs:string" minOccurs="0" />
+              <xs:element name="Total" msprop:Generator_ColumnPropNameInTable="TotalColumn" msprop:Generator_ColumnPropNameInRow="Total" msprop:Generator_UserColumnName="Total" msprop:Generator_ColumnVarNameInTable="columnTotal" type="xs:string" minOccurs="0" />
+              <xs:element name="PaymentAmount" msprop:Generator_ColumnPropNameInTable="PaymentAmountColumn" msprop:Generator_ColumnPropNameInRow="PaymentAmount" msprop:Generator_UserColumnName="PaymentAmount" msprop:Generator_ColumnVarNameInTable="columnPaymentAmount" type="xs:string" minOccurs="0" />
+              <xs:element name="CompanyName" msprop:Generator_ColumnPropNameInTable="CompanyNameColumn" msprop:Generator_ColumnPropNameInRow="CompanyName" msprop:Generator_UserColumnName="CompanyName" msprop:Generator_ColumnVarNameInTable="columnCompanyName" type="xs:string" minOccurs="0" />
+              <xs:element name="MobileOne" msprop:Generator_ColumnPropNameInTable="MobileOneColumn" msprop:Generator_ColumnPropNameInRow="MobileOne" msprop:Generator_UserColumnName="MobileOne" msprop:Generator_ColumnVarNameInTable="columnMobileOne" type="xs:string" minOccurs="0" />
+              <xs:element name="MobileTwo" msprop:Generator_ColumnPropNameInTable="MobileTwoColumn" msprop:Generator_ColumnPropNameInRow="MobileTwo" msprop:Generator_UserColumnName="MobileTwo" msprop:Generator_ColumnVarNameInTable="columnMobileTwo" type="xs:string" minOccurs="0" />
+              <xs:element name="Telephone" msprop:Generator_ColumnPropNameInTable="TelephoneColumn" msprop:Generator_ColumnPropNameInRow="Telephone" msprop:Generator_UserColumnName="Telephone" msprop:Generator_ColumnVarNameInTable="columnTelephone" type="xs:string" minOccurs="0" />
+              <xs:element name="Address" msprop:Generator_ColumnPropNameInTable="AddressColumn" msprop:Generator_ColumnPropNameInRow="Address" msprop:Generator_UserColumnName="Address" msprop:Generator_ColumnVarNameInTable="columnAddress" type="xs:string" minOccurs="0" />
+              <xs:element name="Email" msprop:Generator_ColumnPropNameInTable="EmailColumn" msprop:Generator_ColumnPropNameInRow="Email" msprop:Generator_UserColumnName="Email" msprop:Generator_ColumnVarNameInTable="columnEmail" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

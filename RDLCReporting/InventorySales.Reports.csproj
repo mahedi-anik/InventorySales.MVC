@@ -46,6 +46,11 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="DataSet\SupplierLedgerDataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SupplierLedgerDataSet.xsd</DependentUpon>
+    </Compile>
     <Compile Include="DataSet\ExpenseDataSet.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -93,6 +98,7 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="Reports\CashFlows\SupplierLedgerReport.rdlc" />
     <EmbeddedResource Include="Reports\InventoryReports\BillReceiveReport.rdlc" />
     <EmbeddedResource Include="Reports\InventoryReports\DateWiseExpenseReport.rdlc" />
     <EmbeddedResource Include="Reports\InventoryReports\DateWisePurchaseReport.rdlc" />
@@ -100,6 +106,17 @@
     <EmbeddedResource Include="Reports\InventoryReports\PurchaseOrderReport.rdlc" />
     <EmbeddedResource Include="Reports\InventoryReports\SalesOrderReport.rdlc" />
     <EmbeddedResource Include="Reports\InventoryReports\StockRegisterReport.rdlc" />
+    <None Include="DataSet\SupplierLedgerDataSet.xsc">
+      <DependentUpon>SupplierLedgerDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="DataSet\SupplierLedgerDataSet.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>SupplierLedgerDataSet.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="DataSet\SupplierLedgerDataSet.xss">
+      <DependentUpon>SupplierLedgerDataSet.xsd</DependentUpon>
+    </None>
     <None Include="DataSet\ExpenseDataSet.xsc">
       <DependentUpon>ExpenseDataSet.xsd</DependentUpon>
     </None>
@@ -179,5 +196,6 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

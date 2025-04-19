@@ -78,6 +78,11 @@
                                 Supplier Wise Sales
                             </button>
                         </div>
+                        <div class="col">
+                            <button type="button" class="btn btn-outline-primary w-100" id="supplierWiseLedgerBtn">
+                                Supplier Wise Ledger
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -283,6 +288,24 @@
                 var startDate = dateRange[0];
                 var endDate = dateRange[1];
                 window.location.href = '@Url.Action("SupplierWiseSales", "Report")?startDate='
+                    + encodeURIComponent(startDate)
+                    + '&endDate='
+                    + encodeURIComponent(endDate)
+                    + '&supplierId='
+                    + encodeURIComponent(supplierId);
+            } else {
+                alert('Please select a valid date range.');
+            }
+        });
+
+        // Date Wise Individual Supplier Ledger
+        document.getElementById('supplierWiseLedgerBtn').addEventListener('click', function () {
+            var dateRange = document.getElementById('inventoryDateRange').value.split(' - ');
+            var supplierId = document.getElementById('supplierId').value;
+            if (dateRange.length === 2) {
+                var startDate = dateRange[0];
+                var endDate = dateRange[1];
+                window.location.href = '@Url.Action("SupplierWiseLedger", "Report")?startDate='
                     + encodeURIComponent(startDate)
                     + '&endDate='
                     + encodeURIComponent(endDate)

@@ -17,6 +17,7 @@ namespace InventorySales.MVC.Controllers
         private readonly InventoryReportServices _inventoryReportServices;
         private readonly IDropdownRepository _dropdownRepository;
         private readonly ExpenseReportService _expenseReportService;
+        private readonly CashFlowReportService _cashFlowReportService;
 
         #endregion
 
@@ -29,6 +30,7 @@ namespace InventorySales.MVC.Controllers
             System.Text.Encoding.RegisterProvider(System.Text.CodePagesEncodingProvider.Instance);
             _dropdownRepository = dropdownRepository;
             _expenseReportService = new ExpenseReportService(configuration);
+            _cashFlowReportService = new CashFlowReportService(configuration);
         }
         #endregion
 
@@ -463,6 +465,41 @@ namespace InventorySales.MVC.Controllers
 
 
 
+
+        #endregion
+
+        #region CashFlow Report Methods
+
+        public IActionResult SupplierWiseLedger(string startDate, string endDate, int supplierId)
+        {
+            var dt = new DataTable();
+            dt = _cashFlowReportService.GetSupplierWiseLedger(startDate, endDate, supplierId);
+
+            string mimeType = "application/pdf"; // Specify the MIME type for PDF
+            int extension = 1; // File extension type for the report
+            var path = $"{_webHostEnvironment.WebRootPath}\\Reports\\SupplierLedgerReport.rdlc";
+
+            // Format the startDate and endDate 
+            DateTime start = DateTime.Parse(startDate);
+            DateTime end = DateTime.Parse(endDate);
+            string formattedStartDate = start.ToString("yyyy-MM-dd");
+            string formattedEndDate = end.ToString("yyyy-MM-dd");
+
+            Dictionary<string, string> parameters = new Dictionary<string, string>
+            {
+                { "prm1", $"Ledger from {formattedStartDate} to {formattedEndDate}" }
+            };
+
+            LocalReport localReport = new LocalReport(path);
+            localReport.AddDataSource("SupplierLedgerDataSet", dt);
+
+            var res = localReport.Execute(RenderType.Pdf, extension, parameters, mimeType);
+
+            // Create the filename with dates
+            string fileName = $"SupplierLedgerReport_{formattedStartDate} to {formattedEndDate}.pdf";
+
+            return File(res.MainStream, mimeType, fileName);
+        }
 
         #endregion
 

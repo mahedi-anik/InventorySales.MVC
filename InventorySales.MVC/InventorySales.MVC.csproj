@@ -14,6 +14,7 @@
     <Content Remove="wwwroot\Reports\StockRegisterReport.rdlc" />
     <Content Remove="wwwroot\Reports\DateWiseIndividualTypeExpenseReport.rdlc" />
     <Content Remove="wwwroot\Reports\DateWiseIndividualHeadExpenseReport.rdlc" />
+    <Content Remove="wwwroot\Reports\SupplierLedgerReport.rdlc" />
 	  <Content Remove="wwwroot\Reports\SupplierWisePurchaseReport.rdlc" />
 	  <Content Remove="wwwroot\Reports\SupplierWiseSalesReport.rdlc" />
 	  <Content Remove="wwwroot\Reports\ProductWisePurchaseReport.rdlc" />
@@ -98,6 +99,7 @@
     <EmbeddedResource Include="Models\StoredProcedure\StockRegister.sql">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </EmbeddedResource>
+    <EmbeddedResource Include="wwwroot\Reports\SupplierLedgerReport.rdlc" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="AspNetCore.Reporting" Version="2.1.0" />
@@ -124,6 +126,11 @@
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
+    <Compile Update="Models\ReportsDataSet\SupplierLedgerDataSet.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>SupplierLedgerDataSet.xsd</DependentUpon>
+    </Compile>
     <Compile Update="Models\ReportsDataSet\ExpenseDataSet.Designer.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
@@ -176,6 +183,11 @@
     </Content>
   </ItemGroup>
   <ItemGroup>
+    <None Update="Models\ReportsDataSet\SupplierLedgerDataSet.xsd">
+      <SubType>Designer</SubType>
+      <LastGenOutput>SupplierLedgerDataSet.Designer.cs</LastGenOutput>
+      <Generator>MSDataSetGenerator</Generator>
+    </None>
     <None Update="Models\ReportsDataSet\ExpenseDataSet.xsd">
       <SubType>Designer</SubType>
       <LastGenOutput>ExpenseDataSet.Designer.cs</LastGenOutput>
